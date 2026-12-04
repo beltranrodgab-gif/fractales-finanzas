@@ -638,3 +638,29 @@ for period in ["TRAIN 2018-21", "TEST 2022-24"]:
           f"95% CI [{np.percentile(diff, 2.5):+.3f}, {np.percentile(diff, 97.5):+.3f}]  "
           f"P(filter not better) = {(diff <= 0).mean():.3f}")
 print("\nRule of thumb: the filter is reliably better only if the CI is above 0 in the TEST period.")
+
+# %% [markdown]
+# ### Win-rate breakdown (all signal-level trades)
+# Win rate only means something next to the size of wins and losses:
+# a 35 % win rate is profitable if the average win is > ~1.9× the average loss.
+
+# %%
+rows = []
+for (period, name), df in SIGSTUDY.items():
+    if df.empty:
+        continue
+    for label, g in [("ALL", df)] + list(df.groupby(df["date"].dt.year)):
+        w, l = g.R[g.R > 0], g.R[g.R <= 0]
+        rows.append(dict(period=period, variant=name, year=label, trades=len(g),
+                         winrate=(g.R > 0).mean(), avg_win_R=w.mean(), avg_loss_R=l.mean(),
+                         payoff=w.mean() / -l.mean() if len(l) and l.mean() < 0 else np.nan,
+                         breakeven_winrate=1 / (1 + w.mean() / -l.mean()) if len(l) and l.mean() < 0 else np.nan,
+                         EV_R=g.R.mean()))
+WINRATE = pd.DataFrame(rows).set_index(["period", "variant", "year"])
+if SYNTHETIC:
+    print("⚠️  SYNTHETIC DATA — illustrative only\n")
+print("Totals per variant:")
+print(WINRATE.xs("ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f}"))
+print("\nBy year, ALL filters vs no filter:")
+print(WINRATE.loc[(slice(None), ["no filter", "ALL filters"], slice(None)), :]
+      .drop(index="ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f}"))
