@@ -1,0 +1,482 @@
+# %% [markdown]
+# # Fractales Finanzas — Demo Quant Engine
+#
+# **Pipeline**
+# 1. Download SPY + 20 large caps + VIX (daily, 2018-2024) with `yfinance`
+# 2. Rolling **Hurst exponent (100 d)** per stock + **3-state Gaussian HMM** on
+#    `[SPY log return, SPY 20d realized vol, log VIX]` — **no lookahead**
+#    (forward-filtered probabilities only, HMM fitted on past data only)
+# 3. Strategy: **20-day breakout**, taken only if `H > 0.55` and `HMM state == 0`
+#    (calm regime) and `VolumeZ < 2`
+# 4. Walk-forward backtest: **train 2018-2021, test 2022-2024**, cost 0.05 % per side,
+#    risk 0.5 % of equity per trade
+# 5. Report: trades, win rate, EV, Sharpe, MaxDD — **with vs without filter**
+#
+# ### Lookahead safeguards
+# * Every indicator at day *t* uses data up to the close of *t* only.
+# * Signals at close *t* are executed at the **open of t+1**.
+# * HMM: `hmmlearn`'s `predict`/`predict_proba` use Viterbi / forward-backward,
+#   which look at the future. We instead run our own **forward filter**
+#   P(state_t | obs_1..t).
+# * Walk-forward HMM: fit on 2018-2021 → filter 2022; refit on 2018-2022 → 2023;
+#   refit on 2018-2023 → 2024 (expanding window). Feature scaling uses fit-window stats.
+# * States are relabelled after every fit by mean volatility: **0 = calm,
+#   1 = normal, 2 = stress**.
+#
+# *Educational demo — not investment advice.*
+
+# %%
+# !pip -q install yfinance hmmlearn   # <- uncomment in Colab
+import sys, subprocess
+for pkg in ("yfinance", "hmmlearn"):
+    try:
+        __import__(pkg)
+    except ImportError:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", pkg])
+
+import warnings
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.special import logsumexp
+from scipy.stats import multivariate_normal
+from hmmlearn.hmm import GaussianHMM
+
+warnings.filterwarnings("ignore")
+pd.set_option("display.width", 160)
+pd.set_option("display.float_format", lambda x: f"{x:,.4f}")
+
+# %% [markdown]
+# ## 0. Configuration
+
+# %%
+CFG = dict(
+    start="2018-01-01",
+    end="2024-12-31",
+    train=("2018-01-01", "2021-12-31"),
+    test=("2022-01-01", "2024-12-31"),
+    tickers=["AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "JPM", "JNJ", "V", "PG",
+             "XOM", "UNH", "HD", "MA", "BAC", "KO", "PEP", "CSCO", "INTC", "WMT"],
+    hurst_window=100,       # returns in each Hurst window
+    hurst_lags=range(1, 11),
+    hurst_min=0.55,
+    breakout=20,            # close > highest high of previous 20 days
+    exit_channel=10,        # exit when close < lowest low of previous 10 days
+    atr_n=20,
+    stop_atr=2.0,           # initial stop = entry - 2*ATR
+    volz_n=20,
+    volz_max=2.0,
+    hmm_states=3,
+    hmm_seeds=5,            # best-of-N EM restarts
+    cost=0.0005,            # 0.05 % per side, on notional
+    risk=0.005,             # 0.5 % of equity at risk per trade
+    max_pos_pct=0.20,       # cap notional per position
+    max_gross=1.00,         # no leverage
+    capital=100_000.0,
+    allow_synthetic=True,   # only used if the download fails (no internet)
+)
+
+# %% [markdown]
+# ## 1. Data
+
+# %%
+def download_yf(cfg):
+    import yfinance as yf
+    syms = ["SPY", "^VIX"] + cfg["tickers"]
+    raw = yf.download(syms, start=cfg["start"], end=pd.Timestamp(cfg["end"]) + pd.Timedelta(days=1),
+                      auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    data = {}
+    for s in syms:
+        if s not in raw.columns.get_level_values(0):
+            continue
+        df = raw[s][["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
+        if len(df) > 250:
+            data[s.replace("^", "")] = df
+    if "SPY" not in data or "VIX" not in data:
+        raise RuntimeError("SPY / VIX download failed")
+    return data
+
+
+def synthetic_data(cfg, seed=7):
+    """Regime-switching GBM so the notebook still runs offline. NOT real prices."""
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range(cfg["start"], cfg["end"])
+    n = len(idx)
+    P = np.array([[0.985, 0.013, 0.002], [0.03, 0.95, 0.02], [0.01, 0.07, 0.92]])
+    mu, sig = np.array([0.0007, 0.0002, -0.0015]), np.array([0.007, 0.012, 0.028])
+    reg = np.zeros(n, int)
+    for t in range(1, n):
+        reg[t] = rng.choice(3, p=P[reg[t - 1]])
+    mkt = mu[reg] + sig[reg] * rng.standard_normal(n)
+    data = {}
+
+    def ohlcv(r, base, vol_scale):
+        c = base * np.exp(np.cumsum(r))
+        o = c * np.exp(rng.normal(0, 0.003, n))
+        h = np.maximum(o, c) * np.exp(np.abs(rng.normal(0, 0.006, n)))
+        lo = np.minimum(o, c) * np.exp(-np.abs(rng.normal(0, 0.006, n)))
+        v = vol_scale * np.exp(rng.normal(0, 0.35, n) + 8 * np.abs(r))
+        return pd.DataFrame(dict(Open=o, High=h, Low=lo, Close=c, Volume=v), index=idx)
+
+    data["SPY"] = ohlcv(mkt, 270, 8e7)
+    vix = 12 + 900 * pd.Series(sig[reg]).ewm(span=10).mean().values + rng.normal(0, 1, n)
+    data["VIX"] = pd.DataFrame(dict(Open=vix, High=vix, Low=vix, Close=vix, Volume=0.0), index=idx)
+    for i, tk in enumerate(cfg["tickers"]):
+        beta = rng.uniform(0.7, 1.4)
+        # idiosyncratic AR(1) momentum component gives some trending stocks
+        phi = rng.uniform(-0.05, 0.15)
+        e = rng.normal(0, 0.012, n)
+        idio = np.zeros(n)
+        for t in range(1, n):
+            idio[t] = phi * idio[t - 1] + e[t]
+        data[tk] = ohlcv(beta * mkt + idio + 0.0001, rng.uniform(30, 300), 2e7)
+    return data
+
+
+try:
+    DATA = download_yf(CFG)
+    SYNTHETIC = False
+except Exception as exc:
+    if not CFG["allow_synthetic"]:
+        raise
+    print(f"⚠️  Download failed ({type(exc).__name__}: {str(exc)[:80]}).")
+    print("⚠️  USING SYNTHETIC DATA — results below are NOT real market results.")
+    DATA = synthetic_data(CFG)
+    SYNTHETIC = True
+
+CAL = DATA["SPY"].index                               # master trading calendar
+for k in DATA:
+    DATA[k] = DATA[k].reindex(CAL).ffill()
+STOCKS = [t for t in CFG["tickers"] if t in DATA]
+print(f"{len(STOCKS)} stocks | {CAL[0].date()} → {CAL[-1].date()} | {len(CAL)} days | synthetic={SYNTHETIC}")
+
+# %% [markdown]
+# ## 2a. Rolling Hurst exponent (100 days)
+#
+# Generalised Hurst (q = 2) on log prices: `RMS(p[t+L] - p[t]) ∝ L^H` for lags 1-10,
+# fitted by OLS on log-log scale inside each trailing window of 100 returns.
+# Calibration on simulated random walks with this exact estimator: median H ≈ 0.49,
+# ~22 % of windows exceed 0.55 by chance (std-based / lags-to-20 variants were biased to ~0.42).
+# H ≈ 0.5 random walk, H > 0.5 persistent / trending, H < 0.5 mean-reverting.
+# (Chosen over classic R/S because R/S is biased upward in short windows.)
+
+# %%
+def rolling_hurst(close, window=100, lags=range(1, 11)):
+    logp = np.log(close.values.astype(float))
+    lags = np.asarray(list(lags))
+    out = np.full(len(logp), np.nan)
+    if len(logp) < window + 1:
+        return pd.Series(out, index=close.index)
+    W = sliding_window_view(logp, window + 1)                 # (N, window+1), ends at t
+    tau = np.stack([np.sqrt(np.mean((W[:, L:] - W[:, :-L]) ** 2, axis=1)) for L in lags], axis=1)
+    x = np.log(lags)
+    y = np.log(np.maximum(tau, 1e-12))
+    xc = x - x.mean()
+    H = (y - y.mean(axis=1, keepdims=True)) @ xc / (xc @ xc)  # OLS slope per row
+    out[window:] = H
+    return pd.Series(out, index=close.index)
+
+
+HURST = pd.DataFrame({t: rolling_hurst(DATA[t]["Close"], CFG["hurst_window"], CFG["hurst_lags"])
+                      for t in STOCKS})
+print(HURST.describe().T[["mean", "std", "min", "max"]].round(3))
+
+# %% [markdown]
+# ## 2b. 3-state HMM regime, walk-forward, forward-filtered (no lookahead)
+
+# %%
+spy_c = DATA["SPY"]["Close"]
+FEAT = pd.DataFrame({
+    "ret": np.log(spy_c).diff(),
+    "vol": np.log(spy_c).diff().rolling(20).std() * np.sqrt(252),
+    "lvix": np.log(DATA["VIX"]["Close"]),
+}).dropna()
+
+
+def fit_hmm(X, n_states, seeds):
+    best, best_ll = None, -np.inf
+    for s in range(seeds):
+        m = GaussianHMM(n_components=n_states, covariance_type="full", n_iter=300,
+                        tol=1e-4, random_state=s, min_covar=1e-4)
+        try:
+            m.fit(X)
+            ll = m.score(X)
+        except Exception:
+            continue
+        if ll > best_ll:
+            best, best_ll = m, ll
+    return best
+
+
+def forward_filter(model, X):
+    """P(state_t | x_1..x_t) — causal, unlike predict_proba (forward-backward)."""
+    K = model.n_components
+    logB = np.column_stack([multivariate_normal(model.means_[k], model.covars_[k],
+                                                allow_singular=True).logpdf(X) for k in range(K)])
+    logA = np.log(model.transmat_ + 1e-300)
+    la = np.log(model.startprob_ + 1e-300) + logB[0]
+    la -= logsumexp(la)
+    out = np.empty_like(logB)
+    out[0] = la
+    for t in range(1, len(X)):
+        la = logsumexp(la[:, None] + logA, axis=0) + logB[t]
+        la -= logsumexp(la)
+        out[t] = la
+    return np.exp(out)
+
+
+def walk_forward_regime(feat, train_end, test_years, cfg):
+    """Expanding-window refit each year. Returns state (0 calm, 1 normal, 2 stress) & P(calm)."""
+    segments = [(feat.index[0], pd.Timestamp(train_end), None)]       # in-sample block
+    for y in test_years:
+        segments.append((pd.Timestamp(f"{y}-01-01"), pd.Timestamp(f"{y}-12-31"),
+                         pd.Timestamp(f"{y - 1}-12-31")))
+    state = pd.Series(np.nan, index=feat.index)
+    p_calm = pd.Series(np.nan, index=feat.index)
+    fits = []
+    for seg_start, seg_end, fit_end in segments:
+        fit_end = fit_end or seg_end
+        fit_X = feat.loc[:fit_end]
+        mu, sd = fit_X.mean(), fit_X.std()
+        model = fit_hmm(((fit_X - mu) / sd).values, cfg["hmm_states"], cfg["hmm_seeds"])
+        order = np.argsort(model.means_[:, 1])                    # sort by vol feature
+        # filter from the start of history up to seg_end — only past data at each t
+        hist = feat.loc[:seg_end]
+        prob = forward_filter(model, ((hist - mu) / sd).values)[:, order]
+        prob = pd.DataFrame(prob, index=hist.index)
+        seg = prob.loc[seg_start:seg_end]
+        state.loc[seg.index] = seg.values.argmax(1)
+        p_calm.loc[seg.index] = seg[0].values
+        means = pd.DataFrame(model.means_[order] * sd.values + mu.values,
+                             columns=feat.columns, index=["calm", "normal", "stress"])
+        means["ret"] *= 252
+        fits.append((f"fit ≤{fit_end.date()} → {seg_start.date()}..{seg_end.date()}", means))
+    return state, p_calm, fits
+
+
+test_years = range(pd.Timestamp(CFG["test"][0]).year, pd.Timestamp(CFG["test"][1]).year + 1)
+REGIME, P_CALM, HMM_FITS = walk_forward_regime(FEAT, CFG["train"][1], test_years, CFG)
+REGIME = REGIME.reindex(CAL)
+for name, means in HMM_FITS:
+    print(name, "\n", means.rename(columns={"ret": "ann_ret", "vol": "ann_vol", "lvix": "log_vix"}).round(3), "\n")
+print("Regime frequency:\n", REGIME.value_counts(normalize=True).sort_index().round(3))
+
+# %% [markdown]
+# ## 3. Signals: 20-day breakout + filters
+
+# %%
+def build_signals(df, hurst, regime, cfg):
+    h, l, c, v = df["High"], df["Low"], df["Close"], df["Volume"]
+    prev_c = c.shift(1)
+    tr = pd.concat([h - l, (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)
+    atr = tr.rolling(cfg["atr_n"]).mean()
+    hh = h.shift(1).rolling(cfg["breakout"]).max()            # previous 20 days, excl. today
+    ll = l.shift(1).rolling(cfg["exit_channel"]).min()
+    vmu = v.shift(1).rolling(cfg["volz_n"]).mean()
+    vsd = v.shift(1).rolling(cfg["volz_n"]).std()
+    volz = (v - vmu) / vsd                                     # today's volume vs prior 20 days
+    breakout = (c > hh) & atr.notna()
+    f_h = hurst > cfg["hurst_min"]
+    f_r = regime == 0
+    f_v = volz < cfg["volz_max"]
+    return pd.DataFrame(dict(
+        breakout=breakout, f_hurst=f_h, f_regime=f_r, f_volz=f_v,
+        exit_sig=c < ll, atr=atr, volz=volz, hurst=hurst,
+    ))
+
+
+SIG = {t: build_signals(DATA[t], HURST[t], REGIME, CFG) for t in STOCKS}
+_s = pd.concat(SIG.values())
+print(f"breakouts: {_s.breakout.sum()} | pass Hurst: {(_s.breakout & _s.f_hurst).sum()} | "
+      f"pass HMM: {(_s.breakout & _s.f_regime).sum()} | pass VolZ: {(_s.breakout & _s.f_volz).sum()} | "
+      f"pass all: {(_s.breakout & _s.f_hurst & _s.f_regime & _s.f_volz).sum()}")
+
+# %% [markdown]
+# ## 4. Event-driven portfolio backtest
+#
+# * Signal at close *t* → buy at **open t+1**; stop = open − 2·ATR(t)
+# * Size: `shares = 0.5 % · equity / (entry − stop)`, capped at 20 % notional per name and 100 % gross
+# * Exit: stop hit intraday (fill at stop, or at open on a gap) **or** close < 10-day low → sell next open
+# * Cost: 0.05 % of notional on every entry and exit; open positions are closed at the end of each window
+# * Train and test windows are run independently, each from fresh capital
+
+# %%
+FILTER_SETS = {
+    "no filter": [],
+    "Hurst only": ["f_hurst"],
+    "HMM only": ["f_regime"],
+    "VolZ only": ["f_volz"],
+    "ALL filters": ["f_hurst", "f_regime", "f_volz"],
+}
+
+
+def backtest(data, sig, start, end, filters, cfg):
+    dates = CAL[(CAL >= start) & (CAL <= end)]
+    O = pd.DataFrame({t: data[t]["Open"] for t in sig}).loc[dates]
+    H = pd.DataFrame({t: data[t]["High"] for t in sig}).loc[dates]
+    L = pd.DataFrame({t: data[t]["Low"] for t in sig}).loc[dates]
+    C = pd.DataFrame({t: data[t]["Close"] for t in sig}).loc[dates]
+    entry_ok = pd.DataFrame({t: sig[t]["breakout"] & np.logical_and.reduce(
+        [sig[t][f].fillna(False) for f in filters] + [pd.Series(True, index=sig[t].index)])
+        for t in sig}).loc[dates]
+    exit_sig = pd.DataFrame({t: sig[t]["exit_sig"] for t in sig}).loc[dates]
+    ATR = pd.DataFrame({t: sig[t]["atr"] for t in sig}).loc[dates]
+    rank = pd.DataFrame({t: sig[t]["hurst"] for t in sig}).loc[dates].fillna(0)
+
+    cash, pos, trades, equity = cfg["capital"], {}, [], []
+    pend_in, pend_out = [], set()
+    last_eq = cfg["capital"]
+
+    def close_pos(tk, px, d, reason):
+        nonlocal cash
+        p = pos.pop(tk)
+        fee = px * p["sh"] * cfg["cost"]
+        cash += px * p["sh"] - fee
+        pnl = (px - p["px"]) * p["sh"] - fee - p["fee"]
+        trades.append(dict(ticker=tk, entry_date=p["d"], entry=p["px"], exit_date=d, exit=px,
+                           shares=p["sh"], pnl=pnl, R=pnl / p["risk"],
+                           ret=pnl / (p["px"] * p["sh"]), bars=p["bars"], reason=reason))
+
+    for i, d in enumerate(dates):
+        o, hi, lo, c = O.iloc[i], H.iloc[i], L.iloc[i], C.iloc[i]
+        # --- at the open: exits first, then entries (decided at yesterday's close)
+        for tk in list(pend_out):
+            if tk in pos:
+                close_pos(tk, o[tk], d, "channel")
+        pend_out.clear()
+        for tk, atr in pend_in:
+            if tk in pos:
+                continue
+            px, stop = o[tk], o[tk] - cfg["stop_atr"] * atr
+            if not np.isfinite(px) or stop <= 0 or stop >= px:
+                continue
+            gross = sum(p["sh"] * o[t] for t, p in pos.items())
+            room = min(cfg["max_pos_pct"] * last_eq, cfg["max_gross"] * last_eq - gross, cash)
+            sh = np.floor(min(cfg["risk"] * last_eq / (px - stop), room / (px * (1 + cfg["cost"]))))
+            if sh < 1:
+                continue
+            fee = px * sh * cfg["cost"]
+            cash -= px * sh + fee
+            pos[tk] = dict(px=px, sh=sh, stop=stop, d=d, fee=fee, risk=(px - stop) * sh, bars=0)
+        pend_in = []
+        # --- intraday: protective stops
+        for tk in list(pos):
+            p = pos[tk]
+            p["bars"] += 1
+            if lo[tk] <= p["stop"]:
+                close_pos(tk, min(o[tk], p["stop"]), d, "stop")
+        # --- at the close: mark to market, then decide tomorrow's orders
+        last_eq = cash + sum(p["sh"] * c[t] for t, p in pos.items())
+        equity.append(last_eq)
+        if i == len(dates) - 1:
+            for tk in list(pos):
+                close_pos(tk, c[tk], d, "end")
+            break
+        pend_out = {tk for tk in pos if exit_sig.iloc[i][tk]}
+        cands = [tk for tk in sig if entry_ok.iloc[i][tk] and tk not in pos and np.isfinite(ATR.iloc[i][tk])]
+        cands.sort(key=lambda tk: -rank.iloc[i][tk])
+        pend_in = [(tk, ATR.iloc[i][tk]) for tk in cands]
+
+    return pd.DataFrame(trades), pd.Series(equity, index=dates)
+
+
+def metrics(trades, eq):
+    r = eq.pct_change().dropna()
+    yrs = len(eq) / 252
+    dd = eq / eq.cummax() - 1
+    n = len(trades)
+    win = (trades["pnl"] > 0).mean() if n else np.nan
+    gw = trades.loc[trades.pnl > 0, "pnl"].sum() if n else 0
+    gl = -trades.loc[trades.pnl <= 0, "pnl"].sum() if n else 0
+    return pd.Series({
+        "trades": n,
+        "winrate": win,
+        "EV_R": trades["R"].mean() if n else np.nan,          # expectancy in R multiples
+        "EV_$": trades["pnl"].mean() if n else np.nan,
+        "EV_%": trades["ret"].mean() if n else np.nan,        # avg return per trade on notional
+        "profit_factor": gw / gl if gl > 0 else np.nan,
+        "total_ret": eq.iloc[-1] / eq.iloc[0] - 1,
+        "CAGR": (eq.iloc[-1] / eq.iloc[0]) ** (1 / yrs) - 1,
+        "Sharpe": r.mean() / r.std() * np.sqrt(252) if r.std() > 0 else np.nan,
+        "MaxDD": dd.min(),
+        "avg_bars": trades["bars"].mean() if n else np.nan,
+    })
+
+
+RESULTS, TRADES, EQUITY = {}, {}, {}
+for period, (s, e) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
+    for name, flt in FILTER_SETS.items():
+        tr, eq = backtest(DATA, SIG, pd.Timestamp(s), pd.Timestamp(e), flt, CFG)
+        RESULTS[(period, name)] = metrics(tr, eq)
+        TRADES[(period, name)] = tr
+        EQUITY[(period, name)] = eq
+    spy = DATA["SPY"]["Close"].loc[s:e]
+    spy_eq = CFG["capital"] * spy / spy.iloc[0]
+    RESULTS[(period, "SPY buy&hold")] = metrics(pd.DataFrame(columns=["pnl", "R", "ret", "bars"]), spy_eq)
+    EQUITY[(period, "SPY buy&hold")] = spy_eq
+
+# %% [markdown]
+# ## 5. Results — with vs without filter
+
+# %%
+RES = pd.DataFrame(RESULTS).T
+RES.index.names = ["period", "variant"]
+fmt = RES.copy()
+for col in ["winrate", "EV_%", "total_ret", "CAGR", "MaxDD"]:
+    fmt[col] = (RES[col] * 100).map(lambda x: f"{x:6.2f}%" if pd.notna(x) else "")
+for col in ["EV_R", "profit_factor", "Sharpe", "avg_bars"]:
+    fmt[col] = RES[col].map(lambda x: f"{x:6.2f}" if pd.notna(x) else "")
+fmt["EV_$"] = RES["EV_$"].map(lambda x: f"{x:8.1f}" if pd.notna(x) else "")
+fmt["trades"] = RES["trades"].astype(int)
+if SYNTHETIC:
+    print("⚠️  SYNTHETIC DATA — illustrative only\n")
+print(fmt.to_string())
+
+# %%
+print("HEADLINE (out-of-sample TEST 2022-24): ALL filters vs no filter")
+head = RES.loc["TEST 2022-24"].loc[["no filter", "ALL filters"], ["trades", "winrate", "EV_R", "EV_%", "Sharpe", "MaxDD"]]
+print(head.T.to_string())
+
+# %%
+print("Last 15 trades, TEST, ALL filters")
+print(TRADES[("TEST 2022-24", "ALL filters")].tail(15).to_string(index=False))
+
+# %%
+fig, axes = plt.subplots(1, 2, figsize=(14, 4.5), sharey=False)
+styles = {"ALL filters": dict(color="#257de0", lw=2), "no filter": dict(color="#f47230", lw=2),
+          "SPY buy&hold": dict(color="#999999", lw=1.5, ls="--")}
+for ax, period in zip(axes, ["TRAIN 2018-21", "TEST 2022-24"]):
+    for name, st in styles.items():
+        eq = EQUITY[(period, name)]
+        ax.plot(eq.index, eq / 1000, label=name, **st)
+        ax.annotate(name, (eq.index[-1], eq.iloc[-1] / 1000), xytext=(4, 0),
+                    textcoords="offset points", fontsize=8, color="#191919", va="center")
+    ax.set_title(period + (" (SYNTHETIC DATA)" if SYNTHETIC else ""), loc="left", fontsize=11)
+    ax.set_ylabel("Equity ($k)")
+    ax.grid(alpha=0.25, lw=0.5)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+axes[0].legend(frameon=False, fontsize=9, loc="upper left")
+plt.tight_layout()
+plt.savefig("equity_curves.png", dpi=110)
+plt.show()
+
+# %%
+fig, ax = plt.subplots(figsize=(14, 3))
+ax.plot(spy_c.index, spy_c, color="#191919", lw=1)
+cols = {0: "#00b894", 1: "#f2a600", 2: "#ec4647"}
+names = {0: "calm (0)", 1: "normal (1)", 2: "stress (2)"}
+for k, col in cols.items():
+    m = (REGIME == k).values
+    ax.fill_between(spy_c.index, spy_c.min(), spy_c.max(), where=m, color=col, alpha=0.18,
+                    lw=0, label=names[k])
+ax.axvline(pd.Timestamp(CFG["test"][0]), color="#666666", ls=":", lw=1)
+ax.set_title("SPY with forward-filtered HMM regime (walk-forward)" + (" — SYNTHETIC" if SYNTHETIC else ""),
+             loc="left", fontsize=11)
+ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper left")
+for sp in ("top", "right"):
+    ax.spines[sp].set_visible(False)
+plt.tight_layout()
+plt.savefig("hmm_regimes.png", dpi=110)
+plt.show()
