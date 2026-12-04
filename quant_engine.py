@@ -99,7 +99,14 @@ CFG = dict(
     breakout=20,            # 20-day high breakout
     entry_mode="stop",      # "stop": buy-stop order AT the 20-day high, filled intraday (early entry)
                             # "next_open": wait for a close above the high, buy next open (late entry)
-    exit_channel=10,        # exit when close < lowest low of previous 10 days
+    exit_channel=10,        # trend mode: exit when close < lowest low of previous 10 days
+    exit_mode="winrate",    # "winrate": take profit + lock-in + time stop (aims for >50 % winners)
+                            # "trend":   original exits (stop + 10-day-low channel, let winners run)
+    take_profit_R=1.0,      # winrate mode: sell at +1R (R = entry − initial stop)
+    lock_at_R=0.6,          # winrate mode: once price has reached +0.6R ...
+    lock_to_R=0.1,          # ... raise the stop to +0.1R so the trade can no longer lose
+    time_stop=15,           # winrate mode: exit at next open after 15 days without a result
+    trend_sma=200,          # trend filter: stock AND SPY above their 200-day average
     atr_n=20,
     stop_atr=2.0,           # initial stop = entry - 2*ATR
     volz_n=20,
@@ -192,27 +199,43 @@ print(f"{len(STOCKS)} stocks | {CAL[0].date()} → {CAL[-1].date()} | {len(CAL)}
 # %% [markdown]
 # ## 2a. Rolling Hurst exponent (100 days)
 #
-# Generalised Hurst (q = 2) on log prices: `RMS(p[t+L] - p[t]) ∝ L^H` for lags 1-10,
+# Generalised Hurst (q = 2) on log prices: `std(p[t+L] - p[t]) ∝ L^H` for lags 1-10,
 # fitted by OLS on log-log scale inside each trailing window of 100 returns.
-# Calibration on simulated random walks with this exact estimator: median H ≈ 0.49,
-# ~22 % of windows exceed 0.55 by chance (std-based / lags-to-20 variants were biased to ~0.42).
+# `std` removes each window's average move, so H measures *persistence*, not "already went up a lot"
+# (an earlier version used RMS, which let extended stocks through and hurt the win rate).
+# The estimator reads low on short windows, so a fixed offset measured on simulated random walks
+# is added: random walks then have median H = 0.50.
 # H ≈ 0.5 random walk, H > 0.5 persistent / trending, H < 0.5 mean-reverting.
 # (Chosen over classic R/S because R/S is biased upward in short windows.)
 
 # %%
-def rolling_hurst(close, window=100, lags=range(1, 11)):
-    logp = np.log(close.values.astype(float))
-    lags = np.asarray(list(lags))
-    out = np.full(len(logp), np.nan)
-    if len(logp) < window + 1:
-        return pd.Series(out, index=close.index)
+def _hurst_raw(logp, window, lags):
+    """Slope of log std(p[t+L]-p[t]) vs log L in each trailing window. std() removes the
+    window's average move, so a stock that simply went up a lot does NOT get a high H."""
     W = sliding_window_view(logp, window + 1)                 # (N, window+1), ends at t
-    tau = np.stack([np.sqrt(np.mean((W[:, L:] - W[:, :-L]) ** 2, axis=1)) for L in lags], axis=1)
+    tau = np.stack([np.std(W[:, L:] - W[:, :-L], axis=1) for L in lags], axis=1)
     x = np.log(lags)
     y = np.log(np.maximum(tau, 1e-12))
     xc = x - x.mean()
-    H = (y - y.mean(axis=1, keepdims=True)) @ xc / (xc @ xc)  # OLS slope per row
-    out[window:] = H
+    return (y - y.mean(axis=1, keepdims=True)) @ xc / (xc @ xc)  # OLS slope per row
+
+
+def hurst_offset(window, lags, n=20_000, seed=0):
+    """Small-sample bias: on pure random walks the raw estimate is < 0.5. Measure it once."""
+    rw = np.cumsum(np.random.default_rng(seed).normal(0, 0.01, n))
+    return 0.5 - np.median(_hurst_raw(rw, window, np.asarray(list(lags))))
+
+
+HURST_OFFSET = hurst_offset(CFG["hurst_window"], CFG["hurst_lags"])
+print(f"Hurst small-sample bias correction: +{HURST_OFFSET:.3f}")
+
+
+def rolling_hurst(close, window=100, lags=range(1, 11)):
+    logp = np.log(close.values.astype(float))
+    out = np.full(len(logp), np.nan)
+    if len(logp) < window + 1:
+        return pd.Series(out, index=close.index)
+    out[window:] = _hurst_raw(logp, window, np.asarray(list(lags))) + HURST_OFFSET
     return pd.Series(out, index=close.index)
 
 
@@ -328,8 +351,10 @@ def build_signals(df, hurst, regime, cfg):
     f_h = hurst > cfg["hurst_min"]
     f_r = regime == 0
     f_v = volz < cfg["volz_max"]
+    spy = DATA["SPY"]["Close"]
+    f_t = (c > c.rolling(cfg["trend_sma"]).mean()) & (spy > spy.rolling(cfg["trend_sma"]).mean())
     return pd.DataFrame(dict(
-        breakout=breakout, f_hurst=f_h, f_regime=f_r, f_volz=f_v,
+        breakout=breakout, f_hurst=f_h, f_regime=f_r, f_volz=f_v, f_trend=f_t,
         exit_sig=c < ll, atr=atr, volz=volz, hurst=hurst,
         level=hh,            # breakout level for day t, known at close t-1 (buy-stop price)
     ))
@@ -349,7 +374,9 @@ print(f"breakouts: {_s.breakout.sum()} | pass Hurst: {(_s.breakout & _s.f_hurst)
 #   `max_gross` (default 2× equity, margin interest 6 %/yr on borrowed cash)
 # * When more signals fire than capital allows, the highest-Hurst names are taken first;
 #   the `skipped` column counts filtered signals lost to capital limits
-# * Exit: stop hit intraday (fill at stop, or at open on a gap) **or** close < 10-day low → sell next open
+# * Exit, `exit_mode="winrate"` (default): sell at **+1R** target; once +0.6R is reached the stop
+#   moves to **+0.1R** (trade can't lose anymore); after **15 days** sell at next open; initial stop
+#   as usual. `exit_mode="trend"`: original exits (stop, or close < 10-day low → sell next open)
 # * Cost: 0.05 % of notional on every entry and exit; open positions are closed at the end of each window
 # * Train and test windows are run independently, each from fresh capital
 
@@ -360,7 +387,41 @@ FILTER_SETS = {
     "HMM only": ["f_regime"],
     "VolZ only": ["f_volz"],
     "ALL filters": ["f_hurst", "f_regime", "f_volz"],
+    "Trend only": ["f_trend"],
+    "ALL + trend": ["f_hurst", "f_regime", "f_volz", "f_trend"],
 }
+
+
+def open_position(px, stop, cfg):
+    r1 = px - stop
+    tp = px + cfg["take_profit_R"] * r1 if cfg["exit_mode"] == "winrate" else np.inf
+    return dict(px=px, stop=stop, r1=r1, target=tp, peak=px, bars=0)
+
+
+def step_position(p, o, h, l, c, channel_exit, entry_day, cfg):
+    """Advance one open position by one daily bar (shared by portfolio and signal study).
+    Returns (exit_price, reason) for an exit today, or (None, reason) to exit at the next open,
+    or (None, None) to keep holding. With daily bars the order of high/low is unknown, so the
+    stop is always assumed to be hit before the target (worst case)."""
+    p["bars"] += 1
+    if not entry_day:                                  # overnight gaps
+        if o <= p["stop"]:
+            return o, "stop"
+        if o >= p["target"]:
+            return o, "target"
+    if l <= p["stop"]:
+        return p["stop"], "stop" if p["stop"] < p["px"] else "lock"
+    if h >= p["target"] and (not entry_day or c >= p["target"]):
+        return p["target"], "target"
+    p["peak"] = max(p["peak"], h)
+    if cfg["exit_mode"] == "winrate":
+        if p["peak"] >= p["px"] + cfg["lock_at_R"] * p["r1"]:      # takes effect from tomorrow
+            p["stop"] = max(p["stop"], p["px"] + cfg["lock_to_R"] * p["r1"])
+        if p["bars"] >= cfg["time_stop"]:
+            return None, "time"
+    elif channel_exit:
+        return None, "channel"
+    return None, None
 
 
 def backtest(data, sig, start, end, filters, cfg):
@@ -386,7 +447,7 @@ def backtest(data, sig, start, end, filters, cfg):
     RANK = np.nan_to_num(grab(lambda t: sig[t]["hurst"]))
 
     cash, pos, trades, equity = cfg["capital"], {}, [], []
-    pend_in, pend_out = [], set()
+    pend_in, pend_out = [], {}
     last_eq = cfg["capital"]
     skipped = 0                                   # filtered signals not taken (no capital room)
 
@@ -403,10 +464,10 @@ def backtest(data, sig, start, end, filters, cfg):
     for i, d in enumerate(dates):
         o, lo, c = O[i], L[i], C[i]
         # --- at the open: exits first, then entries (decided at yesterday's close)
-        for tk in list(pend_out):
+        for tk, why in list(pend_out.items()):
             if tk in pos:
-                close_pos(tk, o[col[tk]], d, "channel")
-        pend_out.clear()
+                close_pos(tk, o[col[tk]], d, why)
+        pend_out = {}
         for tk, atr, lvl in pend_in:
             if tk in pos:
                 continue
@@ -429,15 +490,16 @@ def backtest(data, sig, start, end, filters, cfg):
                 continue
             fee = px * sh * cfg["cost"]
             cash -= px * sh + fee
-            pos[tk] = dict(px=px, sh=sh, stop=stop, d=d, fee=fee, risk=(px - stop) * sh, bars=0)
+            pos[tk] = dict(open_position(px, stop, cfg), sh=sh, d=d, fee=fee, risk=(px - stop) * sh)
         pend_in = []
-        # --- intraday: protective stops
+        # --- intraday stops / targets, end-of-day stop updates, next-open exit decisions
         for tk in list(pos):
-            p = pos[tk]
-            p["bars"] += 1
-            if lo[col[tk]] <= p["stop"]:
-                fill = p["stop"] if p["d"] == d else min(o[col[tk]], p["stop"])  # entered today → at stop
-                close_pos(tk, fill, d, "stop")
+            j = col[tk]
+            xp, why = step_position(pos[tk], o[j], HI[i, j], lo[j], c[j], EXIT[i, j], pos[tk]["d"] == d, cfg)
+            if xp is not None:
+                close_pos(tk, xp, d, why)
+            elif why is not None:
+                pend_out[tk] = why
         # --- at the close: margin interest, mark to market, then decide tomorrow's orders
         if cash < 0:
             cash += cash * cfg["margin_rate"] / 252
@@ -447,7 +509,6 @@ def backtest(data, sig, start, end, filters, cfg):
             for tk in list(pos):
                 close_pos(tk, c[col[tk]], d, "end")
             break
-        pend_out = {tk for tk in pos if EXIT[i, col[tk]]}
         js = [j for j in np.flatnonzero(ENTRY[i]) if tks[j] not in pos and np.isfinite(ATR[i, j])
               and (not stop_mode or np.isfinite(LEVEL[i + 1, j]))]
         js.sort(key=lambda j: -RANK[i, j])         # strongest trend first when capital is scarce
@@ -513,8 +574,8 @@ if SYNTHETIC:
 print(fmt.to_string())
 
 # %%
-print("HEADLINE (out-of-sample TEST 2022-24): ALL filters vs no filter")
-head = RES.loc["TEST 2022-24"].loc[["no filter", "ALL filters"], ["trades", "winrate", "EV_R", "EV_%", "Sharpe", "MaxDD"]]
+print(f"HEADLINE (out-of-sample TEST 2022-24) | entry={CFG['entry_mode']} exit={CFG['exit_mode']}")
+head = RES.loc["TEST 2022-24"].loc[["no filter", "ALL filters", "ALL + trend"], ["trades", "winrate", "EV_R", "EV_%", "Sharpe", "MaxDD"]]
 print(head.T.to_string())
 
 # %%
@@ -597,15 +658,17 @@ def signal_trades(df, sg, filters, cfg, start, end):
         stop = px - cfg["stop_atr"] * atr[s_]
         if not (np.isfinite(px) and np.isfinite(stop)) or stop <= 0 or stop >= px:
             continue
+        p = open_position(px, stop, cfg)
         j = e
         while True:
-            if lo[j] <= stop:
-                xp, xi = (stop if j == e else min(o[j], stop)), j
+            xp, why = step_position(p, o[j], hi[j], lo[j], c[j], ext[j], j == e, cfg)
+            if xp is not None:
+                xi = j
                 break
             if j == n - 1:
                 xp, xi = c[j], j
                 break
-            if ext[j]:
+            if why is not None:
                 xp, xi = o[j + 1], j + 1
                 break
             j += 1
@@ -698,24 +761,28 @@ print(WINRATE.loc[(slice(None), ["no filter", "ALL filters"], slice(None)), :]
       .drop(index="ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f}"))
 
 # %% [markdown]
-# ### Early vs late entry: buy-stop vs next open (signal-level, all trades)
-# Same filters, same stop and exit; only the entry changes. Look at win rate **and** EV_R.
+# ### Strategy setups compared: entry (early buy-stop vs next open) × exit (win-rate vs trend)
+# Same filters and initial stop; only entry and exit rules change (signal-level, all trades).
+# `winrate` exits aim for >50 % winners by banking +1R and locking in gains; `trend` exits let
+# winners run (low win rate, bigger wins). Compare win rate **and** EV_R in the TEST period.
 
 # %%
 cmp_rows = []
-for mode in ["next_open", "stop"]:
-    cfg_m = {**CFG, "entry_mode": mode}
-    for period, (s0, e0) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
-        for name in ["no filter", "ALL filters"]:
-            r = np.array([x for t in STOCKS
-                          for _, x in signal_trades(DATA[t], SIG[t], FILTER_SETS[name], cfg_m, s0, e0)])
-            if len(r) == 0:
-                continue
-            w, l = r[r > 0], r[r <= 0]
-            cmp_rows.append(dict(entry=mode, period=period, variant=name, trades=len(r),
-                                 winrate=(r > 0).mean(), avg_win_R=w.mean() if len(w) else np.nan,
-                                 avg_loss_R=l.mean() if len(l) else np.nan, EV_R=r.mean()))
-ENTRY_CMP = pd.DataFrame(cmp_rows).set_index(["period", "variant", "entry"]).sort_index()
+for entry_m in ["next_open", "stop"]:
+    for exit_m in ["trend", "winrate"]:
+        cfg_m = {**CFG, "entry_mode": entry_m, "exit_mode": exit_m}
+        for period, (s0, e0) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
+            for name in ["no filter", "ALL filters", "ALL + trend"]:
+                r = np.array([x for t in STOCKS
+                              for _, x in signal_trades(DATA[t], SIG[t], FILTER_SETS[name], cfg_m, s0, e0)])
+                if len(r) == 0:
+                    continue
+                w, l = r[r > 0], r[r <= 0]
+                cmp_rows.append(dict(period=period, variant=name, entry=entry_m, exit=exit_m,
+                                     trades=len(r), winrate=(r > 0).mean(),
+                                     avg_win_R=w.mean() if len(w) else np.nan,
+                                     avg_loss_R=l.mean() if len(l) else np.nan, EV_R=r.mean()))
+SETUP_CMP = pd.DataFrame(cmp_rows).set_index(["period", "variant", "entry", "exit"]).sort_index()
 if SYNTHETIC:
     print("⚠️  SYNTHETIC DATA — illustrative only\n")
-print(ENTRY_CMP.to_string(float_format=lambda x: f"{x:,.3f}"))
+print(SETUP_CMP.to_string(float_format=lambda x: f"{x:,.3f}"))
