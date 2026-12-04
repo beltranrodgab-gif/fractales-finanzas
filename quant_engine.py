@@ -100,8 +100,11 @@ CFG = dict(
     entry_mode="stop",      # "stop": buy-stop order AT the 20-day high, filled intraday (early entry)
                             # "next_open": wait for a close above the high, buy next open (late entry)
     exit_channel=10,        # trend mode: exit when close < lowest low of previous 10 days
-    exit_mode="winrate",    # "winrate": take profit + lock-in + time stop (aims for >50 % winners)
+    exit_mode="hybrid",     # "hybrid":  sell half at +1R, stop → entry, let the rest run (small + big wins)
+                            # "winrate": sell all at +1R, lock-in + time stop (most winners, small)
                             # "trend":   original exits (stop + 10-day-low channel, let winners run)
+    partial_frac=0.5,       # hybrid: fraction sold at the +1R target
+    be_after_partial_R=0.0, # hybrid: stop on the rest moves to entry + 0R (trade can't lose anymore)
     take_profit_R=1.0,      # winrate mode: sell at +1R (R = entry − initial stop)
     lock_at_R=0.6,          # winrate mode: once price has reached +0.6R ...
     lock_to_R=0.1,          # ... raise the stop to +0.1R so the trade can no longer lose
@@ -374,7 +377,10 @@ print(f"breakouts: {_s.breakout.sum()} | pass Hurst: {(_s.breakout & _s.f_hurst)
 #   `max_gross` (default 2× equity, margin interest 6 %/yr on borrowed cash)
 # * When more signals fire than capital allows, the highest-Hurst names are taken first;
 #   the `skipped` column counts filtered signals lost to capital limits
-# * Exit, `exit_mode="winrate"` (default): sell at **+1R** target; once +0.6R is reached the stop
+# * Exit, `exit_mode="hybrid"` (default): sell **half at +1R**, move the stop on the rest to the
+#   entry price (the trade can no longer lose), let the rest run until close < 10-day low.
+#   Before +1R: initial stop, 10-day-low exit, 15-day time stop.
+# * Exit, `exit_mode="winrate"`: sell at **+1R** target; once +0.6R is reached the stop
 #   moves to **+0.1R** (trade can't lose anymore); after **15 days** sell at next open; initial stop
 #   as usual. `exit_mode="trend"`: original exits (stop, or close < 10-day low → sell next open)
 # * Cost: 0.05 % of notional on every entry and exit; open positions are closed at the end of each window
@@ -394,34 +400,53 @@ FILTER_SETS = {
 
 def open_position(px, stop, cfg):
     r1 = px - stop
-    tp = px + cfg["take_profit_R"] * r1 if cfg["exit_mode"] == "winrate" else np.inf
-    return dict(px=px, stop=stop, r1=r1, target=tp, peak=px, bars=0)
+    tp = px + cfg["take_profit_R"] * r1 if cfg["exit_mode"] in ("winrate", "hybrid") else np.inf
+    return dict(px=px, stop=stop, r1=r1, target=tp, peak=px, bars=0, partial_done=False)
 
 
 def step_position(p, o, h, l, c, channel_exit, entry_day, cfg):
     """Advance one open position by one daily bar (shared by portfolio and signal study).
-    Returns (exit_price, reason) for an exit today, or (None, reason) to exit at the next open,
-    or (None, None) to keep holding. With daily bars the order of high/low is unknown, so the
-    stop is always assumed to be hit before the target (worst case)."""
+    Returns (exit_price, reason, partial_price):
+      exit_price set   → close the (remaining) position today at that price
+      exit_price None, reason set → close at the next open
+      partial_price set → (hybrid) sell `partial_frac` of the position today at that price
+    With daily bars the order of high/low is unknown, so the stop is always assumed to be hit
+    before the target (worst case)."""
     p["bars"] += 1
+    hybrid = cfg["exit_mode"] == "hybrid"
+    partial = None
     if not entry_day:                                  # overnight gaps
         if o <= p["stop"]:
-            return o, "stop"
+            return o, "stop" if p["stop"] < p["px"] else "lock", None
         if o >= p["target"]:
-            return o, "target"
-    if l <= p["stop"]:
-        return p["stop"], "stop" if p["stop"] < p["px"] else "lock"
-    if h >= p["target"] and (not entry_day or c >= p["target"]):
-        return p["target"], "target"
+            if not hybrid:
+                return o, "target", None
+            partial = o
+    if partial is None and l <= p["stop"]:
+        return p["stop"], "stop" if p["stop"] < p["px"] else "lock", None
+    if partial is None and h >= p["target"] and (not entry_day or c >= p["target"]):
+        if not hybrid:
+            return p["target"], "target", None
+        partial = p["target"]
+    if partial is not None:                            # hybrid: bank part, protect the rest
+        p["partial_done"] = True
+        p["target"] = np.inf
+        p["stop"] = max(p["stop"], p["px"] + cfg["be_after_partial_R"] * p["r1"])  # from tomorrow
     p["peak"] = max(p["peak"], h)
+    if hybrid:
+        if not p["partial_done"] and p["bars"] >= cfg["time_stop"]:
+            return None, "time", partial
+        if channel_exit:
+            return None, "channel" if not p["partial_done"] else "runner", partial
+        return None, None, partial
     if cfg["exit_mode"] == "winrate":
         if p["peak"] >= p["px"] + cfg["lock_at_R"] * p["r1"]:      # takes effect from tomorrow
             p["stop"] = max(p["stop"], p["px"] + cfg["lock_to_R"] * p["r1"])
         if p["bars"] >= cfg["time_stop"]:
-            return None, "time"
+            return None, "time", None
     elif channel_exit:
-        return None, "channel"
-    return None, None
+        return None, "channel", None
+    return None, None, None
 
 
 def backtest(data, sig, start, end, filters, cfg):
@@ -456,10 +481,22 @@ def backtest(data, sig, start, end, filters, cfg):
         p = pos.pop(tk)
         fee = px * p["sh"] * cfg["cost"]
         cash += px * p["sh"] - fee
-        pnl = (px - p["px"]) * p["sh"] - fee - p["fee"]
+        pnl = p["realized"] + (px - p["px"]) * p["sh"] - fee - p["fee"]
         trades.append(dict(ticker=tk, entry_date=p["d"], entry=p["px"], exit_date=d, exit=px,
-                           shares=p["sh"], pnl=pnl, R=pnl / p["risk"],
-                           ret=pnl / (p["px"] * p["sh"]), bars=p["bars"], reason=reason))
+                           shares=p["sh0"], pnl=pnl, R=pnl / p["risk"],
+                           ret=pnl / (p["px"] * p["sh0"]), bars=p["bars"],
+                           reason=("partial+" if p["partial_done"] else "") + reason))
+
+    def sell_partial(tk, px):
+        nonlocal cash
+        p = pos[tk]
+        n_sell = np.floor(p["sh"] * cfg["partial_frac"])
+        if n_sell < 1:
+            return
+        fee = px * n_sell * cfg["cost"]
+        cash += px * n_sell - fee
+        p["realized"] += (px - p["px"]) * n_sell - fee
+        p["sh"] -= n_sell
 
     for i, d in enumerate(dates):
         o, lo, c = O[i], L[i], C[i]
@@ -490,12 +527,16 @@ def backtest(data, sig, start, end, filters, cfg):
                 continue
             fee = px * sh * cfg["cost"]
             cash -= px * sh + fee
-            pos[tk] = dict(open_position(px, stop, cfg), sh=sh, d=d, fee=fee, risk=(px - stop) * sh)
+            pos[tk] = dict(open_position(px, stop, cfg), sh=sh, sh0=sh, realized=0.0, d=d, fee=fee,
+                           risk=(px - stop) * sh)
         pend_in = []
         # --- intraday stops / targets, end-of-day stop updates, next-open exit decisions
         for tk in list(pos):
             j = col[tk]
-            xp, why = step_position(pos[tk], o[j], HI[i, j], lo[j], c[j], EXIT[i, j], pos[tk]["d"] == d, cfg)
+            xp, why, part = step_position(pos[tk], o[j], HI[i, j], lo[j], c[j], EXIT[i, j],
+                                          pos[tk]["d"] == d, cfg)
+            if part is not None:
+                sell_partial(tk, part)
             if xp is not None:
                 close_pos(tk, xp, d, why)
             elif why is not None:
@@ -659,9 +700,14 @@ def signal_trades(df, sg, filters, cfg, start, end):
         if not (np.isfinite(px) and np.isfinite(stop)) or stop <= 0 or stop >= px:
             continue
         p = open_position(px, stop, cfg)
+        left, acc = 1.0, 0.0                             # fraction still held, banked P&L per share
         j = e
         while True:
-            xp, why = step_position(p, o[j], hi[j], lo[j], c[j], ext[j], j == e, cfg)
+            xp, why, part = step_position(p, o[j], hi[j], lo[j], c[j], ext[j], j == e, cfg)
+            if part is not None:
+                f = cfg["partial_frac"]
+                acc += f * (part - px) - cfg["cost"] * f * part
+                left -= f
             if xp is not None:
                 xi = j
                 break
@@ -672,7 +718,7 @@ def signal_trades(df, sg, filters, cfg, start, end):
                 xp, xi = o[j + 1], j + 1
                 break
             j += 1
-        r = ((xp - px) - cfg["cost"] * (px + xp)) / (px - stop)
+        r = (acc + left * (xp - px) - cfg["cost"] * (px + left * xp)) / (px - stop)
         out.append((d.index[e], r))
         free = xi + 1
     return out
@@ -761,15 +807,15 @@ print(WINRATE.loc[(slice(None), ["no filter", "ALL filters"], slice(None)), :]
       .drop(index="ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f}"))
 
 # %% [markdown]
-# ### Strategy setups compared: entry (early buy-stop vs next open) × exit (win-rate vs trend)
+# ### Strategy setups compared: entry (early buy-stop vs next open) × exit (trend / win-rate / hybrid)
 # Same filters and initial stop; only entry and exit rules change (signal-level, all trades).
 # `winrate` exits aim for >50 % winners by banking +1R and locking in gains; `trend` exits let
-# winners run (low win rate, bigger wins). Compare win rate **and** EV_R in the TEST period.
+# winners run (low win rate, bigger wins); `hybrid` sells half at +1R and lets the rest run. Compare win rate **and** EV_R in the TEST period.
 
 # %%
 cmp_rows = []
 for entry_m in ["next_open", "stop"]:
-    for exit_m in ["trend", "winrate"]:
+    for exit_m in ["trend", "winrate", "hybrid"]:
         cfg_m = {**CFG, "entry_mode": entry_m, "exit_mode": exit_m}
         for period, (s0, e0) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
             for name in ["no filter", "ALL filters", "ALL + trend"]:
