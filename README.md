@@ -13,7 +13,7 @@ A Colab-ready demo: a Hurst + HMM regime filter on a 20-day breakout strategy, b
 | Data | SPY, ^VIX + current S&P 500 members fetched from Wikipedia (`UNIVERSE = "sp500"`, default; falls back to `"sp100"`), ~100 large caps (`"sp100"`) or the original 20 (`"demo20"`), daily 2018-2024, `yfinance` adjusted OHLCV. All lists are today's large caps, so results carry survivorship bias |
 | Hurst | Rolling 100-return generalised Hurst (q=2, lags 1-10) per stock; calibrated ≈0.49 on random walks |
 | HMM | 3-state Gaussian HMM on `[SPY log return, 20d realised vol, log VIX]`; **forward-filtered** (causal) probabilities; expanding refit each test year; states sorted by vol → 0 = calm |
-| Signal | Close > prior 20-day high, entered at **next open**, only if `H > 0.55`, `HMM == 0`, `VolumeZ < 2` |
+| Signal | 20-day-high breakout, only if `H > 0.55`, `HMM == 0`, `VolumeZ < 2`. `entry_mode="stop"` (default): buy-stop at the 20-day high, filled intraday at `max(open, level)` (early entry). `"next_open"`: close above the high, buy next open (late entry). A cell compares both |
 | Risk | Stop = entry − 2·ATR(20), size = 0.5 % equity / stop distance, ≤20 % per name, ≤2× gross (`max_gross`; 6 %/yr margin interest on borrowed cash). Set `max_gross=1.0` for no leverage |
 | Exit | Stop hit intraday, or close < prior 10-day low → next open |
 | Costs | 0.05 % of notional per side |

@@ -96,7 +96,9 @@ CFG = dict(
     hurst_window=100,       # returns in each Hurst window
     hurst_lags=range(1, 11),
     hurst_min=0.55,
-    breakout=20,            # close > highest high of previous 20 days
+    breakout=20,            # 20-day high breakout
+    entry_mode="stop",      # "stop": buy-stop order AT the 20-day high, filled intraday (early entry)
+                            # "next_open": wait for a close above the high, buy next open (late entry)
     exit_channel=10,        # exit when close < lowest low of previous 10 days
     atr_n=20,
     stop_atr=2.0,           # initial stop = entry - 2*ATR
@@ -300,6 +302,16 @@ print("Regime frequency:\n", REGIME.value_counts(normalize=True).sort_index().ro
 
 # %% [markdown]
 # ## 3. Signals: 20-day breakout + filters
+#
+# **Two entry modes** (`CFG["entry_mode"]`), both lookahead-free:
+# * `"next_open"`: close on day t above the prior 20-day high, and the filters pass at close t
+#   → buy at the open of t+1. You buy *after* the breakout, often after an overnight gap.
+# * `"stop"` (default, early entry): at close t, for every stock whose filters pass, place a
+#   **buy-stop at the 20-day high** (known at close t). If day t+1 trades through it, fill at
+#   `max(open, level)`, i.e. at the breakout price, or at the open if it gapped above.
+#   The filters (incl. VolumeZ) use data up to close t, because the breakout day's volume
+#   isn't known when the order fills. If the stop is also hit on the entry day, we assume the
+#   worst case: stopped out.
 
 # %%
 def build_signals(df, hurst, regime, cfg):
@@ -319,6 +331,7 @@ def build_signals(df, hurst, regime, cfg):
     return pd.DataFrame(dict(
         breakout=breakout, f_hurst=f_h, f_regime=f_r, f_volz=f_v,
         exit_sig=c < ll, atr=atr, volz=volz, hurst=hurst,
+        level=hh,            # breakout level for day t, known at close t-1 (buy-stop price)
     ))
 
 
@@ -331,7 +344,7 @@ print(f"breakouts: {_s.breakout.sum()} | pass Hurst: {(_s.breakout & _s.f_hurst)
 # %% [markdown]
 # ## 4. Event-driven portfolio backtest
 #
-# * Signal at close *t* → buy at **open t+1**; stop = open − 2·ATR(t)
+# * Entry per `entry_mode` (see section 3); stop = entry − 2·ATR(t)
 # * Size: `shares = 0.5 % · equity / (entry − stop)`, capped at 20 % notional per name and
 #   `max_gross` (default 2× equity, margin interest 6 %/yr on borrowed cash)
 # * When more signals fire than capital allows, the highest-Hurst names are taken first;
@@ -358,12 +371,16 @@ def backtest(data, sig, start, end, filters, cfg):
     O = grab(lambda t: data[t]["Open"])
     L = grab(lambda t: data[t]["Low"])
     C = grab(lambda t: data[t]["Close"])
+    stop_mode = cfg["entry_mode"] == "stop"
+
     def entry_ok(t):
-        ok = sig[t]["breakout"].astype(bool)
+        ok = pd.Series(True, index=sig[t].index) if stop_mode else sig[t]["breakout"].astype(bool)
         for f in filters:
             ok = ok & sig[t][f].fillna(False).astype(bool)
         return ok
-    ENTRY = grab(entry_ok).astype(bool)
+    ENTRY = grab(entry_ok).astype(bool)        # stop mode: "filters pass → place buy-stop tomorrow"
+    HI = grab(lambda t: data[t]["High"])
+    LEVEL = grab(lambda t: sig[t]["level"])
     EXIT = grab(lambda t: sig[t]["exit_sig"]).astype(bool)
     ATR = grab(lambda t: sig[t]["atr"])
     RANK = np.nan_to_num(grab(lambda t: sig[t]["hurst"]))
@@ -390,10 +407,16 @@ def backtest(data, sig, start, end, filters, cfg):
             if tk in pos:
                 close_pos(tk, o[col[tk]], d, "channel")
         pend_out.clear()
-        for tk, atr in pend_in:
+        for tk, atr, lvl in pend_in:
             if tk in pos:
                 continue
-            px = o[col[tk]]
+            j = col[tk]
+            if lvl is None:                       # next_open mode
+                px = o[j]
+            else:                                 # buy-stop: needs today's high to reach the level
+                if not HI[i, j] >= lvl:
+                    continue
+                px = max(o[j], lvl)
             stop = px - cfg["stop_atr"] * atr
             if not np.isfinite(px) or stop <= 0 or stop >= px:
                 continue
@@ -413,7 +436,8 @@ def backtest(data, sig, start, end, filters, cfg):
             p = pos[tk]
             p["bars"] += 1
             if lo[col[tk]] <= p["stop"]:
-                close_pos(tk, min(o[col[tk]], p["stop"]), d, "stop")
+                fill = p["stop"] if p["d"] == d else min(o[col[tk]], p["stop"])  # entered today → at stop
+                close_pos(tk, fill, d, "stop")
         # --- at the close: margin interest, mark to market, then decide tomorrow's orders
         if cash < 0:
             cash += cash * cfg["margin_rate"] / 252
@@ -424,9 +448,10 @@ def backtest(data, sig, start, end, filters, cfg):
                 close_pos(tk, c[col[tk]], d, "end")
             break
         pend_out = {tk for tk in pos if EXIT[i, col[tk]]}
-        js = [j for j in np.flatnonzero(ENTRY[i]) if tks[j] not in pos and np.isfinite(ATR[i, j])]
+        js = [j for j in np.flatnonzero(ENTRY[i]) if tks[j] not in pos and np.isfinite(ATR[i, j])
+              and (not stop_mode or np.isfinite(LEVEL[i + 1, j]))]
         js.sort(key=lambda j: -RANK[i, j])         # strongest trend first when capital is scarce
-        pend_in = [(tks[j], ATR[i, j]) for j in js]
+        pend_in = [(tks[j], ATR[i, j], LEVEL[i + 1, j] if stop_mode else None) for j in js]
 
     trades = pd.DataFrame(trades, columns=["ticker", "entry_date", "entry", "exit_date", "exit",
                                            "shares", "pnl", "R", "ret", "bars", "reason"])
@@ -551,24 +576,31 @@ plt.show()
 def signal_trades(df, sg, filters, cfg, start, end):
     d = df.loc[start:end]
     g = sg.loc[start:end]
-    ok = g["breakout"].astype(bool)
+    stop_mode = cfg["entry_mode"] == "stop"
+    ok = pd.Series(True, index=g.index) if stop_mode else g["breakout"].astype(bool)
     for f in filters:
         ok = ok & g[f].fillna(False).astype(bool)
     o, lo, c = d["Open"].to_numpy(), d["Low"].to_numpy(), d["Close"].to_numpy()
+    hi, lvl = d["High"].to_numpy(), g["level"].to_numpy()
     atr, ext = g["atr"].to_numpy(), g["exit_sig"].fillna(False).to_numpy(bool)
     n, out, free = len(d), [], 0
     for s_ in np.flatnonzero(ok.to_numpy()[:-1]):
         if s_ < free:
             continue                                     # already in a trade on this stock
         e = s_ + 1
-        px = o[e]
+        if stop_mode:
+            if not hi[e] >= lvl[e]:
+                continue                                 # buy-stop not triggered
+            px = max(o[e], lvl[e])
+        else:
+            px = o[e]
         stop = px - cfg["stop_atr"] * atr[s_]
         if not (np.isfinite(px) and np.isfinite(stop)) or stop <= 0 or stop >= px:
             continue
         j = e
         while True:
             if lo[j] <= stop:
-                xp, xi = min(o[j], stop), j
+                xp, xi = (stop if j == e else min(o[j], stop)), j
                 break
             if j == n - 1:
                 xp, xi = c[j], j
@@ -664,3 +696,26 @@ print(WINRATE.xs("ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f
 print("\nBy year, ALL filters vs no filter:")
 print(WINRATE.loc[(slice(None), ["no filter", "ALL filters"], slice(None)), :]
       .drop(index="ALL", level="year").to_string(float_format=lambda x: f"{x:,.3f}"))
+
+# %% [markdown]
+# ### Early vs late entry: buy-stop vs next open (signal-level, all trades)
+# Same filters, same stop and exit; only the entry changes. Look at win rate **and** EV_R.
+
+# %%
+cmp_rows = []
+for mode in ["next_open", "stop"]:
+    cfg_m = {**CFG, "entry_mode": mode}
+    for period, (s0, e0) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
+        for name in ["no filter", "ALL filters"]:
+            r = np.array([x for t in STOCKS
+                          for _, x in signal_trades(DATA[t], SIG[t], FILTER_SETS[name], cfg_m, s0, e0)])
+            if len(r) == 0:
+                continue
+            w, l = r[r > 0], r[r <= 0]
+            cmp_rows.append(dict(entry=mode, period=period, variant=name, trades=len(r),
+                                 winrate=(r > 0).mean(), avg_win_R=w.mean() if len(w) else np.nan,
+                                 avg_loss_R=l.mean() if len(l) else np.nan, EV_R=r.mean()))
+ENTRY_CMP = pd.DataFrame(cmp_rows).set_index(["period", "variant", "entry"]).sort_index()
+if SYNTHETIC:
+    print("⚠️  SYNTHETIC DATA — illustrative only\n")
+print(ENTRY_CMP.to_string(float_format=lambda x: f"{x:,.3f}"))
