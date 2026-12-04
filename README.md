@@ -10,7 +10,7 @@ A Colab-ready demo: a Hurst + HMM regime filter on a 20-day breakout strategy, b
 
 | Step | Detail |
 |---|---|
-| Data | SPY, ^VIX + ~100 S&P 100-style large caps (`UNIVERSE = "sp100"`, default) or the original 20 (`"demo20"`), daily 2018-2024, `yfinance` adjusted OHLCV. Both lists are today's large caps, so results carry survivorship bias |
+| Data | SPY, ^VIX + current S&P 500 members fetched from Wikipedia (`UNIVERSE = "sp500"`, default; falls back to `"sp100"`), ~100 large caps (`"sp100"`) or the original 20 (`"demo20"`), daily 2018-2024, `yfinance` adjusted OHLCV. All lists are today's large caps, so results carry survivorship bias |
 | Hurst | Rolling 100-return generalised Hurst (q=2, lags 1-10) per stock; calibrated ≈0.49 on random walks |
 | HMM | 3-state Gaussian HMM on `[SPY log return, 20d realised vol, log VIX]`; **forward-filtered** (causal) probabilities; expanding refit each test year; states sorted by vol → 0 = calm |
 | Signal | Close > prior 20-day high, entered at **next open**, only if `H > 0.55`, `HMM == 0`, `VolumeZ < 2` |
@@ -18,6 +18,7 @@ A Colab-ready demo: a Hurst + HMM regime filter on a 20-day breakout strategy, b
 | Exit | Stop hit intraday, or close < prior 10-day low → next open |
 | Costs | 0.05 % of notional per side |
 | Walk-forward | Train 2018-2021 (HMM fit in-sample), test 2022-2024 (HMM fit on past data only) |
+| Reliability | Signal-level study: every filtered signal traded on its own (no capital limit), with month-cluster bootstrap 95 % CIs for win rate and EV, P(EV ≤ 0), and a paired bootstrap test of filter vs no filter |
 | Output | Trades, signals skipped for lack of capital, win rate, EV (R, $, %), profit factor, CAGR, Sharpe, MaxDD for no filter / each filter alone / all filters / SPY, plus equity and regime charts |
 
 ## Files

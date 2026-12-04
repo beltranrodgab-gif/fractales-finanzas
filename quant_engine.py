@@ -67,7 +67,25 @@ UNIVERSES = {
         "QCOM", "RTX", "SBUX", "SCHW", "SO", "SPG", "T", "TGT", "TMO", "TMUS", "TSLA", "TXN", "UNH",
         "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM", "ADP", "BKR", "MU"],
 }
-UNIVERSE = "sp100"          # "sp100" (~100 stocks, many more trades) or "demo20" (original)
+UNIVERSE = "sp500"          # "sp500" (~500, most trades) | "sp100" (~100) | "demo20" (original 20)
+
+
+def get_sp500():
+    """Current S&P 500 members from Wikipedia (survivorship-biased: today's members)."""
+    import io, requests
+    html = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+                        headers={"User-Agent": "Mozilla/5.0 (research notebook)"}, timeout=20).text
+    tbl = pd.read_html(io.StringIO(html))[0]
+    return sorted(tbl["Symbol"].astype(str).str.replace(".", "-", regex=False).unique())
+
+
+if UNIVERSE == "sp500":
+    try:
+        UNIVERSES["sp500"] = get_sp500()
+    except Exception as exc:
+        print(f"⚠️  Could not fetch S&P 500 list ({type(exc).__name__}); falling back to sp100")
+        UNIVERSE = "sp100"
+print(f"Universe: {UNIVERSE} ({len(UNIVERSES[UNIVERSE])} tickers)")
 
 CFG = dict(
     start="2018-01-01",
@@ -109,7 +127,7 @@ def download_yf(cfg):
         if s not in raw.columns.get_level_values(0):
             continue
         df = raw[s][["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
-        if len(df) > 250:
+        if len(df) > 250 + CFG["hurst_window"]:   # need >1y after the Hurst warm-up
             data[s.replace("^", "")] = df
     if "SPY" not in data or "VIX" not in data:
         raise RuntimeError("SPY / VIX download failed")
@@ -516,3 +534,107 @@ for sp in ("top", "right"):
 plt.tight_layout()
 plt.savefig("hmm_regimes.png", dpi=110)
 plt.show()
+
+# %% [markdown]
+# ## 6. Reliability — signal-level study with confidence intervals
+#
+# The portfolio backtest above can only take trades it has capital for, so its trade count is
+# capped. To judge whether the *edge* is real, every filtered signal is traded **on its own**
+# here (same entry, stop, exit and costs; one open trade per stock at a time; trades closed at
+# the end of each period). That gives far more trades.
+#
+# Trades on the same days are correlated (they share market moves), so ordinary t-tests
+# overstate certainty. Confidence intervals therefore use a **bootstrap that resamples whole
+# months** (cluster bootstrap), which is more honest.
+
+# %%
+def signal_trades(df, sg, filters, cfg, start, end):
+    d = df.loc[start:end]
+    g = sg.loc[start:end]
+    ok = g["breakout"].astype(bool)
+    for f in filters:
+        ok = ok & g[f].fillna(False).astype(bool)
+    o, lo, c = d["Open"].to_numpy(), d["Low"].to_numpy(), d["Close"].to_numpy()
+    atr, ext = g["atr"].to_numpy(), g["exit_sig"].fillna(False).to_numpy(bool)
+    n, out, free = len(d), [], 0
+    for s_ in np.flatnonzero(ok.to_numpy()[:-1]):
+        if s_ < free:
+            continue                                     # already in a trade on this stock
+        e = s_ + 1
+        px = o[e]
+        stop = px - cfg["stop_atr"] * atr[s_]
+        if not (np.isfinite(px) and np.isfinite(stop)) or stop <= 0 or stop >= px:
+            continue
+        j = e
+        while True:
+            if lo[j] <= stop:
+                xp, xi = min(o[j], stop), j
+                break
+            if j == n - 1:
+                xp, xi = c[j], j
+                break
+            if ext[j]:
+                xp, xi = o[j + 1], j + 1
+                break
+            j += 1
+        r = ((xp - px) - cfg["cost"] * (px + xp)) / (px - stop)
+        out.append((d.index[e], r))
+        free = xi + 1
+    return out
+
+
+def cluster_boot(month_groups, n_boot=2000, seed=0):
+    """Resample months with replacement; returns array of pooled means."""
+    rng = np.random.default_rng(seed)
+    sums = np.array([g.sum() for g in month_groups])
+    cnts = np.array([len(g) for g in month_groups])
+    idx = rng.integers(0, len(sums), size=(n_boot, len(sums)))
+    return sums[idx].sum(1) / np.maximum(cnts[idx].sum(1), 1)
+
+
+SIGSTUDY = {}
+for period, (s0, e0) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
+    for name, flt in FILTER_SETS.items():
+        rows = []
+        for t in STOCKS:
+            rows += [(t, d, r) for d, r in signal_trades(DATA[t], SIG[t], flt, CFG, s0, e0)]
+        SIGSTUDY[(period, name)] = pd.DataFrame(rows, columns=["ticker", "date", "R"])
+
+rel = {}
+for key, df in SIGSTUDY.items():
+    if df.empty:
+        continue
+    m = df.groupby(df["date"].dt.to_period("M"))
+    win_boot = cluster_boot([(g.R > 0).to_numpy(float) for _, g in m])
+    ev_boot = cluster_boot([g.R.to_numpy() for _, g in m])
+    rel[key] = {
+        "trades": len(df),
+        "winrate": (df.R > 0).mean(),
+        "win_lo95": np.percentile(win_boot, 2.5), "win_hi95": np.percentile(win_boot, 97.5),
+        "EV_R": df.R.mean(),
+        "EV_lo95": np.percentile(ev_boot, 2.5), "EV_hi95": np.percentile(ev_boot, 97.5),
+        "P(EV<=0)": (ev_boot <= 0).mean(),
+    }
+REL = pd.DataFrame(rel).T
+REL.index.names = ["period", "variant"]
+if SYNTHETIC:
+    print("⚠️  SYNTHETIC DATA — illustrative only\n")
+print(REL.to_string(float_format=lambda x: f"{x:,.3f}"))
+
+# %%
+# Does the filter improve EV? Paired month-cluster bootstrap of EV(ALL filters) − EV(no filter).
+for period in ["TRAIN 2018-21", "TEST 2022-24"]:
+    a, b = SIGSTUDY[(period, "ALL filters")], SIGSTUDY[(period, "no filter")]
+    if a.empty or b.empty:
+        continue
+    a = a.assign(m=a.date.dt.to_period("M")); b = b.assign(m=b.date.dt.to_period("M"))
+    months = sorted(set(b.m))
+    ga, gb = a.groupby("m").R, b.groupby("m").R
+    sa = np.array([ga.sum().get(k, 0.0) for k in months]); na = np.array([ga.size().get(k, 0) for k in months])
+    sb = np.array([gb.sum().get(k, 0.0) for k in months]); nb = np.array([gb.size().get(k, 0) for k in months])
+    idx = np.random.default_rng(1).integers(0, len(months), size=(2000, len(months)))
+    diff = sa[idx].sum(1) / np.maximum(na[idx].sum(1), 1) - sb[idx].sum(1) / np.maximum(nb[idx].sum(1), 1)
+    print(f"{period}: EV_R filter − no filter = {a.R.mean() - b.R.mean():+.3f} R  "
+          f"95% CI [{np.percentile(diff, 2.5):+.3f}, {np.percentile(diff, 97.5):+.3f}]  "
+          f"P(filter not better) = {(diff <= 0).mean():.3f}")
+print("\nRule of thumb: the filter is reliably better only if the CI is above 0 in the TEST period.")
