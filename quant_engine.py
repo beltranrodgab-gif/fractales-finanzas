@@ -2,7 +2,7 @@
 # # Fractales Finanzas — Demo Quant Engine
 #
 # **Pipeline**
-# 1. Download SPY + 20 large caps + VIX (daily, 2018-2024) with `yfinance`
+# 1. Download SPY + VIX + ~100 large caps (or the original 20 via `UNIVERSE`), daily 2018-2024, with `yfinance`
 # 2. Rolling **Hurst exponent (100 d)** per stock + **3-state Gaussian HMM** on
 #    `[SPY log return, SPY 20d realized vol, log VIX]` — **no lookahead**
 #    (forward-filtered probabilities only, HMM fitted on past data only)
@@ -51,13 +51,30 @@ pd.set_option("display.float_format", lambda x: f"{x:,.4f}")
 # ## 0. Configuration
 
 # %%
+# Universe choice. The filters are unchanged across universes: more stocks give the same rules
+# more chances to fire, so the trade count grows without loosening H>0.55 / HMM=0 / VolumeZ<2.
+# NOTE: both lists are *today's* large caps → survivorship bias (2018 investors could not know them).
+UNIVERSES = {
+    "demo20": ["AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "JPM", "JNJ", "V", "PG",
+               "XOM", "UNH", "HD", "MA", "BAC", "KO", "PEP", "CSCO", "INTC", "WMT"],
+    "sp100": [  # S&P 100-style large caps with full 2018-2024 history
+        "AAPL", "ABBV", "ABT", "ACN", "ADBE", "AIG", "AMD", "AMGN", "AMT", "AMZN", "AVGO", "AXP",
+        "BA", "BAC", "BK", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP",
+        "COST", "CRM", "CSCO", "CVS", "CVX", "DE", "DHR", "DIS", "DUK", "EMR", "F", "FDX", "GD",
+        "GE", "GILD", "GM", "GOOGL", "GS", "HD", "HON", "IBM", "INTC", "INTU", "ISRG", "JNJ", "JPM",
+        "KHC", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO",
+        "MRK", "MS", "MSFT", "NEE", "NFLX", "NKE", "NVDA", "ORCL", "PEP", "PFE", "PG", "PM", "PYPL",
+        "QCOM", "RTX", "SBUX", "SCHW", "SO", "SPG", "T", "TGT", "TMO", "TMUS", "TSLA", "TXN", "UNH",
+        "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM", "ADP", "BKR", "MU"],
+}
+UNIVERSE = "sp100"          # "sp100" (~100 stocks, many more trades) or "demo20" (original)
+
 CFG = dict(
     start="2018-01-01",
     end="2024-12-31",
     train=("2018-01-01", "2021-12-31"),
     test=("2022-01-01", "2024-12-31"),
-    tickers=["AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "JPM", "JNJ", "V", "PG",
-             "XOM", "UNH", "HD", "MA", "BAC", "KO", "PEP", "CSCO", "INTC", "WMT"],
+    tickers=UNIVERSES[UNIVERSE],
     hurst_window=100,       # returns in each Hurst window
     hurst_lags=range(1, 11),
     hurst_min=0.55,
@@ -72,7 +89,8 @@ CFG = dict(
     cost=0.0005,            # 0.05 % per side, on notional
     risk=0.005,             # 0.5 % of equity at risk per trade
     max_pos_pct=0.20,       # cap notional per position
-    max_gross=1.00,         # no leverage
+    max_gross=2.00,         # max gross exposure (2.0 = Reg-T margin; 1.0 = no leverage)
+    margin_rate=0.06,       # annual interest charged on borrowed cash (negative balance)
     capital=100_000.0,
     allow_synthetic=True,   # only used if the download fails (no internet)
 )
@@ -296,7 +314,10 @@ print(f"breakouts: {_s.breakout.sum()} | pass Hurst: {(_s.breakout & _s.f_hurst)
 # ## 4. Event-driven portfolio backtest
 #
 # * Signal at close *t* → buy at **open t+1**; stop = open − 2·ATR(t)
-# * Size: `shares = 0.5 % · equity / (entry − stop)`, capped at 20 % notional per name and 100 % gross
+# * Size: `shares = 0.5 % · equity / (entry − stop)`, capped at 20 % notional per name and
+#   `max_gross` (default 2× equity, margin interest 6 %/yr on borrowed cash)
+# * When more signals fire than capital allows, the highest-Hurst names are taken first;
+#   the `skipped` column counts filtered signals lost to capital limits
 # * Exit: stop hit intraday (fill at stop, or at open on a gap) **or** close < 10-day low → sell next open
 # * Cost: 0.05 % of notional on every entry and exit; open positions are closed at the end of each window
 # * Train and test windows are run independently, each from fresh capital
@@ -313,20 +334,26 @@ FILTER_SETS = {
 
 def backtest(data, sig, start, end, filters, cfg):
     dates = CAL[(CAL >= start) & (CAL <= end)]
-    O = pd.DataFrame({t: data[t]["Open"] for t in sig}).loc[dates]
-    H = pd.DataFrame({t: data[t]["High"] for t in sig}).loc[dates]
-    L = pd.DataFrame({t: data[t]["Low"] for t in sig}).loc[dates]
-    C = pd.DataFrame({t: data[t]["Close"] for t in sig}).loc[dates]
-    entry_ok = pd.DataFrame({t: sig[t]["breakout"] & np.logical_and.reduce(
-        [sig[t][f].fillna(False) for f in filters] + [pd.Series(True, index=sig[t].index)])
-        for t in sig}).loc[dates]
-    exit_sig = pd.DataFrame({t: sig[t]["exit_sig"] for t in sig}).loc[dates]
-    ATR = pd.DataFrame({t: sig[t]["atr"] for t in sig}).loc[dates]
-    rank = pd.DataFrame({t: sig[t]["hurst"] for t in sig}).loc[dates].fillna(0)
+    tks = list(sig)
+    col = {tk: j for j, tk in enumerate(tks)}
+    grab = lambda f: pd.DataFrame({t: f(t) for t in tks}).loc[dates].to_numpy()
+    O = grab(lambda t: data[t]["Open"])
+    L = grab(lambda t: data[t]["Low"])
+    C = grab(lambda t: data[t]["Close"])
+    def entry_ok(t):
+        ok = sig[t]["breakout"].astype(bool)
+        for f in filters:
+            ok = ok & sig[t][f].fillna(False).astype(bool)
+        return ok
+    ENTRY = grab(entry_ok).astype(bool)
+    EXIT = grab(lambda t: sig[t]["exit_sig"]).astype(bool)
+    ATR = grab(lambda t: sig[t]["atr"])
+    RANK = np.nan_to_num(grab(lambda t: sig[t]["hurst"]))
 
     cash, pos, trades, equity = cfg["capital"], {}, [], []
     pend_in, pend_out = [], set()
     last_eq = cfg["capital"]
+    skipped = 0                                   # filtered signals not taken (no capital room)
 
     def close_pos(tk, px, d, reason):
         nonlocal cash
@@ -339,22 +366,25 @@ def backtest(data, sig, start, end, filters, cfg):
                            ret=pnl / (p["px"] * p["sh"]), bars=p["bars"], reason=reason))
 
     for i, d in enumerate(dates):
-        o, hi, lo, c = O.iloc[i], H.iloc[i], L.iloc[i], C.iloc[i]
+        o, lo, c = O[i], L[i], C[i]
         # --- at the open: exits first, then entries (decided at yesterday's close)
         for tk in list(pend_out):
             if tk in pos:
-                close_pos(tk, o[tk], d, "channel")
+                close_pos(tk, o[col[tk]], d, "channel")
         pend_out.clear()
         for tk, atr in pend_in:
             if tk in pos:
                 continue
-            px, stop = o[tk], o[tk] - cfg["stop_atr"] * atr
+            px = o[col[tk]]
+            stop = px - cfg["stop_atr"] * atr
             if not np.isfinite(px) or stop <= 0 or stop >= px:
                 continue
-            gross = sum(p["sh"] * o[t] for t, p in pos.items())
-            room = min(cfg["max_pos_pct"] * last_eq, cfg["max_gross"] * last_eq - gross, cash)
+            gross = sum(p["sh"] * o[col[t]] for t, p in pos.items())
+            buying_power = cash + max(cfg["max_gross"] - 1, 0) * last_eq   # margin above 1x
+            room = min(cfg["max_pos_pct"] * last_eq, cfg["max_gross"] * last_eq - gross, buying_power)
             sh = np.floor(min(cfg["risk"] * last_eq / (px - stop), room / (px * (1 + cfg["cost"]))))
             if sh < 1:
+                skipped += 1
                 continue
             fee = px * sh * cfg["cost"]
             cash -= px * sh + fee
@@ -364,24 +394,28 @@ def backtest(data, sig, start, end, filters, cfg):
         for tk in list(pos):
             p = pos[tk]
             p["bars"] += 1
-            if lo[tk] <= p["stop"]:
-                close_pos(tk, min(o[tk], p["stop"]), d, "stop")
-        # --- at the close: mark to market, then decide tomorrow's orders
-        last_eq = cash + sum(p["sh"] * c[t] for t, p in pos.items())
+            if lo[col[tk]] <= p["stop"]:
+                close_pos(tk, min(o[col[tk]], p["stop"]), d, "stop")
+        # --- at the close: margin interest, mark to market, then decide tomorrow's orders
+        if cash < 0:
+            cash += cash * cfg["margin_rate"] / 252
+        last_eq = cash + sum(p["sh"] * c[col[t]] for t, p in pos.items())
         equity.append(last_eq)
         if i == len(dates) - 1:
             for tk in list(pos):
-                close_pos(tk, c[tk], d, "end")
+                close_pos(tk, c[col[tk]], d, "end")
             break
-        pend_out = {tk for tk in pos if exit_sig.iloc[i][tk]}
-        cands = [tk for tk in sig if entry_ok.iloc[i][tk] and tk not in pos and np.isfinite(ATR.iloc[i][tk])]
-        cands.sort(key=lambda tk: -rank.iloc[i][tk])
-        pend_in = [(tk, ATR.iloc[i][tk]) for tk in cands]
+        pend_out = {tk for tk in pos if EXIT[i, col[tk]]}
+        js = [j for j in np.flatnonzero(ENTRY[i]) if tks[j] not in pos and np.isfinite(ATR[i, j])]
+        js.sort(key=lambda j: -RANK[i, j])         # strongest trend first when capital is scarce
+        pend_in = [(tks[j], ATR[i, j]) for j in js]
 
-    return pd.DataFrame(trades), pd.Series(equity, index=dates)
+    trades = pd.DataFrame(trades, columns=["ticker", "entry_date", "entry", "exit_date", "exit",
+                                           "shares", "pnl", "R", "ret", "bars", "reason"])
+    return trades, pd.Series(equity, index=dates), skipped
 
 
-def metrics(trades, eq):
+def metrics(trades, eq, skipped=0):
     r = eq.pct_change().dropna()
     yrs = len(eq) / 252
     dd = eq / eq.cummax() - 1
@@ -401,14 +435,15 @@ def metrics(trades, eq):
         "Sharpe": r.mean() / r.std() * np.sqrt(252) if r.std() > 0 else np.nan,
         "MaxDD": dd.min(),
         "avg_bars": trades["bars"].mean() if n else np.nan,
+        "skipped": skipped,                                    # signals lost to capital limits
     })
 
 
 RESULTS, TRADES, EQUITY = {}, {}, {}
 for period, (s, e) in {"TRAIN 2018-21": CFG["train"], "TEST 2022-24": CFG["test"]}.items():
     for name, flt in FILTER_SETS.items():
-        tr, eq = backtest(DATA, SIG, pd.Timestamp(s), pd.Timestamp(e), flt, CFG)
-        RESULTS[(period, name)] = metrics(tr, eq)
+        tr, eq, skipped = backtest(DATA, SIG, pd.Timestamp(s), pd.Timestamp(e), flt, CFG)
+        RESULTS[(period, name)] = metrics(tr, eq, skipped)
         TRADES[(period, name)] = tr
         EQUITY[(period, name)] = eq
     spy = DATA["SPY"]["Close"].loc[s:e]
@@ -429,6 +464,7 @@ for col in ["EV_R", "profit_factor", "Sharpe", "avg_bars"]:
     fmt[col] = RES[col].map(lambda x: f"{x:6.2f}" if pd.notna(x) else "")
 fmt["EV_$"] = RES["EV_$"].map(lambda x: f"{x:8.1f}" if pd.notna(x) else "")
 fmt["trades"] = RES["trades"].astype(int)
+fmt["skipped"] = RES["skipped"].astype(int)
 if SYNTHETIC:
     print("⚠️  SYNTHETIC DATA — illustrative only\n")
 print(fmt.to_string())
