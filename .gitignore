@@ -2,10 +2,6 @@ __pycache__/
 *.png
 .ipynb_checkpoints/
 data_cache/
-orders_*.csv
-positions.csv
-equity.csv
 models/
-out/
-logs/
-futures.csv
+/orders_*.csv
+out/charts/

@@ -9,17 +9,22 @@ python export_model.py      # ~5 min; writes models/frozen_model.pkl (re-run eve
 python replay_test.py       # must say PASSED: daily engine = backtest, day by day
 ```
 
-## Every trading day (after the US close, e.g. 22:30 CET)
+## Every trading day — simulated account (no broker needed)
 ```bash
-python paper_daily.py       # equity from equity.csv, or --equity 100000
+python paper_sim.py --start 100000    # first time only: opens the paper account (fake money)
+python paper_sim.py                   # every evening after the US close (from 22:30 CET)
 ```
-1. Read `out/report_<next day>.md`: kill switches, market state, weights, futures, orders, charts.
-2. Enter `out/orders_<next day>.csv` in the IBKR **paper** account (until the IBKR link exists):
-   * exits (`SELL/COVER at open`) first; stock limits are **day orders** for the next session only
-   * futures: change the contract count by `change`
-3. After fills, update `positions.csv` (ticker,system,entry_date,entry_price,shares,stop,sector),
-   `futures.csv` (contract,qty) and add a row to `equity.csv` (date,equity). Put the stop orders in.
-4. `logs/targets.csv` gets one row a day automatically: the paper-vs-backtest log.
+`paper_sim.py` is the broker: it fills yesterday's orders against today's real prices with the backtest's
+rules (limits must trade 0.1% through, stops, exits at the open, whole futures contracts, commissions,
+interest, borrow fees), updates `positions.csv`, `futures.csv`, `equity.csv`, logs every fill and closed
+trade in `logs/`, then runs `paper_daily.py` for tomorrow's orders and report (`out/report_<day>.md`).
+Missed a day? The next run settles every missed session and applies the exit rules by itself.
+The account files and `out/orders_*.csv` are committed to git, so the account survives a new computer.
+
+Tested on 25 Nov – 4 Dec 2026 orders: every fill decision and exit (day and return) matched the backtest.
+
+## Later — real broker (age 18+, or an adult's account)
+`paper_daily.py` alone, with the orders entered at the broker (or the IBKR link, task 9).
 
 ## Weekly
 `python live_check.py` → `out/live_check.md`: live data vs the backtest's (features, state, z-scores,

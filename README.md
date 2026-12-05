@@ -51,4 +51,4 @@ All tests use free yfinance data (survivors only), so results are optimistic unt
 survivorship-free data such as Sharadar.
 
 ## Paper trading
-* `PAPER_TRADING.md` — daily runbook · `paper_daily.py` — orders + report · `live_check.py` — live vs backtest data · `fund_core.py` / `replay_test.py` — engine core, proven equal to the backtest
+* `PAPER_TRADING.md` — daily runbook · `paper_daily.py` — orders + report · `paper_sim.py` — simulated broker account · `live_check.py` — live vs backtest data · `fund_core.py` / `replay_test.py` — engine core, proven equal to the backtest

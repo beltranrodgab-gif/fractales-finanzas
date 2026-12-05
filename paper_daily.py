@@ -59,6 +59,14 @@ def stock_features(df):
 def read_csv(path, cols):
     return pd.read_csv(path, keep_default_na=False) if os.path.exists(path) else pd.DataFrame(columns=cols)
 
+def last_closed_session(buffer_min=20):
+    """Latest NYSE session whose close was at least `buffer_min` minutes ago."""
+    now = pd.Timestamp.now(tz="UTC")
+    s = NYSE.date_to_session(now.tz_localize(None).normalize(), "previous")
+    while NYSE.session_close(s) > now - pd.Timedelta(minutes=buffer_min):
+        s = NYSE.previous_session(s)
+    return pd.Timestamp(s).tz_localize(None) if pd.Timestamp(s).tz is not None else pd.Timestamp(s)
+
 def engine_inputs(mk, DATES, model):
     """HMM features and awareness z-scores, built exactly as in the backtest (also used by live_check.py)."""
     close = lambda s: mk[s].Close.dropna()
@@ -86,6 +94,8 @@ def main():
     # ------------------------------------------------ market data + calendar
     mk = dl(["SPY", "^VIX", "^IRX", "^TNX", "VWEHX", "VFITX", "QQQ", "^GSPC", "^NDX", "ZN=F"] +
             [s for s in FUNDS + FUTS if s not in ("SPY", "QQQ", "VFITX")])
+    last = last_closed_session()                         # never use a bar of a session that is still trading
+    mk = mk.loc[:last]
     spy = mk["SPY"].dropna(); DATES = spy.index
     today = DATES[-1]
     if (pd.Timestamp(dt.date.today()) - today).days > 4:
@@ -159,18 +169,17 @@ def main():
     data = {t: df for t, df in data.items() if len(df) > 300}
     if failed / max(len(syms), 1) > 0.2:
         kill.append(f"{failed} of {len(syms)} stock downloads failed")
-    F = pd.DataFrame({t: stock_features(df) for t, df in data.items()}).T
+    F = pd.DataFrame({t: stock_features(df.loc[:today]) for t, df in data.items() if len(df.loc[:today]) > 300}).T
     F = F[F["last"] == today].drop(columns="last").astype(float)
     sectors = pd.read_csv(f"{CACHE}/sectors.csv", keep_default_na=False).set_index("ticker").sector \
         if os.path.exists(f"{CACHE}/sectors.csv") else pd.Series(dtype=str)
 
-    def mv(sys_):                                         # current market value share of a sleeve
-        p = positions[positions.system == sys_]
-        if p.empty:
-            return 0.0
-        px = p.ticker.map(F.close).fillna(p.entry_price.astype(float))
-        return float((px * p.shares.astype(float)).sum() / equity)
-    a_occ, ai_occ = mv("A"), mv("AI")
+    # slot use exactly as the backtest: 5% per open A trade, 10% per open abroad trade, counting trades
+    # that closed today too (the backtest counts the exit day as occupied)
+    trades = read_csv(f"{LOGS}/trades.csv", ["system", "exit_date"])
+    def n_open(sys_):
+        return int((positions.system == sys_).sum() + ((trades.system == sys_) & (trades.exit_date.astype(str) == str(today.date()))).sum())
+    a_occ, ai_occ = A_W * n_open("A"), AI_W * n_open("AI")
 
     # ------------------------------------------------ the engine
     W, info = FC.weights_for_tomorrow(model, FEAT, Z.iloc[-1].to_dict(), today, a_occ, b_gate_tomorrow, ai_occ,
@@ -206,7 +215,7 @@ def main():
             orders.append(dict(system="A", ticker=t, action="BUY limit (tomorrow only)", limit=round(lim, 2),
                                shares=int(w * equity / lim), stop=round(lim - 3 * f.atr, 2), sector=sec,
                                note=f"RSI {f.rsi:.1f}, Hurst {f.hurst:.2f}"))
-            held_sec[sec] = held_sec.get(sec, 0) + 1; free -= 1
+            free -= 1                                 # backtest: sector cap counts open trades only, not today's orders
     # System C — crash shorts (crash regime on the signal day: SPY below its 200-day average at yesterday's close
     # AND yesterday's VIX > 25 — exactly the backtest's CRASH gate)
     crash = bool(SPY.iloc[-2] < SPY.rolling(200).mean().iloc[-2]) and vix_sig > 25
@@ -225,7 +234,7 @@ def main():
         for t, f in cand.head(max(free, 0)).iterrows():
             lim = f.close - 0.5 * f.atr; w = AI_W * W.AI
             orders.append(dict(system="AI", ticker=t, action="BUY limit (next local session)", limit=round(lim, 2),
-                               note=f"RSI {f.rsi:.1f}; size {w:.1%} of equity in local currency (FX-hedged)",
+                               weight=round(w, 4), note=f"RSI {f.rsi:.1f}; size {w:.1%} of equity in local currency (FX-hedged)",
                                stop=round(lim - 3 * f.atr, 2)))
 
     # ------------------------------------------------ futures: net every sleeve into contracts
@@ -253,6 +262,7 @@ def main():
     # ------------------------------------------------ outputs
     O = pd.DataFrame(orders)
     O.to_csv(f"{OUT}/orders_{nxt.date()}.csv", index=False)
+    pd.DataFrame(ucits).to_csv(f"{OUT}/ucits_{nxt.date()}.csv", index=False)
     log = dict(date=today.date(), for_day=nxt.date(), state=info["state"], stress_z=round(float(COMP.iloc[-1]), 2),
                **{f"w_{k}": round(v, 3) for k, v in W.items()}, gross=round(info["gross"], 2), beta=round(info["beta"], 2),
                a_occ=round(a_occ, 3), equity=equity, n_orders=len(O), kill="; ".join(kill))
