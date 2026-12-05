@@ -29,7 +29,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 21 | 2026-12-05 | `fund_v3.py`: strict fills, futures account, multi-asset trend M, turn-of-month, A abroad, ML filter / ML order on A, macro HMM, sector cap, picked vs all × Kelly 0.25/0.5 × brake | 19 | same + 11 markets abroad + 10 asset classes | strict fills applied to everything |
 | 22 | 2026-12-05 | `fund_v4_search.py`: full grid — states 4/6/8 × HMM features × Kelly 0.25/0.35/0.5 × 4 A versions × 2 trend versions × gross cap 1.5/2/2.5 × crash cap none/1.75/1.25 × vol target none/20% × brake | 5,184 | same + 4 extra futures | plateau selection on design |
 | 23 | 2026-12-05 | `fund_v5.py`: awareness layer — 16 readings × 7 systems pattern tests, 6 per-trade fractal tests, F1–F7 add-ons + 2 combinations; protection rule fixed once (first-passage probability) | 128 | same + FRED, Cboe, policy uncertainty, geopolitical risk, Fed calendar | 1 of 112 reading tests confirmed; F8 (tail Kelly + tilts) chosen |
-| | | **Total** | **5,559** | | |
+| 24 | 2026-12-05 | `fund_v6.py`: weak spots — C sectors, C fast trigger, both, A calm 5 / calm 10, limit 0.25 / 0.75 ATR, Fed-meeting drift, QE in HMM, tilts off in QE, + 2 combinations | 12 | same + WALCL | |
+| | | **Total** | **5,571** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
