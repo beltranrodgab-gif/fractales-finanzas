@@ -13,7 +13,7 @@
 # | W6 | fills cost ~5 pts/yr | **limit 0.25×ATR** below the close (fills more often, cheaper entry lost) |
 # | W7 | | **limit 0.75×ATR** (deeper, fills less, better price) |
 # | W8 | new independent stream | **Fed-meeting drift**: sleeve FOMC = long S&P futures the day before and the day of every scheduled Fed decision |
-# | W9 | stress signals reversed after 2009 | **QE regime in the HMM**: + Fed balance-sheet growth (26 weeks) as a market-model input |
+# | W9 | stress signals reversed after 2009 | **QE regime in the HMM**: + Fed money growth (monetary base, 6 months) as a market-model input |
 # | W10 | | **tilts off in QE**: awareness tilts switched off while the Fed balance sheet grew > 5% in 26 weeks |
 # | W11 | | winners combined (every fix whose design Sharpe beat the base) |
 # | W12 | | everything (one A version: calm 10 if it beat calm 5 on design, else calm 5; depth likewise) |
@@ -66,7 +66,11 @@ qe_g = AD._on(DATES, walcl.pct_change(26), 7, calendar=True).fillna(0)
 QE_ON = (qe_g > 0.05)
 print(f"QE regime (balance sheet +5% in 26 weeks) on {QE_ON.loc['2000':].mean():.1%} of days")
 FM = g["FEAT_MACRO"]
-FEAT_QE = FM.join(qe_g.rename("qe").reindex(FM.index)).fillna({"qe": 0.0})
+# HMM input: monetary base 6-month growth (FRED BOGMBASE, monthly since 1959, public ~6 weeks later → 50 days).
+# (WALCL starts only in Dec 2002, so it is constant in the early training years and cannot be standardized.)
+mb = AD.fred("BOGMBASE")
+qe_hmm = AD._on(DATES, mb.pct_change(6), 50, calendar=True)
+FEAT_QE = FM.join(qe_hmm.rename("qe").reindex(FM.index)).dropna()
 HP_QE = g["hmm_probs"](6, FEAT_QE)
 print(f"HMM with QE feature done ({time.time() - T0:.0f}s)")
 
@@ -100,7 +104,7 @@ def run6(a_key="sector cap", c_series=None, cs=None, fomc=False, hp=None, tilts_
         sc, _ = AE.system_score(Z, VER, s)
         t_ = AE.tilt(sc).reindex(DATES).fillna(1.0).shift(1).fillna(1.0)
         if tilts_off is not None:
-            t_ = t_.where(~tilts_off.shift(1).fillna(False), 1.0)
+            t_ = t_.where(~tilts_off.shift(1).fillna(False).astype(bool), 1.0)
         W[s] = W[s] * t_
     m_eq = M_VER[BASE["m"]][1]
     gross = W.A * a_lag + W.B * b_exp + 0.5 * W.H * a_lag + W["T"] + W.TOM * TOM_ON + W.AI * ai_lag

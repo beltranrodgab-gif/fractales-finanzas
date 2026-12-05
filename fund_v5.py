@@ -135,7 +135,7 @@ def kelly5(X, hp, c, stress=False, tail_adj=False):
             ws = wt.sum()
             mu_k = (wt[:, None] * x).sum(0) / ws; d = x - mu_k; cov_k = (wt[:, None] * d).T @ d / ws
             mu_s = 0.5 * mu_k + 0.5 * mu_ref; cov_s = 0.5 * cov_k + 0.5 * cov_ref
-            cov_s = 0.5 * cov_s + 0.5 * np.diag(np.diag(cov_s))
+            cov_s = 0.5 * cov_s + 0.5 * np.diag(np.diag(cov_s)) + np.eye(len(sl)) * 1e-12   # guard: all-zero sleeve
             f = np.ones(len(sl))
             if tail_adj:
                 hi_w = wt > np.quantile(wt, 0.5)
