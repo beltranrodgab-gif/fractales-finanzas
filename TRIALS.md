@@ -20,7 +20,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 12 | 2026-12-05 | `fund_engine.py` version choices (A, B, C) + account layers | 8 | same | design 2000–12 |
 | 13 | 2026-12-05 | `fund_engine.py` follow-up: B as SPY vs momentum, C1 vs C2, vol target on/off (chosen AFTER seeing results) | 6 | same | B momentum failed 2013–now |
 | 14 | 2026-12-05 | `fund_v2.py`: A sizing/heat/fractal, 11 B designs, B weighting, Markov chains, tactical bonds/gold, vol targeting, mild hedge | 34 | same | design 2000–12 |
-| | | **Total** | **150** | | |
+| 15 | 2026-12-05 | `fund_boost.py`: B leverage cap, account leverage, B = QQQ / 50-50 | 10 | same | QQQ chosen (barely) on design |
+| | | **Total** | **160** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
