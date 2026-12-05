@@ -1,7 +1,7 @@
 __pycache__/
 *.png
 .ipynb_checkpoints/
-data_cache/
-models/
 /orders_*.csv
 out/charts/
+data_cache/*
+!data_cache/sectors.csv
