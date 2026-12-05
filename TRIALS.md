@@ -23,7 +23,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 15 | 2026-12-05 | `fund_boost.py`: B leverage cap, account leverage, B = QQQ / 50-50 | 10 | same | QQQ chosen (barely) on design |
 | 16 | 2026-12-05 | `fund_leverage.py`: fixed, calm-only, Markov-gated, drawdown brake, B-only leverage | 11 | same | none passed the frozen rule; 1.4x + brake best trade-off |
 | 17 | 2026-12-05 | `fund_markov2.py`: fast Markov chain, HMM forward filter, B-only, rebound boost, + drawdown brake | 11 | same | HMM filter (V4) passes the frozen rule |
-| | | **Total** | **182** | | |
+| 18 | 2026-12-05 | `fund_markov3.py`: HMM 2–5 states × simple / quarter-Kelly / half-Kelly adaptive leverage | 13 | same | 2-state simple chosen |
+| | | **Total** | **195** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
