@@ -28,7 +28,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 20 | 2026-12-05 | `fund_states_more.py`: 8 / 9 / 10 states × Kelly 0.25/0.5 × brake (6 repeated for comparison) | 24 | same | 6 states remains best; 10 overfits |
 | 21 | 2026-12-05 | `fund_v3.py`: strict fills, futures account, multi-asset trend M, turn-of-month, A abroad, ML filter / ML order on A, macro HMM, sector cap, picked vs all × Kelly 0.25/0.5 × brake | 19 | same + 11 markets abroad + 10 asset classes | strict fills applied to everything |
 | 22 | 2026-12-05 | `fund_v4_search.py`: full grid — states 4/6/8 × HMM features × Kelly 0.25/0.35/0.5 × 4 A versions × 2 trend versions × gross cap 1.5/2/2.5 × crash cap none/1.75/1.25 × vol target none/20% × brake | 5,184 | same + 4 extra futures | plateau selection on design |
-| | | **Total** | **5,431** | | |
+| 23 | 2026-12-05 | `fund_v5.py`: awareness layer — 16 readings × 7 systems pattern tests, 6 per-trade fractal tests, F1–F7 add-ons + 2 combinations | ~120 | same + FRED, Cboe, policy uncertainty, geopolitical risk, Fed calendar | exact count printed by the file |
+| | | **Total** | **~5,551** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
