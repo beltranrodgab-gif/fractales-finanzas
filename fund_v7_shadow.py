@@ -151,4 +151,5 @@ for name in list(VERS)[1:]:
     ok = all((v.loc[p, "avg_trade"] > base.loc[p, "avg_trade"]) and (v.loc[p, "sleeve_ret"] > base.loc[p, "sleeve_ret"]) for p in base.index)
     print(f"  {name:28s} {'PASS → shadow book' if ok else 'reject'}")
 R.to_csv("out/v7_shadow_results.csv", index=False)
+SA[["ticker", "signal", "ou", "frac", "k_ou", "k_frac"]].to_pickle(f"{CACHE}/v7_scores.pkl")   # used by fund_v7_fund.py
 print(f"\ndone in {time.time() - T0:.0f}s")
