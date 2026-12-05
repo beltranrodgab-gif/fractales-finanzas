@@ -27,7 +27,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 19 | 2026-12-05 | `fund_states6.py`: regime-adaptive per-state Kelly allocation, 2/3/6 states × Kelly 0.25/0.5, + drawdown brake | 9 | same | 3-state K0.5 passes rule; 6-state K0.25 best Sharpe/drop |
 | 20 | 2026-12-05 | `fund_states_more.py`: 8 / 9 / 10 states × Kelly 0.25/0.5 × brake (6 repeated for comparison) | 24 | same | 6 states remains best; 10 overfits |
 | 21 | 2026-12-05 | `fund_v3.py`: strict fills, futures account, multi-asset trend M, turn-of-month, A abroad, ML filter / ML order on A, macro HMM, sector cap, picked vs all × Kelly 0.25/0.5 × brake | 19 | same + 11 markets abroad + 10 asset classes | strict fills applied to everything |
-| | | **Total** | **247** | | |
+| 22 | 2026-12-05 | `fund_v4_search.py`: full grid — states 4/6/8 × HMM features × Kelly 0.25/0.35/0.5 × 4 A versions × 2 trend versions × gross cap 1.5/2/2.5 × crash cap none/1.75/1.25 × vol target none/20% × brake | 5,184 | same + 4 extra futures | plateau selection on design |
+| | | **Total** | **5,431** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
