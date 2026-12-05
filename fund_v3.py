@@ -234,6 +234,7 @@ credit = (PXd["VWEHX"].pct_change(60) - PXd["VFITX"].pct_change(60)).ffill()
 FEAT_MACRO = FEAT0.join(pd.DataFrame({"curve": curve, "credit": credit})).dropna()
 
 # %% HMM state probabilities (cached per feature set; the same for every sleeve mix)
+HMM_STORE = {}       # fitted models, for export to the daily program: (n, feature names, year) → parameters
 def hmm_probs(n, FEAT):
     out = {}
     for year in range(2000, DATES[-1].year + 1):
@@ -249,6 +250,8 @@ def hmm_probs(n, FEAT):
         for t in range(len(Z)):
             a = (alpha @ A) * np.exp(Bl[t] - Bl[t].max()); alpha = a / a.sum(); pr[t] = alpha
         out[year] = (pd.DataFrame(pr, index=Z.index), A)
+        HMM_STORE[(n, tuple(FEAT.columns), year)] = dict(means=hmm.means_[order], covars=hmm.covars_[order], trans=A,
+                                                         start=hmm.startprob_[order], mu=mu_f, sd=sd_f, cols=list(FEAT.columns))
     return out
 
 HP = {"base": hmm_probs(6, FEAT0)}

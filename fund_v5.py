@@ -121,6 +121,7 @@ C_TARGET = g["sleeve"](SC_f, 10, 0.04, gate=CRASH, descending=True) if nC else g
 # %% Stress- and fractal-aware Kelly
 LV3 = LEVELS.reindex(DATES).map(lambda x: np.nan if pd.isna(x) else (0 if x <= 1 else int(x) - 1))  # calm/high/extreme
 
+KELLY_STORE = {}     # per-state weights, for export: (sleeves, c, stress, tail_adj, year) → state × sleeve table
 def kelly5(X, hp, c, stress=False, tail_adj=False):
     sl = list(X.columns); n = hp[2000][0].shape[1]
     LO = np.array([BOUNDS[s][0] for s in sl]); HI = np.array([BOUNDS[s][1] for s in sl])
@@ -152,6 +153,7 @@ def kelly5(X, hp, c, stress=False, tail_adj=False):
                         wt = w[:, k] * (lv == b)
                         if wt.sum() >= 60:
                             Wkb[k, b] = solve(wt, 0.5 * mu_k + 0.5 * mu_all, 0.5 * cov_k + 0.5 * cov_all)[0]
+        KELLY_STORE[(tuple(sl), c, stress, tail_adj, year)] = pd.DataFrame(Wk, columns=sl)
         cur = PR[PR.index >= f"{year}-01-01"]
         sp = cur.values @ A                                            # tomorrow's state probabilities
         if not stress:
