@@ -30,7 +30,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 22 | 2026-12-05 | `fund_v4_search.py`: full grid — states 4/6/8 × HMM features × Kelly 0.25/0.35/0.5 × 4 A versions × 2 trend versions × gross cap 1.5/2/2.5 × crash cap none/1.75/1.25 × vol target none/20% × brake | 5,184 | same + 4 extra futures | plateau selection on design |
 | 23 | 2026-12-05 | `fund_v5.py`: awareness layer — 16 readings × 7 systems pattern tests, 6 per-trade fractal tests, F1–F7 add-ons + 2 combinations; protection rule fixed once (first-passage probability) | 128 | same + FRED, Cboe, policy uncertainty, geopolitical risk, Fed calendar | 1 of 112 reading tests confirmed; F8 (tail Kelly + tilts) chosen |
 | 24 | 2026-12-05 | `fund_v6.py`: weak spots — C sectors, C fast trigger, both, A calm 5 / calm 10, limit 0.25 / 0.75 ATR, Fed-meeting drift, QE in HMM, tilts off in QE, + 2 combinations | 12 | same + WALCL, monetary base | only Fed-meeting drift beat the base; chosen. RULES FROZEN after this |
-| | | **Total** | **5,571** | | |
+| 25 | 2026-12-06 | `fund_v7_shadow.py` (shadow test, frozen rules untouched): System A pick order by snap-back (Ornstein-Uhlenbeck) bounce-to-noise, by fractal spreading speed (noise × days^Hurst), by "refraction" (fresh VIX>20 episodes first), and fresh-first + fractal combined. Adopt only if A's average trade AND sleeve return rise in BOTH 2000–12 and 2013–now; even then shadow book only until paper trading ends | 4 | same | |
+| | | **Total** | **5,575** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
