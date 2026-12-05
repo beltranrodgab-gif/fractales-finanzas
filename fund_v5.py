@@ -196,7 +196,10 @@ def run5(a_key="sector cap", hp=None, stress=False, tail_adj=False, tilts=False,
     return (ret, W2, worst, X) if return_parts else (ret, worst)
 
 # HMM with stress + MSM features
-FEAT_S = g["FEAT_MACRO"].join(pd.DataFrame({"msm": np.log(FR.msm_vol), "stress": COMP}).reindex(g["FEAT_MACRO"].index)).dropna()
+FM = g["FEAT_MACRO"]
+FEAT_S = FM.join(pd.DataFrame({"msm": np.log(FR.msm_vol), "stress": COMP}).reindex(FM.index))
+FEAT_S["msm"] = FEAT_S.msm.fillna(np.log(FM.v20))          # before MSM exists (1999): realized volatility
+FEAT_S["stress"] = FEAT_S.stress.fillna(0.0)                # before stress z exists: neutral
 HP_S = hmm_probs(6, FEAT_S)
 print(f"HMM with stress features done ({time.time() - T0:.0f}s)")
 

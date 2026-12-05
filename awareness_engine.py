@@ -14,7 +14,7 @@ Principles (fixed before testing, 2026-12-05):
    The check years (2013–now) only CONFIRM (same sign) — never used to build the backtest version.
 4. Markov chain on stress: 4 stress levels (low / normal / high / extreme by past-only quantiles
    50 / 85 / 97%); transition matrix re-estimated each January on past data; 20-day-ahead probability
-   of being in "extreme" is half of P(extreme). The other half: a walk-forward logistic model of
+   of REACHING "extreme" (first passage) is half of P(extreme). The other half: a walk-forward logistic model of
    "SPY falls > 10% from today within 20 days" on the composite stress (refit each January).
 5. Impact scaling: tilt_s = 1 + 0.2·tanh(direction_s · a_s / 2), a_s = average z of the readings that
    passed for system s, direction from the design-period effect. Bounded, smooth, no on/off jumps.
@@ -116,7 +116,10 @@ def stress_levels(comp, start=500):
     return lv.where(q97.notna())
 
 def markov_extreme(levels, horizon=20):
-    """P(extreme level within the next `horizon` days' end state), transition matrix re-fit each January."""
+    """P(stress REACHES the extreme level within the next `horizon` days) — first-passage probability
+    (extreme made absorbing). Transition matrix re-fit each January on past data.
+    (Fix 2026-12-05: the first version used the end-state probability, which converges to the long-run
+    average ≈3% and so could never signal.)"""
     out = pd.Series(np.nan, index=levels.index); lv = levels.dropna().astype(int)
     for y in range(lv.index[0].year + 1, lv.index[-1].year + 1):
         past = lv[lv.index < f"{y}-01-01"]
@@ -124,7 +127,9 @@ def markov_extreme(levels, horizon=20):
             continue
         C = np.ones((4, 4))
         np.add.at(C, (past.values[:-1], past.values[1:]), 1)
-        P = C / C.sum(1, keepdims=True); Ph = np.linalg.matrix_power(P, horizon)
+        P = C / C.sum(1, keepdims=True)
+        P[3] = [0, 0, 0, 1]                      # make "extreme" absorbing → P(reach it within horizon)
+        Ph = np.linalg.matrix_power(P, horizon)
         cur = lv[(lv.index >= f"{y}-01-01") & (lv.index <= f"{y}-12-31")]
         out[cur.index] = Ph[cur.values, 3]
     return out

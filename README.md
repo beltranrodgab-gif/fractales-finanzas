@@ -39,7 +39,9 @@ If Yahoo can't be reached, the engine falls back to **synthetic** regime-switchi
 | `system_a_test.py`, `system_a_global_test.py`, `system_a_v3_test.py`, `system_a_v4_us_full.py`, `system_a_v4_account.py` | Step-by-step real-data tests of System A (dip buyer) |
 | `fund_engine.py` | Systems A + B + C in one account: T-bill interest on cash, volatility target, leverage rule, deflated Sharpe |
 | `fund_v2.py` → `fund_boost.py` → `fund_leverage.py` → `fund_markov2.py` → `fund_markov3.py` → `fund_states6.py` → `fund_states_more.py` | Improvement steps: sizing, Markov chains, hedge, leverage, 6-state regime engine |
-| `fund_v4_search.py` | **Current best:** search over 5,184 variations (states, Kelly, A version, trend version, gross cap, crash cap, vol target, brake) with a risk rule and plateau selection on 2000–12 |
+| `awareness_data.py`, `fractal_layer.py`, `awareness_engine.py` | Event/stress data (FRED, Cboe, uncertainty, geopolitical risk, Fed calendar; EODHD adapters), Mandelbrot fractal layer (MSM, tail index, MF-DFA, Hurst), awareness engine (pattern-or-coincidence tests, tilts, protection mode, stress Markov chain) |
+| `fund_v5.py` | **Current best:** v4 pick + fractal (tail-adjusted) Kelly + soft awareness tilts |
+| `fund_v4_search.py` | Previous best: search over 5,184 variations (states, Kelly, A version, trend version, gross cap, crash cap, vol target, brake) with a risk rule and plateau selection on 2000–12 |
 | `fund_v3.py` | All free fixes: 6-state engine + strict fills, futures account, multi-asset trend, turn-of-month, System A abroad, macro HMM, ML filter, sector cap, CUSUM monitor, stress tests (`FILLS=loose` env var reruns the old optimistic fills) |
 | `tools/fetch_sectors.py` | Downloads sector labels for the sector cap (data_cache/sectors.csv) |
 | `TRIALS.md` | Log of every version tested (used by the deflated Sharpe check) |
