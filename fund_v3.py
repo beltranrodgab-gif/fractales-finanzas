@@ -42,13 +42,13 @@ T0 = time.time()
 S = {}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(open("fund_states6.py").read().split("res = {")[0], S)
-V2 = S["V2"]
+V2 = S["V2"]; E = V2["G"]                     # fund_engine namespace
 perf, RF, DATES, SPY_RET, with_brake = S["perf"], S["RF"], S["DATES"], S["SPY_RET"], S["with_brake"]
 X0, FEAT0, a_occ0, B_gate, B5050, B_cost = S["X"], S["FEAT"], S["a_occ"], S["B_gate"], S["B5050"], S["B_cost"]
 BOND_RET, GOLD_RET, C1 = S["BOND_RET"], S["GOLD_RET"], S["C1"]
 CACHE = "data_cache"
 FUT_DRAG = 0.0025 / 252; CASH_SPREAD = 0.015 / 252
-print(f"base engine loaded ({time.time() - T0:.0f}s), fills = {V2['FILLS']}")
+print(f"base engine loaded ({time.time() - T0:.0f}s), fills = {E['FILLS']}")
 
 def quiet():
     s = contextlib.ExitStack()
@@ -113,7 +113,7 @@ else:
         if len(df) > 300:
             IDF[t] = df
     pd.to_pickle(IDF, f)
-simulate, rsi, VIX = V2["simulate"], V2["rsi"], V2["VIX"]
+simulate, rsi, VIX = E["simulate"], E["rsi"], E["VIX"]
 rows = []
 for t, df in IDF.items():
     c, h, l = df.Close, df.High, df.Low
