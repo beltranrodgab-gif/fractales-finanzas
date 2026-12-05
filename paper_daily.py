@@ -243,6 +243,11 @@ def main():
                                shares=int(w * equity / lim), stop=round(lim - 3 * f.atr, 2), sector=sec,
                                note=f"RSI {f.rsi:.1f}, Hurst {f.hurst:.2f}"))
             free -= 1                                 # backtest: sector cap counts open trades only, not today's orders
+        shadow = prob_shadow(cand, data, today, VIX, SPY, A_SLOTS - int((positions.system == "A").sum()),
+                             held_sec, sectors, W.A, equity, orders)
+        if shadow is not None and len(shadow):
+            notes.append(f"probability shadow book: {len(shadow)} A candidates scored, {int(shadow.shadow_take.sum())} shadow picks "
+                         "(see 'Probability shadow book' below; real orders unchanged)")
     # System C — crash shorts (crash regime on the signal day: SPY below its 200-day average at yesterday's close
     # AND yesterday's VIX > 25 — exactly the backtest's CRASH gate)
     crash = bool(SPY.iloc[-2] < SPY.rolling(200).mean().iloc[-2]) and vix_sig > 25
@@ -345,6 +350,43 @@ def make_charts(today, W, info, COMP, SPY, data, O, eqf):
         p = f"{OUT}/charts/{o.ticker}_{today.date()}.png"; fig.savefig(p, dpi=100); plt.close(fig); files[o.ticker] = p
     return files
 
+def prob_shadow(cand, data, today, VIX, SPY, free, held_sec, sectors, w_A, equity, orders):
+    """Shadow book (TRIALS row 26): score today's A candidates with models/prob_model.pkl, add P to the real
+    A orders, and log what a probability-ordered, probability-sized book would buy. Never changes real orders."""
+    path = "models/prob_model.pkl"
+    if not os.path.exists(path) or not len(cand):
+        return None
+    import pickle, prob_model as PM
+    model = pickle.load(open(path, "rb"))
+    mc = PM.market_clues(VIX, SPY, today)
+    X = pd.DataFrame({t: {**PM.stock_clues(data[t].loc[:today]), **mc} for t in cand.index}).T
+    X["rsi"] = cand.rsi                                     # exactly the signal's RSI
+    X["p"] = PM.predict(model, X)
+    X = X.assign(real_rank=np.arange(1, len(X) + 1)).sort_values("p", ascending=False)
+    take, sec_n = [], dict(held_sec)
+    for t in X.index:
+        sec = sectors.get(t, "") or "Unknown"
+        ok = free > 0 and not (sec != "Unknown" and sec_n.get(sec, 0) >= SECTOR_MAX)
+        take.append(ok); free -= ok
+    X["shadow_take"] = take
+    X["shadow_weight"] = np.where(X.shadow_take, PM.size(X.p) * w_A, 0.0)
+    real = {o["ticker"] for o in orders if o["system"] == "A" and o["action"].startswith("BUY")}
+    X["real_take"] = X.index.isin(list(real))
+    for o in orders:
+        if o["system"] == "A" and o["ticker"] in X.index:
+            o["note"] += f", P(profit) {X.p[o['ticker']]:.0%}"
+    X["shadow_limit"] = (cand.close - 0.5 * cand.atr).reindex(X.index).round(2)
+    X["shadow_shares"] = (X.shadow_weight * equity / X.shadow_limit).fillna(0).astype(int)
+    log = X.reset_index(names="ticker").assign(date=today.date(), model=model.get("trained_on", ""))
+    cols = ["date", "ticker", "p", "real_rank", "real_take", "shadow_take", "shadow_weight", "shadow_limit", "shadow_shares",
+            *PM.FEATS, "model"]
+    lf = f"{LOGS}/shadow_prob.csv"
+    old = read_csv(lf, cols)
+    old = old[old.date.astype(str) != str(today.date())]
+    pd.concat([old, log[cols]]).to_csv(lf, index=False)
+    return X
+
+
 def write_report(today, nxt, W, info, Z, COMP, kill, O, FUT, UC, equity, vix, crash, tom, fomc, bgate, charts, model, notes=()):
     L = [f"# Daily report — {today.date()} close → orders for {nxt.date()}", ""]
     L += [f"**Kill switches:** {'ON — ' + '; '.join(kill) if kill else 'all clear'}", "",
@@ -362,6 +404,15 @@ def write_report(today, nxt, W, info, Z, COMP, kill, O, FUT, UC, equity, vix, cr
           "## Futures (equity €/$ {:,.0f})".format(equity), "", FUT.to_markdown(index=False), "",
           "## Trend sleeve markets without a micro future (use UCITS ETFs)", "", UC.to_markdown(index=False), "",
           "## Orders", "", O.to_markdown(index=False) if len(O) else "_no orders_", ""]
+    sp = f"{LOGS}/shadow_prob.csv"
+    if os.path.exists(sp):
+        S = pd.read_csv(sp); S = S[S.date.astype(str) == str(today.date())]
+        if len(S):
+            S = S.assign(p=S.p.map("{:.0%}".format), shadow_weight=S.shadow_weight.map("{:.1%}".format))
+            L += ["## Probability shadow book (not traded — tracked until paper trading ends)", "",
+                  "Same A candidates, taken in order of P(profit) and sized 2.5–7.5% by it (TRIALS row 26).", "",
+                  S[["ticker", "p", "real_rank", "real_take", "shadow_take", "shadow_weight", "shadow_limit", "shadow_shares"]]
+                  .to_markdown(index=False), ""]
     for t, p in charts.items():
         if t not in ("engine", "equity"):
             L += [f"![{t}]({os.path.relpath(p, OUT)})"]

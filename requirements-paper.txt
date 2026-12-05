@@ -9,3 +9,4 @@ hmmlearn==0.3.3
 xlrd==2.0.2
 tabulate==0.10.0
 matplotlib==3.11.2
+scikit-learn==1.9.1
