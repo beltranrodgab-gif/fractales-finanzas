@@ -409,3 +409,16 @@ robustness(build_final, "FINAL, after changes")
 yr = lambda s: ((1 + s.loc["2000":]).groupby(s.loc["2000":].index.year).prod() - 1) * 100
 print("\nYear by year (%):"); print(pd.DataFrame({"FINAL": yr(final), "previous": yr(cur), "SPY": yr(SPY_RET)}).round(1).T)
 print(f"\nversions tried in this file: {len(TRIALS)}  (add to TRIALS.md)   total time {time.time()-T0:.0f}s")
+
+# %% Deflated Sharpe of the FINAL account, counting every version tried (TRIALS.md)
+N_TRIALS = 150
+
+from math import erf, sqrt
+from statistics import NormalDist
+ex = (final - RF).loc["2000":]
+sr = ex.mean() / ex.std(); T = len(ex); sk = ex.skew(); ku = ex.kurt() + 3
+sr_var = (1 - sk * sr + (ku - 1) / 4 * sr ** 2) / (T - 1)
+g = 0.5772156649; nd = NormalDist()
+sr0 = sqrt(sr_var) * ((1 - g) * nd.inv_cdf(1 - 1 / N_TRIALS) + g * nd.inv_cdf(1 - 1 / (N_TRIALS * np.e)))
+print(f"\nDeflated Sharpe: annual Sharpe {sr*np.sqrt(252):.2f}, luck hurdle after {N_TRIALS} trials "
+      f"{sr0*np.sqrt(252):.2f} → probability the edge is real {nd.cdf((sr - sr0) / sqrt(sr_var)):.1%}")
