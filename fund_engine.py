@@ -31,6 +31,11 @@ warnings.filterwarnings("ignore")
 pd.set_option("display.width", 230); pd.set_option("display.max_columns", 40)
 CACHE = "data_cache"; os.makedirs(CACHE, exist_ok=True)
 START = "1998-01-01"
+# Fill realism (2026-12-05 update). "strict" (default): a limit only fills if price trades 0.1%
+# THROUGH it; shorts only in stocks with $volume >= $50M and borrow fee 5%/yr.
+# "loose" reproduces the original runs (touch = fill, $20M, 3%/yr).
+FILLS = os.environ.get("FILLS", "strict")
+FILL_PEN, C_DV, C_BORROW, CACHE_PREFIX = (0.001, 50e6, 0.05, "fund2") if FILLS == "strict" else (0.0, 20e6, 0.03, "fund")
 DESIGN, CHECK = ("2000-01-01", "2012-12-31"), ("2013-01-01", "2100-01-01")
 
 class _Quiet:
@@ -80,12 +85,12 @@ def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borr
         e = i + 1
         if side == 1:
             lim = C[i] - 0.5 * A[i]
-            if L[e] > lim:
+            if L[e] > lim * (1 - FILL_PEN):
                 out.append((tag, t, D[i], R[i], False, None, None, np.nan, None)); i += 1; continue
             en = min(O[e], lim); st = en - 3 * A[i]
         else:
             lim = C[i] + 0.5 * A[i]
-            if H[e] < lim:
+            if H[e] < lim * (1 + FILL_PEN):
                 out.append((tag, t, D[i], R[i], False, None, None, np.nan, None)); i += 1; continue
             en = max(O[e], lim); st = en + 3 * A[i]
         k = cost[i]
@@ -126,16 +131,16 @@ def stock_pass(t, df):
     cost = np.where(dv.values >= 50e6, 0.0005, 0.001)
     args = (df.index, o.values, h.values, l.values, c.values, atr.values, r2.values)
     a_mask = ((c > sma200) & (c > 5) & (dv > 10e6) & (vix > 20) & (r2 < 15)).values
-    c_mask = ((c < sma200) & (c > 5) & (dv > 20e6) & (vix > 20) & (r2 > 85)).values
+    c_mask = ((c < sma200) & (c > 5) & (dv > C_DV) & (vix > 20) & (r2 > 85)).values
     rows = simulate("A full", t, *args, a_mask, cost, 1, False, 65)
     rows += simulate("A half", t, *args, a_mask, cost, 1, True, 65)
-    rows += simulate("C1 short", t, *args, c_mask, cost + 0.0005, -1, False, 35, borrow_day=0.03 / 252)
+    rows += simulate("C1 short", t, *args, c_mask, cost + 0.0005, -1, False, 35, borrow_day=C_BORROW / 252)
     return rows, c.astype("float32"), dv.astype("float32")
 
 def load_all(syms, chunk=200):
     rows, closes, dvols = [], {}, {}
     for s in range(0, len(syms), chunk):
-        f = f"{CACHE}/fund_{s:05d}.pkl"
+        f = f"{CACHE}/{CACHE_PREFIX}_{s:05d}.pkl"
         if os.path.exists(f):
             r, cl, dvl = pd.read_pickle(f)
         else:
