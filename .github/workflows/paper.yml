@@ -1,0 +1,56 @@
+# Fully automatic paper trading: every weekday evening after the US close, GitHub runs the simulated
+# broker (paper_sim.py: settle today, then tomorrow's orders + report) and commits the results.
+# Read the day's report in out/report_<next trading day>.md. Free on public repositories.
+name: Paper trading (daily)
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"      # 22:30 UTC = 23:30 CET / 17:30 New York — after the close, Mon–Fri
+  workflow_dispatch: {}          # "Run workflow" button in the Actions tab
+  push:                          # also runs once when this file changes (to test it)
+    paths: [".github/workflows/paper.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-paper.txt
+
+      - name: Install packages
+        run: pip install -r requirements-paper.txt
+
+      - name: Restore last good data downloads (used only if a source is down)
+        uses: actions/cache@v4
+        with:
+          path: |
+            data_cache/aw_*.pkl
+            data_cache/nasdaqtraded.txt
+          key: paper-data-${{ github.run_id }}
+          restore-keys: paper-data-
+
+      - name: Settle today and make tomorrow's orders
+        run: python paper_sim.py 2>&1 | grep -v "Warning\|getattr(ufunc\|converging" ; exit ${PIPESTATUS[0]}
+
+      - name: Save the account, orders and report
+        if: always()
+        run: |
+          git config user.name "paper-trading-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add equity.csv positions.csv futures.csv logs out
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Paper trading: $(tail -n1 equity.csv)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

@@ -23,6 +23,13 @@ The account files and `out/orders_*.csv` are committed to git, so the account su
 
 Tested on 25 Nov – 4 Dec 2026 orders: every fill decision and exit (day and return) matched the backtest.
 
+## Fully automatic (GitHub Actions, free on this public repository)
+`.github/workflows/paper.yml` runs `paper_sim.py` every weekday at 22:30 UTC (23:30 CET) on GitHub's
+computers and commits the account, orders and report. Nothing to run yourself: open
+`out/report_<next trading day>.md` on GitHub. Run it by hand: Actions tab → "Paper trading (daily)" →
+"Run workflow". A failed run shows a red ✗ in the Actions tab (GitHub also emails you); the next run
+catches up automatically. Each January: re-run `export_model.py` and commit `models/frozen_model.pkl`.
+
 ## Later — real broker (age 18+, or an adult's account)
 `paper_daily.py` alone, with the orders entered at the broker (or the IBKR link, task 9).
 
