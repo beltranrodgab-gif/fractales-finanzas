@@ -1,0 +1,24 @@
+# Trial log — every version tested
+
+Every rule set looked at counts as a trial, including failures. The deflated Sharpe ratio in
+`fund_engine.py` uses the total below, so the result is judged against the best that luck could
+produce from this many tries. Add a row for every new version before looking at its result.
+
+| # | Date | File / test | Versions | Data | Note |
+|---|---|---|---|---|---|
+| 1 | 2026-12 | `quant_engine.py` filter sets + entry/exit setups | 15 | synthetic + demo | Hurst/HMM breakout; filters cut EV |
+| 2 | 2026-12-05 | `system_a_test.py` v1 + nearby-settings grid | 10 | US Nasdaq-100 2010–26 | 6/8 checks passed |
+| 3 | 2026-12-05 | market-state playbook, idle cash in QQQ | 3 | same | design 2010–18 |
+| 4 | 2026-12-05 | more trades / wider / leverage | 8 | NDX + 40 ETFs | leverage hurt |
+| 5 | 2026-12-05 | win-rate fixes (exits, stops, entry filters, combos) | 19 | NDX + ETFs | VIX>20 best |
+| 6 | 2026-12-05 | unseen years 2000–09 | 2 | NDX + ETFs | held, lost in 2002/2008 |
+| 7 | 2026-12-05 | `system_a_global_test.py` v2 | 3 | 11 EU/Asia markets | passed, crash brake failed |
+| 8 | 2026-12-05 | `system_a_v3_test.py` fix-by-fix + combos | 14 | 13 unseen markets | limit entry best |
+| 9 | 2026-12-05 | more trades: 5 triggers, short mirror, limit depth | 8 | all of the above | |
+| 10 | 2026-12-05 | `system_a_v4_us_full.py` RSI vs any-of-5 | 2 | ~3,000 US stocks | |
+| 11 | 2026-12-05 | `system_a_v4_account.py` slots × idle-cash use | 18 | same | |
+| 12 | 2026-12-05 | `fund_engine.py` version choices (A, B, C) + account layers | 8 | same | design 2000–12 |
+| | | **Total** | **110** | | |
+
+**All historical data listed here has been looked at.** The only clean test left is paper
+trading from now on (and a re-run on survivorship-free data such as Sharadar).
