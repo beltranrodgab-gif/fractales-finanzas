@@ -91,6 +91,7 @@ def sleeve(sig, key, slots=20, w=0.05, cap=5):
                 open_x.append((ex[k], sec[k])); taken.append((d, rets[k]))
                 days, p = paths[k]; idx = DATES.get_indexer(days); ok = idx >= 0
                 np.add.at(pnl, idx[ok], w * p[ok])
+        i = j
     return pd.Series(pnl, index=DATES), pd.DataFrame(taken, columns=["signal", "ret"])
 
 SA["k_base"] = SA.rsi
