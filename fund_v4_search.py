@@ -155,7 +155,7 @@ DIMS["bcap"] = [0, 1.75, 1.25]; DIMS["vt"] = [0, 0.20]
 R.to_pickle(f"{g['CACHE']}/v4_grid.pkl")
 
 # %% Risk rule + plateau score (design only)
-R["ok"] = (R.d_MaxDD >= -25) & (R.d_vol <= 25) & (R.worst_1987_day >= -35)
+R["ok"] = (R.d_MaxDD >= -25) & (R.d_vol <= 25) & (R.worst_1987_day >= -35 - 1e-6)   # tolerance: the 1.75 cap gives exactly −35.0
 key = list(DIMS)
 idx = {tuple(r): i for i, r in enumerate(R[key].itertuples(index=False))}
 dC = R.d_CAGR.values
