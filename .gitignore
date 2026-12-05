@@ -6,3 +6,6 @@ orders_*.csv
 positions.csv
 equity.csv
 models/
+out/
+logs/
+futures.csv
