@@ -31,3 +31,15 @@ A Colab-ready demo: a Hurst + HMM regime filter on a 20-day breakout strategy, b
 If Yahoo can't be reached, the engine falls back to **synthetic** regime-switching data and labels every table and chart as SYNTHETIC. Those numbers are not market results.
 
 *Educational demo — not investment advice.*
+
+## Fund engine and paper trading (2026-12)
+
+| File | What it does |
+|---|---|
+| `system_a_test.py`, `system_a_global_test.py`, `system_a_v3_test.py`, `system_a_v4_us_full.py`, `system_a_v4_account.py` | Step-by-step real-data tests of System A (dip buyer) |
+| `fund_engine.py` | Systems A + B + C in one account: T-bill interest on cash, volatility target, leverage rule, deflated Sharpe |
+| `TRIALS.md` | Log of every version tested (used by the deflated Sharpe check) |
+| `daily_orders.py` | Daily order list with kill switches for paper trading (run after the US close) |
+
+All tests use free yfinance data (survivors only), so results are optimistic until re-run on
+survivorship-free data such as Sharadar.

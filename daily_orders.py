@@ -75,7 +75,10 @@ def main():
 
     syms = universe()
     data, failed = {}, 0
-    for s in range(0, len(syms), 200):
+    day_cache = f"{CACHE}/daily_{today.isoformat()}.pkl"
+    if os.path.exists(day_cache):
+        data, failed = pd.read_pickle(day_cache)
+    for s in range(0, len(syms) if not data else 0, 200):
         part = syms[s:s + 200]
         with quiet():
             raw = yf.download(part, period="14mo", auto_adjust=True, progress=False, group_by="ticker", threads=True)
@@ -88,6 +91,7 @@ def main():
                 data[t] = df
             else:
                 failed += 1
+    pd.to_pickle((data, failed), day_cache)
     if failed / len(syms) > 0.2:
         kill.append(f"{failed} of {len(syms)} downloads failed")
 
@@ -98,8 +102,8 @@ def main():
         tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
         feats[t] = dict(close=c.iloc[-1], atr=tr.rolling(10).mean().iloc[-1], rsi=rsi(c).iloc[-1],
                         sma200=c.rolling(200).mean().iloc[-1], dv=(c * v).rolling(20).mean().iloc[-1],
-                        mom=c.iloc[-22] / c.iloc[-253] - 1 if len(c) > 253 else np.nan, last=c.index[-1])
-    F = pd.DataFrame(feats).T.apply(pd.to_numeric, errors="ignore")
+                        mom=c.iloc[-22] / c.iloc[-253] - 1 if len(c) > 253 else np.nan)
+    F = pd.DataFrame(feats).T.astype(float)
 
     # exits for open positions
     for _, p in pos.iterrows():
