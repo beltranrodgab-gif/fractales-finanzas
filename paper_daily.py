@@ -34,13 +34,37 @@ def quiet():
     s.enter_context(contextlib.redirect_stdout(io.StringIO())); s.enter_context(contextlib.redirect_stderr(io.StringIO()))
     return s
 
-def dl(symbols, start="1998-01-01", tries=4):
-    for k in range(tries):
+def dl(symbols, start="1998-01-01", tries=4, retry_missing=True):
+    """Download daily bars; symbols that come back empty are retried on their own (Yahoo sometimes throttles)."""
+    import time
+    def get(syms):
         with quiet():
-            d = yf.download(symbols, start=start, auto_adjust=True, progress=False, group_by="ticker", threads=True)
+            return yf.download(syms, start=start, auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    def missing(d, syms):
+        have = set(d.columns.get_level_values(0)) if d is not None and len(d) else set()
+        return [x for x in syms if x not in have or d[x]["Close"].dropna().empty]
+    d = None
+    for k in range(tries):
+        d = get(symbols)
         if d is not None and len(d):
-            return d
-    raise RuntimeError(f"download failed: {symbols[:5]}…")
+            break
+        time.sleep(10 * (k + 1))
+    if d is None or not len(d):
+        raise RuntimeError(f"download failed: {symbols[:5]}…")
+    if retry_missing:
+        for k in range(tries):
+            miss = missing(d, symbols)
+            if not miss:
+                break
+            time.sleep(5 * (k + 1))
+            for x in miss:
+                e = get([x])
+                if e is not None and len(e) and x in e.columns.get_level_values(0) and not e[x]["Close"].dropna().empty:
+                    d = pd.concat([d.drop(columns=x, level=0, errors="ignore"), e[[x]]], axis=1)
+        miss = missing(d, symbols)
+        if miss:
+            print(f"  [data] still missing after retries: {miss}")
+    return d
 
 def rsi(c, n=2):
     d = c.diff()
@@ -79,6 +103,9 @@ def engine_inputs(mk, DATES, model):
     PXd = PXall.reindex(PXall.index.union(DATES)).ffill().reindex(DATES)
     FEAT["curve"] = (PXd["^TNX"] - PXd["^IRX"]).ffill()
     FEAT["credit"] = (PXd["VWEHX"].pct_change(60) - PXd["VFITX"].pct_change(60)).ffill()
+    bad = [c for c in FEAT if FEAT[c].iloc[-260:].isna().all()]
+    if bad:
+        raise RuntimeError(f"engine inputs missing (download failed?): {bad}")
     FEAT = FEAT.dropna()[model["feature_cols"]]
     RAW = AD.build(DATES)
     FR = FL.market_layer(lr.dropna()).reindex(DATES)
@@ -153,7 +180,7 @@ def main():
         for s in range(0, len(syms), 200):
             part = syms[s:s + 200]
             try:
-                raw = dl(part, start=(today - pd.DateOffset(months=16)).date().isoformat())
+                raw = dl(part, start=(today - pd.DateOffset(months=16)).date().isoformat(), retry_missing=False)
             except RuntimeError:
                 failed += len(part); continue
             for t in part:
