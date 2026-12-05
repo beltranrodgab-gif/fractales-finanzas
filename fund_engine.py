@@ -286,7 +286,7 @@ for k, (pnl, occ, P) in {**A, "C1 short bounces": C1}.items():
     print(f"{k}: {len(P)/26.9:.0f} trades/yr, win {(P.ret > 0).mean():.1%}, EV {P.ret.mean()*100:+.2f}%")
 
 # %% Deflated Sharpe ratio (Bailey & Lopez de Prado), counting every version tried so far
-N_TRIALS = 110      # see TRIALS.md
+N_TRIALS = 116      # see TRIALS.md
 def norm_cdf(x): return 0.5 * (1 + erf(x / sqrt(2)))
 def norm_ppf(p):    # Acklam approximation
     a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00]

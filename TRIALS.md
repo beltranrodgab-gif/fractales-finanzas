@@ -18,7 +18,8 @@ produce from this many tries. Add a row for every new version before looking at 
 | 10 | 2026-12-05 | `system_a_v4_us_full.py` RSI vs any-of-5 | 2 | ~3,000 US stocks | |
 | 11 | 2026-12-05 | `system_a_v4_account.py` slots × idle-cash use | 18 | same | |
 | 12 | 2026-12-05 | `fund_engine.py` version choices (A, B, C) + account layers | 8 | same | design 2000–12 |
-| | | **Total** | **110** | | |
+| 13 | 2026-12-05 | `fund_engine.py` follow-up: B as SPY vs momentum, C1 vs C2, vol target on/off (chosen AFTER seeing results) | 6 | same | B momentum failed 2013–now |
+| | | **Total** | **116** | | |
 
 **All historical data listed here has been looked at.** The only clean test left is paper
 trading from now on (and a re-run on survivorship-free data such as Sharadar).
