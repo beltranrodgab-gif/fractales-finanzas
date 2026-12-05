@@ -46,10 +46,23 @@ class _Quiet:
         self.b.__exit__(*e); self.a.__exit__(*e)
 
 # %% Market data
-with _Quiet():
-    VIX = yf.download("^VIX", start=START, progress=False, auto_adjust=True)["Close"].squeeze()
-    SPYdf = yf.download("SPY", start=START, progress=False, auto_adjust=True)
-    IRX = yf.download("^IRX", start=START, progress=False, auto_adjust=True)["Close"].squeeze()
+def _market():
+    """SPY, VIX, T-bill with retries (Yahoo sometimes returns empty data); cached for the day."""
+    import time, datetime
+    f = f"{CACHE}/market_{datetime.date.today().isoformat()}.pkl"
+    if os.path.exists(f):
+        return pd.read_pickle(f)
+    for attempt in range(6):
+        with _Quiet():
+            vix = yf.download("^VIX", start=START, progress=False, auto_adjust=True)["Close"].squeeze()
+            spy = yf.download("SPY", start=START, progress=False, auto_adjust=True)
+            irx = yf.download("^IRX", start=START, progress=False, auto_adjust=True)["Close"].squeeze()
+        if min(len(vix.dropna()), len(spy.dropna()), len(irx.dropna())) > 5000:
+            pd.to_pickle((vix, spy, irx), f)
+            return vix, spy, irx
+        time.sleep(10 * (attempt + 1))
+    raise RuntimeError("Yahoo returned incomplete SPY/VIX/T-bill data 6 times; try again later")
+VIX, SPYdf, IRX = _market()
 SPY = SPYdf.Close.squeeze(); DATES = SPY.index
 VIX_Y = VIX.shift(1).reindex(DATES, method="ffill")
 SPY_UP = (SPY > SPY.rolling(200).mean()).shift(1).fillna(False)          # known before today's open
