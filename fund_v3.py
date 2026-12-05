@@ -83,7 +83,7 @@ w_m = w_m.div(w_m.notna().sum(axis=1).replace(0, np.nan), axis=0)
 Wm = w_m.loc[month_end].reindex(DATES).ffill().shift(1).fillna(0)
 m_gross = Wm.abs().sum(axis=1)
 M_UNIT = (Wm * EXR.fillna(0)).sum(axis=1) - 0.0003 * Wm.diff().abs().sum(axis=1).fillna(0) - m_gross * FUT_DRAG
-print("M sleeve alone:", perf(M_UNIT))
+print("M sleeve alone:", perf(M_UNIT + RF))   # unit is an excess return; add T-bills back
 
 # %% TOM — turn of the month (calendar, known in advance)
 per = DATES.to_period("M")
@@ -91,7 +91,7 @@ first = pd.Series(1, index=DATES).groupby(per).cumcount()
 last = pd.Series(1, index=DATES).groupby(per).cumcount(ascending=False)
 TOM_ON = ((first < 3) | (last < 2)).astype(float)
 TOM_UNIT = TOM_ON * (SPY_RET - RF) - TOM_ON.diff().abs().fillna(0) * 0.0001 - TOM_ON * FUT_DRAG
-print("TOM sleeve alone:", perf(TOM_UNIT))
+print("TOM sleeve alone:", perf(TOM_UNIT + RF))   # unit is an excess return; add T-bills back
 
 # %% AI — System A on 11 markets abroad
 gsrc = open("system_a_global_test.py").read()
@@ -153,7 +153,7 @@ ai_pnl, ai_occ = simple_sleeve(SAI, 10, 0.10)
 AI_UNIT = ai_pnl - ai_occ * RF
 f_ = SAI[SAI.filled]
 print(f"AI: {len(IDF)} stocks, {len(f_):,} filled trades, win {(f_.ret > 0).mean():.1%}, avg {f_.ret.mean():+.2%}")
-print("AI sleeve alone:", perf(AI_UNIT))
+print("AI sleeve alone:", perf(AI_UNIT + RF))   # unit is an excess return; add T-bills back
 
 # %% ML ranking of System A signals (walk-forward, refit each January on closed trades only)
 SA, sleeve, CLOSE, DVOL = V2["SA"].copy(), V2["sleeve"], V2["CLOSE"], V2["DVOL"]
@@ -412,29 +412,36 @@ sr0 = sqrt(sr_var) * ((1 - g) * nd.inv_cdf(1 - 1 / N_TRIALS) + g * nd.inv_cdf(1 
 print(f"\nDeflated Sharpe: annual Sharpe {sr * np.sqrt(252):.2f}, luck hurdle after {N_TRIALS} trials "
       f"{sr0 * np.sqrt(252):.2f} → probability the edge is real {nd.cdf((sr - sr0) / sqrt(sr_var)):.1%}")
 
-# %% Monitoring: CUSUM edge-decay alarm on System A trades
-# One-sided CUSUM on closed-trade returns: S = max(0, S + (target − r) / σ − k); alarm when S > h.
-# target = average trade return in the design years; k = 0.5, h = 8 (about one false alarm per ~1,000 trades).
-tr_ = SA[SA.filled].sort_values("exit")
-mu0 = tr_[tr_.exit < "2013-01-01"].ret.mean(); sd0 = tr_[tr_.exit < "2013-01-01"].ret.std()
+# %% Monitoring: CUSUM edge-decay alarm on System A (monthly)
+# Trades on the same days move together, so the alarm runs on MONTHLY average trade returns:
+# S = max(0, S + (target − m) / σ − 0.5); alarm when S > 4, then reset. target and σ from design years.
+tr_ = SA[SA.filled].copy()
+mon = tr_.groupby(pd.DatetimeIndex(tr_.exit).to_period("M")).ret.mean()
+mu0, sd0 = mon[mon.index < pd.Period("2013-01", "M")].mean(), mon[mon.index < pd.Period("2013-01", "M")].std()
 Sx, alarms = 0.0, []
-for d, r in zip(tr_.exit, tr_.ret):
-    Sx = max(0.0, Sx + (mu0 - r) / sd0 - 0.5)
-    if Sx > 8:
-        alarms.append(d); Sx = 0.0
-al = pd.Series(1, index=pd.DatetimeIndex(alarms))
-print(f"\nCUSUM on A trades (target {mu0:+.2%}/trade): {len(alarms)} alarms; by year:",
-      al.groupby(al.index.year).sum().to_dict() if len(al) else "{}")
+for d, m in mon.items():
+    Sx = max(0.0, Sx + (mu0 - m) / sd0 - 0.5)
+    if Sx > 4:
+        alarms.append(str(d)); Sx = 0.0
+print(f"\nCUSUM on A (monthly avg trade, target {mu0:+.2%}, σ {sd0:.2%}): {len(alarms)} alarms in "
+      f"{len(mon)} months → {alarms}")
+print("Live use: in paper/real trading, an alarm means: halve A until the next 3 months are back above target.")
 
 # %% Stress tests on today's weights
 w_now = W_.iloc[-1]; a_now = A_VER["base"][1].iloc[-1]
 beta_a = 1.2                                            # typical beta of A's dip-bought stocks
 shock = {"SPY −20% in one day (1987-style)": -0.20, "SPY −10% day": -0.10, "SPY −7% day (2020-style)": -0.07}
 print(f"\nToday's weights: {w_now.round(2).to_dict()}  (A slots in use: {a_now:.0%})")
+eq_cols = ["SPY", "QQQ", "VGTSX", "VEIEX", "VGSIX"]
+m_eq = float(Wm[eq_cols].iloc[-1].sum()) * w_now.get("M", 0)      # trend sleeve's net stock exposure
 for name, s in shock.items():
-    loss = (w_now.A * max(a_now, 1.0) * beta_a * s                     # worst case: all A slots full
-            + w_now.B * float(B_gate.iloc[-1]) * s * 1.1                # QQQ half falls ~1.2× SPY
-            - w_now.H * max(a_now, 1.0) * s
-            + (w_now.get("TOM", 0) * s if "TOM" in w_now else 0))
-    print(f"  {name}: estimated account move {loss:+.1%} (margin: futures need ~10% of notional; keep ≥ 40% cash)")
+    parts = {"A (all slots full, beta 1.2)": w_now.A * max(a_now, 1.0) * 1.2 * s,
+             "B": w_now.B * float(B_gate.iloc[-1]) * s * 1.1,
+             "hedge H": -w_now.H * max(a_now, 1.0) * s,
+             "TOM": w_now.get("TOM", 0) * s,
+             "A abroad (beta 0.8 next day)": w_now.get("AI", 0) * 1.0 * 0.8 * s,
+             "trend M stocks": m_eq * s}
+    print(f"  {name}: estimated account move {sum(parts.values()):+.1%}  "
+          f"({', '.join(f'{k} {v:+.1%}' for k, v in parts.items())})")
+print("  margin: futures need ~10% of notional; keep ≥ 40% of equity in cash/T-bills at the broker")
 print(f"\ntotal run time {time.time() - T0:.0f}s; versions in this file: {len(res) + len(res2) + 2}")
