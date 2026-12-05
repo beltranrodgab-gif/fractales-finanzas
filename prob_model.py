@@ -83,3 +83,47 @@ def predict(model, X):
 def size(p, base=0.05):
     """Position size by probability: 2.5% at ≤ 57.5%, 5% at 65%, 7.5% at ≥ 72.5% (times the engine's A weight)."""
     return base * np.clip((np.asarray(p) - 0.50) / 0.15, 0.5, 1.5)
+
+# ---------------------------------------------------------------- Langevin / Fokker–Planck landscape (TRIALS row 28)
+LANDSCAPE = ["land_ret", "land_stop", "land_slope"]
+N_GRID = 81
+
+def landscape(df, window=250):
+    """Ball on a landscape with random kicks, at the last row of an OHLCV frame.
+    Landscape: volume-by-price over the past `window` days (smoothed); heavily traded prices are valleys.
+    Kicks: 60-day std of daily log returns. The price grid is a Markov chain whose up/down rates satisfy detailed
+    balance with the volume profile (so the profile is where the ball settles) and give the stock's own diffusion
+    on flat ground; exp(t·Q) solves the Fokker–Planck equation for t days.
+    Returns land_ret (expected 5-day log move ÷ daily σ), land_stop (chance of touching the stop 3.5 ATR below the
+    close within 10 days), land_slope (drift at today's price ÷ daily σ)."""
+    from scipy.linalg import expm
+    out = dict.fromkeys(LANDSCAPE, np.nan)
+    d = df.iloc[-(window + 1):]
+    if len(d) < window or d[["High", "Low", "Close", "Volume"]].isna().any().any():
+        return out
+    c, h, l, v = (d[k].values.astype(float) for k in ["Close", "High", "Low", "Volume"])
+    sig = np.std(np.diff(np.log(c[-61:])), ddof=1)
+    tr = np.maximum(h[1:], c[:-1]) - np.minimum(l[1:], c[:-1]); atr = tr[-10:].mean()
+    x0 = np.log(c[-1]); stop = np.log(max(c[-1] - 3.5 * atr, 1e-9))
+    if not (sig > 0 and np.isfinite(stop)):
+        return out
+    half = max(4 * sig * np.sqrt(10), 1.25 * (x0 - stop))
+    grid = np.linspace(x0 - half, x0 + half, N_GRID); hgrid = grid[1] - grid[0]
+    tp = np.log((h + l + c) / 3)[1:]; vol = v[1:]
+    bw = max(2 * sig, hgrid)                                  # smoothing of the volume profile
+    dens = (vol[None, :] * np.exp(-0.5 * ((grid[:, None] - tp[None, :]) / bw) ** 2)).sum(1)
+    dens = dens / dens.sum() + 1e-4 / N_GRID                  # small floor: no impassable walls
+    D = sig ** 2 / 2
+    up = D / hgrid ** 2 * np.sqrt(dens[1:] / dens[:-1]); dn = D / hgrid ** 2 * np.sqrt(dens[:-1] / dens[1:])
+    Q = np.zeros((N_GRID, N_GRID)); i = np.arange(N_GRID - 1)
+    Q[i, i + 1] = up; Q[i + 1, i] = dn
+    Q[np.arange(N_GRID), np.arange(N_GRID)] = -Q.sum(1)
+    k0 = N_GRID // 2
+    p5 = expm(5 * Q)[k0]
+    Qa = Q.copy(); ks = np.searchsorted(grid, stop)
+    Qa[:ks + 1] = 0                                           # stop and below: absorbed
+    p10 = expm(10 * Qa)[k0]
+    out["land_ret"] = float(p5 @ (grid - x0)) / sig
+    out["land_stop"] = float(p10[:ks + 1].sum())
+    out["land_slope"] = float((up[k0] - dn[k0 - 1]) * hgrid) / sig
+    return out
