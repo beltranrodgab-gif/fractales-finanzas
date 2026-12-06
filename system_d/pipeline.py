@@ -13,7 +13,9 @@ from .correlation import corr_matrix, clusters, market_corr
 from .patterns import pattern_vectors, PatternBook
 from .ev import WinLossModel, round_trip_cost, expected_values
 from .backtest import run_backtest
+from .pca import residuals, residual_features, idio_share, market_mode_filter
 
+PCA_FEATS = ["res1z", "res5z", "res20z", "s_score", "idio"]
 BASE = ["hurst", "regime", "trend_sig", "revert_sig", "ret1z", "ret5z", "ret20z", "dist20z", "leadlag", "mkt_corr", "logvol", "logdv"]
 
 def _shift(a, k=1):
@@ -45,6 +47,14 @@ def run(C, DV, cfg, log=print, label="real"):
         LL[rows] = leadlag_feature(Z, rows, lead, lag, cor)
         CLUS[y] = clusters(corr_matrix(Rv[max(0, s - cfg["correlation"]["window"]):s]), cfg["correlation"]["n_clusters"])
     MC = market_corr(R, cfg["correlation"]["mkt_corr_window"]).values
+    PCA = cfg.get("pca", {}).get("enabled", False); PCAINFO = None
+    if PCA:
+        pc_ = cfg["pca"]
+        E, PCAINFO = residuals(Rv, years, pc_["window"], pc_["min_obs"], pc_["max_factors"])
+        RFE = residual_features(E); RFE["idio"] = idio_share(E, Rv)
+        BLOCK, RHO = market_mode_filter(MC, pc_["mode_quantile"])
+        LE = np.where(np.isfinite(E), E, 0.0).cumsum(0)                   # hedged "price" path (log)
+        say(f"PCA done: factors per year {PCAINFO.factors.astype(int).to_dict()}; market-mode days blocked {BLOCK.mean():.0%}")
     say("lead-lag + correlation done")
 
     sq = lambda k: vol20 * np.sqrt(k)
@@ -54,20 +64,28 @@ def run(C, DV, cfg, log=print, label="real"):
              "logvol": np.log(vol20), "logdv": np.log(np.maximum(DV.values, 1.0))}
     feats["trend_sig"] = np.where(reg == 1, feats["ret20z"], 0.0)
     feats["revert_sig"] = np.where(reg == -1, -feats["ret5z"], 0.0)
+    FEATS = BASE + (PCA_FEATS if PCA else [])
+    if PCA:
+        feats.update(RFE)
     T_MIN = 260
     mask = uni & (reg != 0) & np.isfinite(Hst) & np.isfinite(vol20) & np.isfinite(vol60) & (vol20 > 0)
+    if PCA:
+        mask &= np.isfinite(E)                                               # only stocks that can be hedged
     mask[:T_MIN] = False; mask[T - 2:] = False
     rt, ri = np.nonzero(mask)
-    X0 = np.column_stack([feats[k][rt, ri] for k in BASE]).astype(np.float32)
+    X0 = np.column_stack([feats[k][rt, ri] for k in FEATS]).astype(np.float32)
     del feats
     ryear = years[rt]; sigma = vol20[rt, ri]; dv = DV.values[rt, ri]
     cost_rt = round_trip_cost(dv, costs)
+    if PCA:
+        cost_rt = cost_rt + 2 * cfg["pca"]["hedge_cost"]
+    lp_trade = LE if PCA else lcv                                            # trade P&L: hedged residual or raw price
     FWD = {}
     for h in H_LIST:
         tgt = rt + 1 + h
         f = np.full(len(rt), np.nan)
         ok = tgt < T
-        f[ok] = np.expm1(lcv[tgt[ok], ri[ok]] - lcv[rt[ok] + 1, ri[ok]])
+        f[ok] = np.expm1(lp_trade[tgt[ok], ri[ok]] - lp_trade[rt[ok] + 1, ri[ok]])
         FWD[h] = f
     say(f"{len(rt):,} candidate stock-days (liquid, not random by Hurst)")
 
@@ -142,6 +160,8 @@ def run(C, DV, cfg, log=print, label="real"):
             h = hfun(y); m = (ryear == y)
             ev = np.fmax(EVL[h][m], EVS[h][m]); side = np.where(EVL[h][m] >= EVS[h][m], 1, -1)
             ok = ev > thr
+            if PCA:
+                ok &= ~BLOCK[rt[m]]                                          # eigenvalue regime filter
             parts.append(pd.DataFrame({"t": rt[m][ok], "i": ri[m][ok], "side": side[ok], "ev": ev[ok], "sigma": sigma[m][ok],
                                        "cost_side": cost_rt[m][ok] / 2}))
         out = pd.concat(parts, ignore_index=True).sort_values(["t", "ev"], ascending=[True, False])
@@ -156,8 +176,8 @@ def run(C, DV, cfg, log=print, label="real"):
     results = {}
     for name, hfun in [("chosen", lambda y: choice[y])] + [(f"fixed h={h}", (lambda hh: (lambda y: hh))(h)) for h in H_LIST]:
         cd = cands_for(hfun)
-        tr_log, pnl = run_backtest(cd, C.values, dates, hfun, lambda y: CLUS.get(y, np.full(N, -1)), corr_of_year, cfg,
+        tr_log, pnl = run_backtest(cd, np.exp(LE) if PCA else C.values, dates, hfun, lambda y: CLUS.get(y, np.full(N, -1)), corr_of_year, cfg,
                                    names=np.array(C.columns))
         results[name] = (tr_log, pnl)
         say(f"backtest {name}: {len(tr_log):,} trades")
-    return dict(results=results, oos=OOS, choice=choice, n_candidates=len(rt))
+    return dict(results=results, oos=OOS, choice=choice, n_candidates=len(rt), pca=PCAINFO)

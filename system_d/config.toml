@@ -64,3 +64,11 @@ borrow_annual = 0.015
 bootstrap = 2000
 seed = 7
 periods = [["2003", "2012"], ["2013", "2026"]]
+
+[pca]                        # TRIALS.md row 59; off for row 58 (turned on by --pca)
+enabled = false
+window = 250
+min_obs = 150
+max_factors = 15
+hedge_cost = 0.0002          # per side, for trading the factor hedge
+mode_quantile = 0.8          # block new trades when average correlation (≈ λ1 / N) > its past 80th percentile
