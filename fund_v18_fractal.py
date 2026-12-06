@@ -395,7 +395,7 @@ def walk(cols, target, kind="logit", start=2003, C=0.1):
     for y in range(start, D.index[-1].year + 1):
         t0 = pd.Timestamp(f"{y}-01-01")
         tr = D[(D.index < t0 - pd.Timedelta(days=31)) & D[target].notna()]; te = D.index.year == y
-        if len(tr) < 500 or te.sum() == 0:
+        if len(tr) < 500 or te.sum() == 0 or (kind == "logit" and tr[target].nunique() < 2):
             continue
         X = tr[cols]; med = X.median(); lo, hi = X.quantile(0.01), X.quantile(0.99)
         Xtr = X.fillna(med).fillna(0).clip(lo, hi, axis=1); Xte = D.loc[te, cols].fillna(med).fillna(0).clip(lo, hi, axis=1)
