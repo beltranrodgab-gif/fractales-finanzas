@@ -135,6 +135,9 @@ def main():
     vix_sig = float(VIX.reindex(DATES, method="ffill").iloc[-2])   # backtest: signal day uses the PREVIOUS close's VIX
 
     FEAT, Z, COMP, lr = engine_inputs(mk, DATES, model)
+    calm = calm_dips_shadow(today, {t: close(t).loc[:today] for t in ["SPY", "QQQ"]}, VIX)
+    if calm["action"].ne("hold").any() or calm["holding_tomorrow"].any():
+        notes.append("calm index-dip shadow book: " + ", ".join(f"{r.ticker} {r.action}" for r in calm.itertuples()) + " (not traded)")
 
     # calendar sleeves for tomorrow
     month_sessions = NYSE.sessions_in_range(nxt.replace(day=1), (nxt + pd.offsets.MonthEnd(0)))
@@ -350,6 +353,37 @@ def make_charts(today, W, info, COMP, SPY, data, O, eqf):
         p = f"{OUT}/charts/{o.ticker}_{today.date()}.png"; fig.savefig(p, dpi=100); plt.close(fig); files[o.ticker] = p
     return files
 
+def calm_dips_shadow(today, closes, VIX):
+    """Shadow book (TRIALS row 48): index dips in calm uptrends, SPY and QQQ. Signal at the close: yesterday's VIX <= 20,
+    close > 200-day average, RSI(2) < 10 -> buy at the next open; sell at the next open after a close above the 5-day
+    average or after 10 days. The state is rebuilt from price history each day (same loop as fund_v17_new.py).
+    Size if it were traded: 25% of equity per index (0.5 x 0.5), via MES / MNQ. Logged only; never traded."""
+    rows = []
+    for t, c in closes.items():
+        vy = VIX.shift(1).reindex(c.index, method="ffill")
+        r2 = rsi(c); sig = ((vy <= 20) & (c > c.rolling(200).mean()) & (r2 < 10)).values
+        ex = (c > c.rolling(5).mean()).values
+        inpos, held, now = False, 0, False
+        for i in range(len(c)):
+            now = inpos                                   # holding during day i (entered at its open)
+            if inpos:
+                held += 1
+                if ex[i] or held >= 10:
+                    inpos = False
+            elif sig[i]:
+                inpos, held = True, 0
+        action = "BUY at open" if inpos and not now else ("SELL at open" if now and not inpos else "hold")
+        rows.append(dict(date=today.date(), ticker=t, rsi2=round(float(r2.iloc[-1]), 1), vix_yesterday=round(float(vy.iloc[-1]), 1),
+                         above_200d=bool(c.iloc[-1] > c.rolling(200).mean().iloc[-1]), holding_now=now, holding_tomorrow=inpos,
+                         action=action, weight_if_traded=0.25))
+    out = pd.DataFrame(rows)
+    lf = f"{LOGS}/shadow_calm.csv"
+    old = read_csv(lf, list(out.columns))
+    old = old[old.date.astype(str) != str(today.date())]
+    pd.concat([old, out]).to_csv(lf, index=False)
+    return out
+
+
 def prob_shadow(cand, data, today, VIX, SPY, free, held_sec, sectors, w_A, equity, orders):
     """Shadow book (TRIALS row 26): score today's A candidates with models/prob_model.pkl, add P to the real
     A orders, and log what a probability-ordered, probability-sized book would buy. Never changes real orders."""
@@ -404,6 +438,14 @@ def write_report(today, nxt, W, info, Z, COMP, kill, O, FUT, UC, equity, vix, cr
           "## Futures (equity €/$ {:,.0f})".format(equity), "", FUT.to_markdown(index=False), "",
           "## Trend sleeve markets without a micro future (use UCITS ETFs)", "", UC.to_markdown(index=False), "",
           "## Orders", "", O.to_markdown(index=False) if len(O) else "_no orders_", ""]
+    sc = f"{LOGS}/shadow_calm.csv"
+    if os.path.exists(sc):
+        S = pd.read_csv(sc); S = S[S.date.astype(str) == str(today.date())]
+        if len(S):
+            L += ["## Calm index-dip shadow book (not traded — TRIALS row 48)", "",
+                  "Buy SPY/QQQ dips (RSI(2) < 10) in calm uptrends (yesterday's VIX ≤ 20, above the 200-day average); "
+                  "sell after a close above the 5-day average or 10 days.", "",
+                  S.drop(columns="date").to_markdown(index=False), ""]
     sp = f"{LOGS}/shadow_prob.csv"
     if os.path.exists(sp):
         S = pd.read_csv(sp); S = S[S.date.astype(str) == str(today.date())]

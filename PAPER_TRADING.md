@@ -38,6 +38,11 @@ orders are unchanged. Simplification: the shadow picks use the real book's free 
 Live clues were checked against the backtest's (identical on 150 recent signals). Re-run
 `fund_v7_pressure.py` each January (after `export_model.py`) so the model learns from the past year.
 
+## Calm index-dip shadow book (not traded)
+TRIALS row 48: buy SPY / QQQ dips (RSI(2) < 10) in calm uptrends (yesterday's VIX ≤ 20, close above the 200-day
+average), sell at the next open after a close above the 5-day average or after 10 days. `paper_daily.py` rebuilds
+the state from price history every day, logs it to `logs/shadow_calm.csv` and shows it in the report. Not traded.
+
 ## Later — real broker (age 18+, or an adult's account)
 `paper_daily.py` alone, with the orders entered at the broker (or the IBKR link, task 9).
 
