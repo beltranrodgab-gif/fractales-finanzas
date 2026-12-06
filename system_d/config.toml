@@ -1,0 +1,66 @@
+# System D configuration (frozen for TRIALS.md row 58 — change only with a new pre-registered trial)
+
+[data]
+start = "1998-01-01"
+min_price = 5.0
+min_dollar_volume = 10_000_000
+min_history = 300            # trading days of history before a stock can be traded
+
+[hurst]
+window = 100                 # days of returns in the rolling variance-ratio estimate (same formula as System A)
+lag = 10
+random_band = 0.05           # |H - 0.5| < band  ->  "random"  ->  never traded
+
+[leadlag]
+n_leaders = 100              # candidate leaders = most-traded stocks over the lookback
+lags = [1, 2, 3, 4, 5]
+lookback_days = 500
+min_abs_corr = 0.05
+
+[markov]
+flat_band_sigma = 0.5        # |return| < 0.5 sigma -> flat, else up / down
+vol_window = 60
+lookback_days = 500
+
+[correlation]
+window = 250                 # days before each January used for the yearly correlation matrix
+n_clusters = 30
+mkt_corr_window = 60
+
+[patterns]
+length = 20
+n_clusters = 64
+fit_sample = 200_000
+min_cluster_rows = 200
+
+[model]
+horizons = [1, 3, 5, 10, 20]
+default_horizon = 5
+min_oos_years_for_choice = 2
+C = 0.1
+train_sample = 400_000
+first_test_year = 2003
+
+[trading]
+ev_threshold = 0.0010        # net expected value per trade (fraction) needed to enter
+risk_per_trade = 0.0075      # fraction of equity lost on a 2.5-sigma adverse move over the holding period
+risk_sigmas = 2.5
+max_weight = 0.05
+max_positions = 60
+max_gross = 1.5
+max_net = 0.5
+max_per_cluster_side = 3
+max_pair_corr = 0.7
+
+[costs]
+commission = 0.0001          # per side
+half_spread_big = 0.0003     # per side, 20-day $volume >= big_dollar_volume
+half_spread_small = 0.0007
+slippage = 0.0002
+big_dollar_volume = 50_000_000
+borrow_annual = 0.015
+
+[validation]
+bootstrap = 2000
+seed = 7
+periods = [["2003", "2012"], ["2013", "2026"]]
