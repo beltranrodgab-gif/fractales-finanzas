@@ -23,7 +23,9 @@ def mp_bound(N, T):
 
 def fit_year(Rw, min_obs=150, max_factors=15):
     """Rw: (W × N) returns of the window. Returns dict(valid, weights (n_valid × k), betas (k × N), eigvals, k)."""
-    ok = np.isfinite(Rw); valid = ok.sum(0) >= min_obs
+    ok = np.isfinite(Rw)
+    sd_all = np.nanstd(np.where(ok, Rw, np.nan), 0)
+    valid = (ok.sum(0) >= min_obs) & np.isfinite(sd_all) & (sd_all > 1e-8)   # a price that never moved has no σ
     idx = np.where(valid)[0]
     X = np.where(ok[:, idx], Rw[:, idx], np.nan)
     mu, sd = np.nanmean(X, 0), np.nanstd(X, 0)
@@ -36,7 +38,8 @@ def fit_year(Rw, min_obs=150, max_factors=15):
     Xf = np.where(np.isfinite(X), X, 0.0)
     F = Xf @ W                                                          # (W × k) factor returns in the window
     Rf = np.where(ok, Rw, 0.0)
-    B = np.linalg.lstsq(F, Rf, rcond=None)[0]                           # (k × N) betas for every stock
+    G = F.T @ F + 1e-12 * np.eye(F.shape[1])
+    B = np.linalg.solve(G, F.T @ Rf)                                    # (k × N) least-squares betas for every stock
     B[:, ~valid] = np.nan                                               # stocks without history: cannot be hedged
     return dict(idx=idx, W=W, B=B, eigvals=vals, k=k, explained=vals[:k].sum() / vals.sum())
 
