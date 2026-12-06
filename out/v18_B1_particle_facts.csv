@@ -1,0 +1,14 @@
+,0
+kurtosis of daily returns (Gaussian = 0),11.348430171011683
+kurtosis after dividing by the past 20-day volatility,3.9199384104865884
+"left tail index alpha (Hill, worst 5%; Gaussian ≈ very large, ≤ 3 = wild)",2.650920125971457
+"MSD exponent (Brownian = 1; < 1 snaps back, > 1 trends)",0.8994145082815019
+autocorrelation of |return| at lag 1 (Brownian = 0),0.27731212184306464
+autocorrelation of return at lag 1,-0.0809617534341475
+autocorrelation of |return| at lag 5 (Brownian = 0),0.3157920822997053
+autocorrelation of |return| at lag 20 (Brownian = 0),0.21380650001002593
+autocorrelation of return at lag 20,0.004662295200568451
+autocorrelation of |return| at lag 60 (Brownian = 0),0.08325422540282312
+autocorrelation of |return| at lag 120 (Brownian = 0),0.0900096091624026
+"entropy vs Gaussian, scaled by whole-history σ (0 = Gaussian)",-0.10692316110987399
+"entropy vs Gaussian, scaled by past 20-day σ",0.015690209152805723
