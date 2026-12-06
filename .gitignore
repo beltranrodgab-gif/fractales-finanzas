@@ -7,3 +7,4 @@ data_cache/*
 !data_cache/sectors.csv
 out/v18_log.txt
 out/v20_options_log.txt
+out/system_d_log.txt
