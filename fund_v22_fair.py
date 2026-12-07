@@ -32,7 +32,7 @@ def unreliable():
     bad = set()
     for f in sorted(glob.glob(f"{TI}/chunk_*.pkl")):
         for t, df in pickle.load(open(f, "rb")).items():
-            if df is None or t not in yc:
+            if df is None or not isinstance(t, str) or t not in yc:
                 continue
             x = df.adjClose[~df.index.duplicated()].astype(float).where(lambda s: s > 0)
             y, dv = yc[t].astype(float), yd[t].astype(float)
@@ -52,7 +52,7 @@ if not glob.glob(f"{OUT}/fund2_*.pkl"):
         rows, cl, dvl = [], {}, {}
         for t, df in pickle.load(open(f, "rb")).items():
             n_in += 1
-            if df is None or BAD.search(t):
+            if df is None or not isinstance(t, str) or BAD.search(t):     # (a ticker named 'NA' was read as missing)
                 continue
             raw_split = {t: df.splitFactor[~df.index.duplicated()].astype("float64")} if "splitFactor" in df else {}
             df = df.rename(columns=dict(adjOpen="Open", adjHigh="High", adjLow="Low", adjClose="Close", adjVolume="Volume"))
