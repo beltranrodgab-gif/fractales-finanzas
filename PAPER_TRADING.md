@@ -52,7 +52,15 @@ weights, A signals). Last run (Dec 2026): features identical, state 100% identic
 98% of days, every backtest A signal found live; the 4% extra live signals are fully explained
 (open trades at the data end, recent listings).
 
+## ETF mode (execution change, 2026-12-07)
+Below €/$250,000 of equity the four futures targets (MES, MNQ, MGC, ZN — the netted M, B, TOM, FOMC, T and H exposure) are held as
+exact-dollar ETF positions instead of whole contracts: MES → SPY, MNQ → QQQ, MGC → GLD, ZN → IEF. Same weights, same signals; only the
+instrument changes. `paper_sim.py` holds them like the trend-sleeve ETF markets (P&L on the notional, 0.05% on every change) and charges
+the T-bill rate on their notional, because the backtest's futures earn the excess return (an ETF bought with cash earns the T-bill rate
+on top). Why: at €100k every micro-futures target rounded to 0 contracts, so the account missed the sleeves that earn most of the
+return (M alone ≈ 4.6 points a year 2013–now in the fair-data backtest, TRIALS row 64). Real broker later: use the UCITS equivalents.
+
 ## Known gaps vs the backtest (tracked, not fixed — fixing would change the rules)
-* whole futures contracts: below ~€250k most futures targets round to 0 (report shows a note)
+* whole futures contracts: below ~€250k most futures targets round to 0 → handled by ETF mode above (from 2026-12-07)
 * the backtest resizes sleeves daily; live positions keep their entry size
 * abroad (AI) orders need the size converted to local currency by hand
