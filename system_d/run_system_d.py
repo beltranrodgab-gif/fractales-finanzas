@@ -16,9 +16,12 @@ def main():
     ap.add_argument("--no-fund", action="store_true"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
     ap.add_argument("--cache", default="data_cache", help="price cache (e.g. data_cache/tiingo_fund2 for TRIALS row 63)")
+    ap.add_argument("--start", default=None, help="first data day (default: config); row 63 uses 2009-01-01 to fit in memory")
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
+    if a.start:
+        cfg["data"]["start"] = a.start
     if a.pca:
         cfg["pca"]["enabled"] = True
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
