@@ -21,8 +21,8 @@ def run(tag):
     with contextlib.redirect_stdout(io.StringIO()):
         exec(open("fund_v6.py").read().split("VERS = {")[0], NS)
     ret, W2, worst, X = NS["run6"](a_key="sector cap", fomc=True, return_parts=True)
-    g = NS["g"]
-    pd.to_pickle(dict(ret=ret, W2=W2, X=X, RF=NS["RF"], sig=g["SIG"][g["SIG"].sys.isin(["A full", "C1 short"])]
+    SIG = NS["V2"]["SIG"]                     # fund_v2's namespace holds the engine's trade list
+    pd.to_pickle(dict(ret=ret, W2=W2, X=X, RF=NS["RF"], sig=SIG[SIG.sys.isin(["A full", "C1 short"])]
                       .drop(columns="path")), f"{CACHE}/v23_{tag}.pkl")
     print(f"{tag}: saved fund run ({len(ret)} days)")
 
