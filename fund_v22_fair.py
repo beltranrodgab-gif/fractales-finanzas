@@ -14,7 +14,7 @@ def log(m): print(f"[{time.time() - T0:5.0f}s] {m}", flush=True)
 
 # frozen trade code (market data, rsi, simulate, stock_pass) without loading the Yahoo universe
 NS = {}
-exec(open("fund_engine.py").read().split("SYMS = us_universe()")[0], NS)
+exec(open("fund_engine.py").read().split("def load_stock_cache")[0], NS)
 stock_pass, CACHE = NS["stock_pass"], NS["CACHE"]
 from system_d.validate import edge_ci
 

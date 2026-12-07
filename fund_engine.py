@@ -175,8 +175,24 @@ def load_all(syms, chunk=200):
     sig = pd.DataFrame(rows, columns=["sys", "ticker", "signal", "rsi", "filled", "entry", "exit", "ret", "path"])
     return sig, pd.DataFrame(closes).reindex(DATES), pd.DataFrame(dvols).reindex(DATES)
 
-SYMS = us_universe()[: int(os.environ.get("MAX_SYMS", "100000"))]
-SIG, CLOSE, DVOL = load_all(SYMS)
+def load_stock_cache(path):
+    """TRIALS rows 64-66: stock data from another cache in the fund2 format (e.g. data_cache/tiingo_fund2), keeping only
+    stocks that pass price > $5 and $volume > $10M on at least one day (A, B and C can never trade the others)."""
+    import glob as _g
+    rows, closes, dvols = [], {}, {}
+    for f in sorted(_g.glob(f"{path}/{CACHE_PREFIX}_*.pkl")):
+        r, cl, dvl = pd.read_pickle(f)
+        keep = {t for t in cl if ((cl[t] > 5) & (dvl[t].reindex(cl[t].index) > 10e6)).any()}
+        rows += [x for x in r if x[1] in keep]
+        closes.update({t: cl[t] for t in keep}); dvols.update({t: dvl[t] for t in keep})
+    sig = pd.DataFrame(rows, columns=["sys", "ticker", "signal", "rsi", "filled", "entry", "exit", "ret", "path"])
+    return sig, pd.DataFrame(closes).reindex(DATES), pd.DataFrame(dvols).reindex(DATES)
+
+if os.environ.get("STOCK_CACHE"):
+    SIG, CLOSE, DVOL = load_stock_cache(os.environ["STOCK_CACHE"])
+else:
+    SYMS = us_universe()[: int(os.environ.get("MAX_SYMS", "100000"))]
+    SIG, CLOSE, DVOL = load_all(SYMS)
 print(f"{CLOSE.shape[1]} stocks with data; {SIG.filled.sum():,} filled trades in total")
 
 # %% System A and C1 sleeves: slot-limited accounts built from the trade list
