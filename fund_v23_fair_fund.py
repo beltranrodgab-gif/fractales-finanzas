@@ -31,31 +31,51 @@ def control():
     NS = {}
     exec(open("fund_engine.py").read().split("def load_stock_cache")[0], NS)
     stock_pass = NS["stock_pass"]
+    global BAD_SERIES, BADSYM
+    BADSYM = re.compile(r"-(P|PR|WS|W|WT|U|UN|R|RT)(-|[A-Z]?$)")
+    V22 = {}; src = open("fund_v22_fair.py").read()
+    exec(src[src.index("def unreliable"):src.index("# ---- convert Tiingo")], {**NS, "glob": glob, "pickle": pickle, "np": np, "pd": pd,
+         "CACHE": CACHE, "TI": f"{CACHE}/tiingo"}, V22)
+    BAD_SERIES = V22["unreliable"]()
+    print(f"control: {len(BAD_SERIES)} series left out (as row 62)")
     rng = np.random.default_rng(7); rows = []
     for f in sorted(glob.glob(f"{CACHE}/tiingo/chunk_*.pkl")):
         for t, df in pickle.load(open(f, "rb")).items():
             if df is None or not isinstance(t, str):
                 continue
+            if t in BAD_SERIES or BADSYM.search(t):
+                continue
+            sf = df.splitFactor[~df.index.duplicated()].astype("float64") if "splitFactor" in df else None
             d = df.rename(columns=dict(adjOpen="Open", adjHigh="High", adjLow="Low", adjClose="Close", adjVolume="Volume"))
             d = d[["Open", "High", "Low", "Close", "Volume"]].astype("float64").dropna()
             d = d[~d.index.duplicated()].sort_index()
-            d = d[(d.Open > 0) & (d.Close > 0) & (d.Close < 1e5)]
-            if len(d) <= 300 or not (((d.Close > 5) & ((d.Close * d.Volume).rolling(20).mean() > 10e6)).any()):
-                continue
-            pc = d.Close.shift(1)
-            rel = pd.DataFrame({"o": d.Open / pc, "h": d.High / pc, "l": d.Low / pc, "c": d.Close / pc, "v": d.Volume}).iloc[1:]
-            rel = rel.replace([np.inf, -np.inf], np.nan).dropna()
-            if len(rel) <= 300:
-                continue
-            perm = rel.iloc[rng.permutation(len(rel))].set_index(rel.index)
-            close = d.Close.iloc[0] * perm.c.cumprod()
-            prev = close.shift(1).fillna(d.Close.iloc[0])
-            s = pd.DataFrame({"Open": perm.o * prev, "High": perm.h * prev, "Low": perm.l * prev, "Close": close, "Volume": perm.v})
-            s["High"] = s[["High", "Open", "Close"]].max(axis=1); s["Low"] = s[["Low", "Open", "Close"]].min(axis=1)
-            r, _, _ = stock_pass(t, s)
-            rows += [x[:8] for x in r if x[0] == "A full" and x[4]]
+            d = d[(d.Open > 0) & (d.Close > 0) & (d.Close < 1e5) & (d.Open < 1e5)]
+            d["High"] = d[["High", "Open", "Close"]].max(axis=1); d["Low"] = d[["Low", "Open", "Close"]].min(axis=1)
+            # same hygiene as row 62: cut at a hole > 30 days or an unexplained one-day rise > ×3; pieces are separate stocks
+            rise = np.log(d.Close).diff() > np.log(3)
+            if sf is not None:
+                rise &= sf.reindex(d.index).fillna(1.0).values == 1.0
+            piece = ((d.index.to_series().diff().dt.days > 30) | rise).cumsum().values
+            for p_ in np.unique(piece):
+                rows += shuffled_trades(t, d[piece == p_], rng, stock_pass)
     c = pd.DataFrame(rows, columns=["sys", "ticker", "signal", "rsi", "filled", "entry", "exit", "ret"])
     c.to_pickle(f"{CACHE}/v23_control_A.pkl"); print(f"control: {len(c):,} filled A trades on shuffled bars")
+
+def shuffled_trades(t, d, rng, stock_pass):
+    if len(d) <= 300 or not (((d.Close > 5) & ((d.Close * d.Volume).rolling(20).mean() > 10e6)).any()):
+        return []
+    pc = d.Close.shift(1)
+    rel = pd.DataFrame({"o": d.Open / pc, "h": d.High / pc, "l": d.Low / pc, "c": d.Close / pc, "v": d.Volume}).iloc[1:]
+    rel = rel.replace([np.inf, -np.inf], np.nan).dropna()
+    if len(rel) <= 300:
+        return []
+    perm = rel.iloc[rng.permutation(len(rel))].set_index(rel.index)
+    close = d.Close.iloc[0] * perm.c.cumprod()
+    prev = close.shift(1).fillna(d.Close.iloc[0])
+    s = pd.DataFrame({"Open": perm.o * prev, "High": perm.h * prev, "Low": perm.l * prev, "Close": close, "Volume": perm.v})
+    s["High"] = s[["High", "Open", "Close"]].max(axis=1); s["Low"] = s[["Low", "Open", "Close"]].min(axis=1)
+    r, _, _ = stock_pass(t, s)
+    return [x[:8] for x in r if x[0] == "A full" and x[4]]
 
 def stats(r, rf=None):
     x = r.dropna(); ex = x - (rf.reindex(x.index).fillna(0) if rf is not None else 0); eq = (1 + x).cumprod()
