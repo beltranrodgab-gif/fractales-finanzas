@@ -17,6 +17,8 @@ def log(m): print(f"[{time.time() - T0:5.0f}s] {m}", flush=True)
 cfg = load_config(); costs = cfg["costs"]
 C, DV = load_prices(start="1998-01-01")
 _, SPY, _ = pd.read_pickle(sorted(__import__("glob").glob("data_cache/market_*.pkl"))[-1])
+if isinstance(SPY, pd.DataFrame):                     # cache holds SPY's OHLCV table; use the (adjusted) close
+    SPY = SPY["Close"].squeeze()
 SPY = SPY.reindex(C.index).ffill()
 dates = C.index; T, N = C.shape
 UNI = universe(C, DV, cfg).values
