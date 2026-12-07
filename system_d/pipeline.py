@@ -87,6 +87,10 @@ def run(C, DV, cfg, log=print, label="real"):
         ok = tgt < T
         f[ok] = np.expm1(lp_trade[tgt[ok], ri[ok]] - lp_trade[rt[ok] + 1, ri[ok]])
         FWD[h] = f
+    NEU = cfg.get("neutral", {}); NEUTRAL = bool(NEU.get("enabled"))
+    if NEUTRAL:                                   # TRIALS row 67: target = return minus the same day's candidate average
+        for h in H_LIST:
+            FWD[h] = FWD[h] - pd.Series(FWD[h]).groupby(rt).transform("mean").values
     say(f"{len(rt):,} candidate stock-days (liquid, not random by Hurst)")
 
     # repeating patterns: codebook refit each January on past patterns with complete outcomes
@@ -111,6 +115,8 @@ def run(C, DV, cfg, log=print, label="real"):
         for h in H_LIST:
             res_F[h].append(FWD[h][idx[take]])
     say("patterns done")
+    if NEUTRAL:
+        return neutral_book(C, DV, cfg, say, dates, years, rt, ri, ryear, X0, MK, PAT, FWD, cost_rt, NEU)
 
     # walk-forward model per horizon
     mc = cfg["model"]; EVL, EVS = {}, {}
@@ -181,3 +187,58 @@ def run(C, DV, cfg, log=print, label="real"):
         results[name] = (tr_log, pnl)
         say(f"backtest {name}: {len(tr_log):,} trades")
     return dict(results=results, oos=OOS, choice=choice, n_candidates=len(rt), pca=PCAINFO)
+
+
+def neutral_book(C, DV, cfg, say, dates, years, rt, ri, ryear, X0, MK, PAT, FWD, cost_rt, NEU):
+    """TRIALS rows 67–71: market-neutral daily book. Rank candidates (20-day $volume ≥ $20M) by the walk-forward model's
+    P(5-day return beats the day's candidate average) or by one technique; long the top 10%, short the bottom 10%,
+    15% + 15% of equity per daily slice, held 5 days (entry close t+1, exit close t+6), row 58 costs + borrow."""
+    h, T, N = NEU.get("horizon", 5), *C.shape
+    costs = cfg["costs"]; mc = cfg["model"]
+    X = np.column_stack([X0, MK[h][rt, ri], PAT[h]])
+    single = NEU.get("single")
+    if single:
+        col = {"hurst": None, "leadlag": BASE.index("leadlag"), "markov": X0.shape[1], "pattern": X0.shape[1] + 1}[single]
+        score = (X0[:, BASE.index("trend_sig")] + X0[:, BASE.index("revert_sig")]) if single == "hurst" else X[:, col].astype(float)
+        say(f"single technique: {single}")
+    else:
+        score = np.full(len(rt), np.nan)
+        for y in range(mc["first_test_year"], years[-1] + 1):
+            te = ryear == y
+            if not te.any() or not (years == y).any():
+                continue
+            start = np.where(years == y)[0][0]
+            tr = (rt + 1 + h < start) & np.isfinite(FWD[h])
+            if tr.sum() < 20000:
+                continue
+            m = WinLossModel(mc["C"], mc["train_sample"], cfg["validation"]["seed"] + y).fit(X[tr], FWD[h][tr])
+            score[te] = m.predict(X[te])[0]
+        say(f"model h={h} done")
+    dv = DV.values[rt, ri]
+    ok = np.isfinite(score) & (dv >= NEU.get("min_dollar_volume", 20e6)) & (rt + 1 + h < T)
+    df = pd.DataFrame({"t": rt[ok], "i": ri[ok], "s": score[ok], "fwd": FWD[h][ok], "cost": cost_rt[ok]})
+    Rd = np.nan_to_num(np.expm1(np.log(C.values[1:] / C.values[:-1])), nan=0.0, posinf=0.0, neginf=0.0)
+    Rd = np.vstack([np.zeros((1, N)), Rd]).astype(np.float32)
+    W = np.zeros((T, N), np.float32); pnl = np.zeros(T)
+    side_w, q, min_n = NEU.get("slice_weight", 0.15), NEU.get("quantile", 0.10), NEU.get("min_candidates", 50)
+    bor = costs["borrow_annual"] / 252
+    trades = []
+    for t, g in df.groupby("t", sort=True):
+        if len(g) < min_n:
+            continue
+        k = max(int(len(g) * q), 1)
+        g = g.sort_values("s")
+        for side, part in ((1, g.iloc[-k:]), (-1, g.iloc[:k])):
+            w = side_w / k; i = part.i.values; c = part.cost.values
+            W[t + 2:t + 2 + h, i] += side * w
+            pnl[t + 1] -= (w * c / 2).sum(); pnl[min(t + 1 + h, T - 1)] -= (w * c / 2).sum()
+            if side < 0:
+                pnl[t + 2:t + 2 + h] -= w * bor * len(i)
+            net = side * part.fwd.values - c - (costs["borrow_annual"] * h / 252 if side < 0 else 0.0)
+            trades.append(pd.DataFrame({"signal": dates[t], "ticker": np.array(C.columns)[i],
+                                        "side": "long" if side > 0 else "short", "net": net}))
+    pnl += (W * Rd).sum(axis=1)
+    tr = pd.concat(trades, ignore_index=True) if trades else pd.DataFrame(columns=["signal", "ticker", "side", "net"])
+    say(f"neutral book: {len(tr):,} positions on {tr.signal.nunique() if len(tr) else 0:,} days")
+    return dict(results={"chosen": (tr, pd.Series(pnl, index=dates))}, oos=pd.DataFrame(), choice={"neutral": h},
+                n_candidates=len(rt), pca=None)

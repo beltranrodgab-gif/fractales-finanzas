@@ -16,10 +16,14 @@ def main():
     ap.add_argument("--no-fund", action="store_true"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
     ap.add_argument("--cache", default="data_cache", help="price cache (e.g. data_cache/tiingo_fund2 for TRIALS row 63)")
+    ap.add_argument("--neutral", action="store_true", help="TRIALS row 67: market-neutral book")
+    ap.add_argument("--single", default=None, choices=["hurst", "leadlag", "markov", "pattern"], help="rows 68–71: one technique")
     ap.add_argument("--start", default=None, help="first data day (default: config); row 63 uses 2009-01-01 to fit in memory")
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
+    if a.neutral or a.single:
+        cfg["neutral"] = dict(enabled=True, single=a.single)
     if a.start:
         cfg["data"]["start"] = a.start
         cfg["model"]["first_test_year"] = max(cfg["model"]["first_test_year"], int(a.start[:4]))   # no test years before the data
@@ -32,7 +36,7 @@ def main():
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
-    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "") + ("_" + a.cache.rstrip("/").split("/")[-1] if a.cache != "data_cache" else "")
+    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "") + ("_" + a.cache.rstrip("/").split("/")[-1] if a.cache != "data_cache" else "") + ("_neutral" if a.neutral or a.single else "") + (f"_{a.single}" if a.single else "")
     pd.set_option("display.width", 230)
 
     runs = [("real", C)]
@@ -95,6 +99,15 @@ def main():
         f = FD.set_index(["version", "period"])
         ok_fund = all(f.loc[("Frozen fund + 0.5 × D", p), c] > f.loc[("Frozen fund", p), c]
                       for p in ["2000-2012", "2013-2026"] for c in ["ret", "sharpe"])
+    if a.neutral or a.single:              # rows 67–71: judged on 2013–now only
+        r13 = REP[(REP.run == "real | chosen") & (REP.period == "2013-2026")].iloc[0]
+        cl = []
+        for lab in ["control: shuffled in time", "control: shifted between stocks"]:
+            c = REP[(REP.run == f"{lab} | chosen") & (REP.period == "2013-2026")]
+            cl.append(bool(len(c)) and bool(c.sharpe.iloc[0] < 0.3) and bool(c.ev_ci_low.iloc[0] <= 0))
+        ok = (r13.ev_ci_low > 0) and (r13.sharpe > 0.5) and all(cl)
+        print(f"\nRow {'67' if not a.single else '68–71 (' + a.single + ')'} verdict (2013–now): EV CI low {r13.ev_ci_low:+.3%} > 0: {r13.ev_ci_low > 0}; "
+              f"Sharpe {r13.sharpe:.2f} > 0.5: {r13.sharpe > 0.5}; controls clean: {cl} → {'PASS (shadow book)' if ok else 'reject'}")
     adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
     print(f"\nAdopt rule (row {59 if a.pca else 58}): {'PASS' if adopt else 'reject'}  "
           f"[EV CI {ok_ev}, Sharpe {ok_sh}, controls clean {not any(v for v in flags.values() if v)}, fund {ok_fund}]")
