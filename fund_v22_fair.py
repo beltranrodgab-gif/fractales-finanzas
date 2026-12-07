@@ -32,12 +32,25 @@ if not glob.glob(f"{OUT}/fund2_*.pkl"):
             n_in += 1
             if df is None or BAD.search(t):
                 continue
+            raw_split = {t: df.splitFactor[~df.index.duplicated()].astype("float64")} if "splitFactor" in df else {}
             df = df.rename(columns=dict(adjOpen="Open", adjHigh="High", adjLow="Low", adjClose="Close", adjVolume="Volume"))
             df = df[["Open", "High", "Low", "Close", "Volume"]].astype("float64").dropna()
             df = df[(df.Open > 0) & (df.High >= df.Low)]
             df = df[~df.index.duplicated()].sort_index()
-            if len(df) > 300:
-                r, c, d = stock_pass(t, df); rows += r; cl[t] = c; dvl[t] = d; n_keep += 1
+            # data hygiene (written before results, TRIALS rows 62-63): Tiingo sometimes joins two companies that used
+            # the same symbol, or has a bad print. Cut the series at a hole > 30 calendar days or at a one-day RISE
+            # > ×3 with no split recorded; each piece is treated as a separate stock. Falls (real crashes) are kept.
+            sf = raw_split.get(t)
+            rise = np.log(df.Close).diff() > np.log(3)
+            if sf is not None:
+                rise &= sf.reindex(df.index).fillna(1.0).values == 1.0
+            cut = (df.index.to_series().diff().dt.days > 30) | rise
+            piece = cut.cumsum().values
+            for p in np.unique(piece):
+                part = df[piece == p]
+                if len(part) > 300:
+                    name = t if p == 0 else f"{t}~{p}"
+                    r, c, d = stock_pass(name, part); rows += r; cl[name] = c; dvl[name] = d; n_keep += 1
         pd.to_pickle((rows, cl, dvl), f"{OUT}/fund2_{k:05d}.pkl")
     for m in glob.glob(f"{CACHE}/market_*.pkl"):
         shutil.copy(m, OUT)
