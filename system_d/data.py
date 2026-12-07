@@ -13,11 +13,18 @@ def load_config(path=None):
     with open(path or HERE / "config.toml", "rb") as f:
         return tomllib.load(f)
 
-def load_prices(cache="data_cache", start="1998-01-01"):
-    """Closes and 20-day average dollar volume (as cached) as (dates × tickers) float64 DataFrames on SPY's trading days."""
+def load_prices(cache="data_cache", start="1998-01-01", ever_tradable=None):
+    """Closes and 20-day average dollar volume (as cached) as (dates × tickers) float64 DataFrames on SPY's trading days.
+    ever_tradable=(min_price, min_dollar_volume): keep only stocks that pass both on at least one day since `start`
+    (stocks that never do can never be traded; used for the large Tiingo set to save memory)."""
     closes, dvols = {}, {}
     for f in sorted(glob.glob(f"{cache}/fund2_*.pkl")):
-        _, cl, dv = pd.read_pickle(f); closes.update(cl); dvols.update(dv)
+        _, cl, dv = pd.read_pickle(f)
+        if ever_tradable is not None:
+            mp, md = ever_tradable
+            keep = [t for t in cl if ((cl[t][start:] > mp) & (dv[t].reindex(cl[t].index)[start:] > md)).any()]
+            cl = {t: cl[t] for t in keep}; dv = {t: dv[t] for t in keep}
+        closes.update(cl); dvols.update(dv)
     _, spy, _ = pd.read_pickle(sorted(glob.glob(f"{cache}/market_*.pkl"))[-1])
     dates = spy.index[spy.index >= start]
     C = pd.DataFrame(closes).reindex(dates).astype("float64")

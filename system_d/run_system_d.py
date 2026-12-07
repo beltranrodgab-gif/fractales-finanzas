@@ -22,10 +22,9 @@ def main():
     if a.pca:
         cfg["pca"]["enabled"] = True
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
-    C, DV = load_prices(cache=a.cache, start=cfg["data"]["start"])
-    if a.cache != "data_cache":     # large survivorship-free set: drop stocks that never pass the universe filter (never tradable)
-        d = cfg["data"]; ever = ((C > d["min_price"]) & (DV > d["min_dollar_volume"])).any()
-        C, DV = C.loc[:, ever], DV.loc[:, ever]
+    d = cfg["data"]                 # large survivorship-free set: drop stocks that never pass the universe filter (never tradable)
+    C, DV = load_prices(cache=a.cache, start=d["start"],
+                        ever_tradable=None if a.cache == "data_cache" else (d["min_price"], d["min_dollar_volume"]))
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
