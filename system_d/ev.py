@@ -33,8 +33,9 @@ class WinLossModel:
         rng = np.random.default_rng(self.seed)
         if len(X) > self.sample:
             keep = rng.choice(len(X), self.sample, replace=False); X, fwd = X[keep], fwd[keep]
-        self.med = np.nanmedian(X, 0)
-        self.lo, self.hi = np.nanpercentile(X, 1, 0), np.nanpercentile(X, 99, 0)
+        self.med = np.nan_to_num(np.nanmedian(X, 0))          # a feature with no data yet (e.g. 500-day windows in the
+        self.lo, self.hi = np.nanpercentile(X, 1, 0), np.nanpercentile(X, 99, 0)   # first years) → constant 0, ignored
+        self.lo, self.hi = np.nan_to_num(self.lo, nan=-np.inf), np.nan_to_num(self.hi, nan=np.inf)
         Xc = self._prep(X)
         self.m = make_pipeline(StandardScaler(), LogisticRegression(C=self.C, max_iter=2000)).fit(Xc, (fwd > 0).astype(int))
         p = self.m.predict_proba(Xc)[:, 1]
