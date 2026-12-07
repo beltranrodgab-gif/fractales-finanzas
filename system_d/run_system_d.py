@@ -22,6 +22,7 @@ def main():
     cfg = load_config()
     if a.start:
         cfg["data"]["start"] = a.start
+        cfg["model"]["first_test_year"] = max(cfg["model"]["first_test_year"], int(a.start[:4]))   # no test years before the data
     if a.pca:
         cfg["pca"]["enabled"] = True
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
