@@ -15,17 +15,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fund", action="store_true"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
+    ap.add_argument("--cache", default="data_cache", help="price cache (e.g. data_cache/tiingo_fund2 for TRIALS row 63)")
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
     if a.pca:
         cfg["pca"]["enabled"] = True
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
-    C, DV = load_prices(start=cfg["data"]["start"])
+    C, DV = load_prices(cache=a.cache, start=cfg["data"]["start"])
+    if a.cache != "data_cache":     # large survivorship-free set: drop stocks that never pass the universe filter (never tradable)
+        d = cfg["data"]; ever = ((C > d["min_price"]) & (DV > d["min_dollar_volume"])).any()
+        C, DV = C.loc[:, ever], DV.loc[:, ever]
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
-    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "")
+    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "") + ("_" + a.cache.rstrip("/").split("/")[-1] if a.cache != "data_cache" else "")
     pd.set_option("display.width", 230)
 
     runs = [("real", C)]
