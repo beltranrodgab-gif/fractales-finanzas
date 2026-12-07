@@ -23,8 +23,30 @@ os.makedirs(OUT, exist_ok=True); os.makedirs("out", exist_ok=True)
 meta = pd.read_csv(f"{TI}/universe_candidates.csv").set_index("ticker")
 BAD = re.compile(r"-(P|PR|WS|W|WT|U|UN|R|RT)(-|[A-Z]?$)")      # preferreds, warrants, units, rights
 
+def unreliable():
+    """Symbols in both sources whose daily returns disagree on tradable days (Yahoo price > $5 and $volume > $10M,
+    ≥ 100 such days, correlation < 0.95): which source is right is unknown, so the Tiingo series is left out."""
+    yc, yd = {}, {}
+    for f in sorted(glob.glob(f"{CACHE}/fund2_*.pkl")):
+        _, cl, dv = pd.read_pickle(f); yc.update(cl); yd.update(dv)
+    bad = set()
+    for f in sorted(glob.glob(f"{TI}/chunk_*.pkl")):
+        for t, df in pickle.load(open(f, "rb")).items():
+            if df is None or t not in yc:
+                continue
+            x = df.adjClose[~df.index.duplicated()].astype(float).where(lambda s: s > 0)
+            y, dv = yc[t].astype(float), yd[t].astype(float)
+            liq = y[(y > 5) & (dv > 10e6)].index.intersection(x.index)
+            ry, rx = np.log(y).diff().reindex(liq), np.log(x).diff().reindex(liq)
+            ok = ry.notna() & rx.notna()
+            if ok.sum() >= 100 and ry[ok].corr(rx[ok]) < 0.95:
+                bad.add(t)
+    return bad
+
 # ---- convert Tiingo chunks to the fund2 format (trades, closes, 20-day $volume); cached
 if not glob.glob(f"{OUT}/fund2_*.pkl"):
+    UNRELIABLE = unreliable()
+    log(f"Tiingo series left out (disagree with Yahoo on tradable days): {len(UNRELIABLE)}")
     n_in = n_keep = 0
     for k, f in enumerate(sorted(glob.glob(f"{TI}/chunk_*.pkl"))):
         rows, cl, dvl = [], {}, {}
@@ -35,6 +57,11 @@ if not glob.glob(f"{OUT}/fund2_*.pkl"):
             raw_split = {t: df.splitFactor[~df.index.duplicated()].astype("float64")} if "splitFactor" in df else {}
             df = df.rename(columns=dict(adjOpen="Open", adjHigh="High", adjLow="Low", adjClose="Close", adjVolume="Volume"))
             df = df[["Open", "High", "Low", "Close", "Volume"]].astype("float64").dropna()
+            if t in UNRELIABLE:
+                continue
+            df = df[(df.Close < 1e5) & (df.Open < 1e5)]                       # impossible prices
+            df["High"] = df[["High", "Open", "Close"]].max(axis=1)           # repair open/close outside high-low
+            df["Low"] = df[["Low", "Open", "Close"]].min(axis=1)
             df = df[(df.Open > 0) & (df.High >= df.Low)]
             df = df[~df.index.duplicated()].sort_index()
             # data hygiene (written before results, TRIALS rows 62-63): Tiingo sometimes joins two companies that used
