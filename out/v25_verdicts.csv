@@ -1,0 +1,21 @@
+model,reference,better in BOTH periods
+B1 existing engine HMM,B0 persistence,False
+M1 Markov matrix,B0 persistence,False
+M1 Markov matrix,B1 existing engine HMM,True
+M2 duration-aware,B0 persistence,False
+M2 duration-aware,B1 existing engine HMM,True
+M3 + vol_ratio,B0 persistence,False
+M3 + vol_ratio,B1 existing engine HMM,True
+M3 + vol_ratio,M2 duration-aware,True
+M4 + volume_ratio,B0 persistence,False
+M4 + volume_ratio,B1 existing engine HMM,True
+M4 + volume_ratio,M3 + vol_ratio,False
+M5 + entropy,B0 persistence,False
+M5 + entropy,B1 existing engine HMM,True
+M5 + entropy,M4 + volume_ratio,False
+M6 + hurst,B0 persistence,False
+M6 + hurst,B1 existing engine HMM,True
+M6 + hurst,M5 + entropy,False
+M7 + change_warn,B0 persistence,False
+M7 + change_warn,B1 existing engine HMM,True
+M7 + change_warn,M6 + hurst,False

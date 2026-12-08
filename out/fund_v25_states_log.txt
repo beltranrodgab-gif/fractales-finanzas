@@ -1,0 +1,184 @@
+[    1s] SPY 1993-01-29 → 2026-12-08 (8,523 days)
+
+Sensor availability: {'vol_ratio': True, 'volume_ratio': True, 'spread': False, 'entropy': True, 'hurst': True, 'change_warn': True}
+State boundaries (v20, annualized) for a few years:
+         lo     hi
+Date              
+1996  0.089  0.121
+2000  0.122  0.203
+2004  0.154  0.239
+2008  0.134  0.225
+2012  0.149  0.245
+2016  0.139  0.233
+2020  0.132  0.226
+2024  0.136  0.232
+[  410s] walk-forward forecasts done
+
+=== Tomorrow's state: out-of-sample scores (Brier: lower = better; persistence log-loss is huge because it is never unsure) ===
+                 model    period    n  brier  logloss  accuracy  n_transition_days  brier_transition_days  ece_solid  ece_liquid  ece_gas
+        B0 persistence 2003-2012 2517 0.0961   0.6642    0.9519                121                 2.0000     0.0330      0.0481   0.0151
+B1 existing engine HMM 2003-2012 2517 0.6010   1.0812    0.5276                121                 0.7470     0.2702      0.1557   0.1624
+      M1 Markov matrix 2003-2012 2517 0.0962   0.2226    0.9519                121                 1.7497     0.0283      0.0261   0.0118
+     M2 duration-aware 2003-2012 2517 0.0924   0.2109    0.9519                121                 1.6238     0.0273      0.0181   0.0194
+        M3 + vol_ratio 2003-2012 2517 0.0915   0.2068    0.9519                121                 1.6161     0.0267      0.0169   0.0198
+     M4 + volume_ratio 2003-2012 2517 0.0914   0.2060    0.9519                121                 1.6025     0.0288      0.0181   0.0205
+          M5 + entropy 2003-2012 2517 0.0911   0.2068    0.9515                121                 1.5890     0.0303      0.0192   0.0209
+            M6 + hurst 2003-2012 2517 0.0914   0.2073    0.9515                121                 1.5897     0.0301      0.0200   0.0213
+      M7 + change_warn 2003-2012 2517 0.0916   0.2077    0.9515                121                 1.5881     0.0303      0.0198   0.0217
+        B0 persistence 2013-2026 3504 0.0788   0.5441    0.9606                138                 2.0000     0.0254      0.0394   0.0140
+B1 existing engine HMM 2013-2026 3504 0.3426   0.5736    0.7312                138                 0.6271     0.0591      0.0544   0.0455
+      M1 Markov matrix 2013-2026 3504 0.0758   0.1765    0.9606                138                 1.8051     0.0071      0.0101   0.0069
+     M2 duration-aware 2013-2026 3504 0.0760   0.1787    0.9606                138                 1.7583     0.0091      0.0099   0.0065
+        M3 + vol_ratio 2013-2026 3504 0.0754   0.1734    0.9606                138                 1.7344     0.0092      0.0103   0.0069
+     M4 + volume_ratio 2013-2026 3504 0.0749   0.1700    0.9606                138                 1.7217     0.0084      0.0106   0.0081
+          M5 + entropy 2013-2026 3504 0.0752   0.1711    0.9606                138                 1.7231     0.0094      0.0107   0.0085
+            M6 + hurst 2013-2026 3504 0.0752   0.1713    0.9606                138                 1.7194     0.0098      0.0112   0.0086
+      M7 + change_warn 2013-2026 3504 0.0753   0.1714    0.9606                138                 1.7187     0.0097      0.0119   0.0092
+
+=== Comparisons (brier_gain > 0 = the model beats the reference; 'better' needs the 95% CI above 0) ===
+                 model              reference    period  brier_gain   ci_low  ci_high  better
+B1 existing engine HMM         B0 persistence 2003-2012    -0.50490 -0.58186 -0.42826   False
+      M1 Markov matrix         B0 persistence 2003-2012    -0.00005 -0.00424  0.00444   False
+     M2 duration-aware         B0 persistence 2003-2012     0.00378 -0.00187  0.01010   False
+        M3 + vol_ratio         B0 persistence 2003-2012     0.00464 -0.00087  0.01064   False
+     M4 + volume_ratio         B0 persistence 2003-2012     0.00478 -0.00084  0.01079   False
+          M5 + entropy         B0 persistence 2003-2012     0.00502 -0.00037  0.01099   False
+            M6 + hurst         B0 persistence 2003-2012     0.00474 -0.00066  0.01065   False
+      M7 + change_warn         B0 persistence 2003-2012     0.00456 -0.00091  0.01063   False
+      M1 Markov matrix B1 existing engine HMM 2003-2012     0.50485  0.42956  0.57954    True
+     M2 duration-aware B1 existing engine HMM 2003-2012     0.50868  0.43366  0.58179    True
+        M3 + vol_ratio B1 existing engine HMM 2003-2012     0.50954  0.43433  0.58272    True
+     M4 + volume_ratio B1 existing engine HMM 2003-2012     0.50967  0.43399  0.58318    True
+          M5 + entropy B1 existing engine HMM 2003-2012     0.50992  0.43386  0.58428    True
+            M6 + hurst B1 existing engine HMM 2003-2012     0.50964  0.43352  0.58410    True
+      M7 + change_warn B1 existing engine HMM 2003-2012     0.50946  0.43329  0.58397    True
+        M3 + vol_ratio      M2 duration-aware 2003-2012     0.00086  0.00016  0.00160    True
+     M4 + volume_ratio         M3 + vol_ratio 2003-2012     0.00014 -0.00044  0.00073   False
+          M5 + entropy      M4 + volume_ratio 2003-2012     0.00024 -0.00120  0.00171   False
+            M6 + hurst           M5 + entropy 2003-2012    -0.00028 -0.00058 -0.00006   False
+      M7 + change_warn             M6 + hurst 2003-2012    -0.00018 -0.00046  0.00011   False
+B1 existing engine HMM         B0 persistence 2013-2026    -0.26381 -0.30400 -0.22672   False
+      M1 Markov matrix         B0 persistence 2013-2026     0.00299  0.00152  0.00461    True
+     M2 duration-aware         B0 persistence 2013-2026     0.00277  0.00048  0.00529    True
+        M3 + vol_ratio         B0 persistence 2013-2026     0.00340  0.00101  0.00589    True
+     M4 + volume_ratio         B0 persistence 2013-2026     0.00390  0.00153  0.00645    True
+          M5 + entropy         B0 persistence 2013-2026     0.00353  0.00121  0.00598    True
+            M6 + hurst         B0 persistence 2013-2026     0.00354  0.00119  0.00607    True
+      M7 + change_warn         B0 persistence 2013-2026     0.00347  0.00116  0.00591    True
+      M1 Markov matrix B1 existing engine HMM 2013-2026     0.26680  0.23007  0.30685    True
+     M2 duration-aware B1 existing engine HMM 2013-2026     0.26659  0.23014  0.30626    True
+        M3 + vol_ratio B1 existing engine HMM 2013-2026     0.26722  0.23049  0.30705    True
+     M4 + volume_ratio B1 existing engine HMM 2013-2026     0.26771  0.23124  0.30771    True
+          M5 + entropy B1 existing engine HMM 2013-2026     0.26735  0.23090  0.30725    True
+            M6 + hurst B1 existing engine HMM 2013-2026     0.26736  0.23092  0.30724    True
+      M7 + change_warn B1 existing engine HMM 2013-2026     0.26729  0.23088  0.30717    True
+        M3 + vol_ratio      M2 duration-aware 2013-2026     0.00063  0.00014  0.00115    True
+     M4 + volume_ratio         M3 + vol_ratio 2013-2026     0.00049  0.00011  0.00088    True
+          M5 + entropy      M4 + volume_ratio 2013-2026    -0.00036 -0.00069 -0.00008   False
+            M6 + hurst           M5 + entropy 2013-2026     0.00001 -0.00010  0.00012   False
+      M7 + change_warn             M6 + hurst 2013-2026    -0.00007 -0.00026  0.00011   False
+
+=== Verdicts (pre-registered: lower Brier in BOTH periods, CI above 0) ===
+                 model              reference  better in BOTH periods
+B1 existing engine HMM         B0 persistence                   False
+      M1 Markov matrix         B0 persistence                   False
+      M1 Markov matrix B1 existing engine HMM                    True
+     M2 duration-aware         B0 persistence                   False
+     M2 duration-aware B1 existing engine HMM                    True
+        M3 + vol_ratio         B0 persistence                   False
+        M3 + vol_ratio B1 existing engine HMM                    True
+        M3 + vol_ratio      M2 duration-aware                    True
+     M4 + volume_ratio         B0 persistence                   False
+     M4 + volume_ratio B1 existing engine HMM                    True
+     M4 + volume_ratio         M3 + vol_ratio                   False
+          M5 + entropy         B0 persistence                   False
+          M5 + entropy B1 existing engine HMM                    True
+          M5 + entropy      M4 + volume_ratio                   False
+            M6 + hurst         B0 persistence                   False
+            M6 + hurst B1 existing engine HMM                    True
+            M6 + hurst           M5 + entropy                   False
+      M7 + change_warn         B0 persistence                   False
+      M7 + change_warn B1 existing engine HMM                    True
+      M7 + change_warn             M6 + hurst                   False
+
+Calibration, M1 Markov matrix, 2013–now (mean predicted vs observed frequency, with counts):
+ state     bin    n  mean_pred  observed            model    period
+ SOLID 0.0-0.1 1386      0.032     0.032 M1 Markov matrix 2013-2026
+ SOLID 0.9-1.0 2118      0.967     0.979 M1 Markov matrix 2013-2026
+LIQUID 0.0-0.1 2477      0.035     0.028 M1 Markov matrix 2013-2026
+LIQUID 0.9-1.0 1027      0.916     0.933 M1 Markov matrix 2013-2026
+   GAS 0.0-0.1 3145      0.014     0.008 M1 Markov matrix 2013-2026
+   GAS 0.9-1.0  359      0.949     0.933 M1 Markov matrix 2013-2026
+
+=== Longer horizons: 'end' = in that state on day h (may have left and come back); 'stay' = in it every day ===
+ horizon_days    period forecast    n  brier
+            5 2003-2012   M1 end 2517 0.3008
+            5 2003-2012   B0 end 2517 0.2622
+            5 2003-2012  M1 stay 2517 0.1981
+            5 2003-2012  B0 stay 2517 0.1959
+            5 2013-2026   M1 end 3500 0.2547
+            5 2013-2026   B0 end 3500 0.2914
+            5 2013-2026  M1 stay 3500 0.1621
+            5 2013-2026  B0 stay 3500 0.1923
+           20 2003-2012   M1 end 2517 0.6362
+           20 2003-2012   B0 end 2517 0.6341
+           20 2003-2012  M1 stay 2517 0.3531
+           20 2003-2012  B0 stay 2517 0.4529
+           20 2013-2026   M1 end 3485 0.5102
+           20 2013-2026   B0 end 3485 0.7879
+           20 2013-2026  M1 stay 3485 0.2508
+           20 2013-2026  B0 stay 3485 0.5022
+
+=== Change warning (descriptive: a warning is not proof of a transition) ===
+   period warning  days  share_state_changes_within_5d
+2003-2012      on    34                          0.176
+2003-2012     off  2483                          0.171
+2013-2026      on    45                          0.178
+2013-2026     off  3455                          0.164
+
+State × direction, share of days since 2003 (a GAS market can rise or fall):
+Close   falling  flat  rising
+row_0                        
+GAS       0.080   0.0   0.050
+LIQUID    0.134   0.0   0.161
+SOLID     0.116   0.0   0.459
+
+Latest observation (what paper_daily.py would log with the flag on):
+  date: 2026-12-08
+  state: GAS
+  direction: falling
+  days_in_state: 16
+  v20: 0.26281200795975423
+  boundary_lo: 0.13434723734111448
+  boundary_hi: 0.22816852024387907
+  v5_over_v20: 0.41811079163814596
+  volume_ratio: 0.227225962505726
+  entropy: 0.9304815883164571
+  hurst: 0.3100706933846137
+  change_warning: none
+  available_vol_ratio: True
+  available_volume_ratio: True
+  available_spread: False
+  available_entropy: True
+  available_hurst: True
+  available_change_warn: True
+  markov_p_SOLID: 0.0005737234652897303
+  markov_p_LIQUID: 0.05163511187607573
+  markov_p_GAS: 0.9477911646586346
+  markov_end5_SOLID: 0.020584538279228248
+  markov_stay5_SOLID: 0.0005101037832218445
+  markov_end5_LIQUID: 0.19849202008843475
+  markov_stay5_LIQUID: 0.03717125293144904
+  markov_end5_GAS: 0.780923441632337
+  markov_stay5_GAS: 0.7648271203266667
+  markov_end20_SOLID: 0.173192344599226
+  markov_stay20_SOLID: 0.00032827914083858185
+  markov_end20_LIQUID: 0.35366043277672005
+  markov_stay20_LIQUID: 0.01083777153796398
+  markov_end20_GAS: 0.4731472226240538
+  markov_stay20_GAS: 0.3421788146233578
+  duration_p_SOLID: 0.0031320244911507106
+  duration_p_LIQUID: 0.042377219621430956
+  duration_p_GAS: 0.9544907558874184
+  assumptions: state = SPY 20-day volatility vs training-only yearly percentiles (50/85); prediction made after day t's close using data up to t; multi-day probabilities assume a time-homogeneous transition matrix (no future sensor values); state probabilities are not crash, win or rise probabilities
+[  411s] done
