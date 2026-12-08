@@ -1,0 +1,25 @@
+chain,model,period,loss,skill_vs_base,n
+HMM: wild state (4–5) in 20 days,chain alone,2003-2012,0.40815360724262606,0.3234322355571797,2317
+HMM: wild state (4–5) in 20 days,chain alone,2013-2026,0.23909874597524022,0.2580815925683585,3225
+HMM: wild state (4–5) in 20 days,chain + Fourier,2003-2012,0.49028900844673784,0.18728211024113306,2317
+HMM: wild state (4–5) in 20 days,chain + Fourier,2013-2026,0.24053224349567548,0.2536334797475215,3225
+HMM: wild state (4–5) in 20 days,Fourier alone,2003-2012,0.6581743184227337,-0.09100965746025724,2317
+HMM: wild state (4–5) in 20 days,Fourier alone,2013-2026,0.33859797366524413,-0.05066242968632295,3225
+MSM: log volatility of the next 20 days,chain alone,2003-2012,0.48805495760253637,0.5119450423974636,2517
+MSM: log volatility of the next 20 days,chain alone,2013-2026,0.6696163528062015,0.33038364719379854,3485
+MSM: log volatility of the next 20 days,chain + Fourier,2003-2012,0.4854250267214091,0.5145749732785909,2517
+MSM: log volatility of the next 20 days,chain + Fourier,2013-2026,0.7325414478714889,0.2674585521285111,3485
+MSM: log volatility of the next 20 days,Fourier alone,2003-2012,1.0616588185159617,-0.061658818515961666,2517
+MSM: log volatility of the next 20 days,Fourier alone,2013-2026,1.0854579454222275,-0.08545794542222751,3485
+Stress chain: reaches 'extreme' within 20 days,chain alone,2003-2012,0.037633105885369396,0.21789185629358387,1003
+Stress chain: reaches 'extreme' within 20 days,chain alone,2013-2026,0.061160409091526084,0.11326187279643252,3425
+Stress chain: reaches 'extreme' within 20 days,chain + Fourier,2003-2012,0.09267153562739379,-0.9259415612608697,1003
+Stress chain: reaches 'extreme' within 20 days,chain + Fourier,2013-2026,0.08367876382943795,-0.21322194254430138,3425
+Stress chain: reaches 'extreme' within 20 days,Fourier alone,2003-2012,0.0889569267798303,-0.8487428883898971,1003
+Stress chain: reaches 'extreme' within 20 days,Fourier alone,2013-2026,0.09137916530860607,-0.3248667089508621,3425
+D chain: stock's state in 5 days (3-class),chain alone,2003-2012,1.0749501394702763,,284943
+D chain: stock's state in 5 days (3-class),chain alone,2013-2026,1.066123682773624,,935233
+D chain: stock's state in 5 days (3-class),chain + Fourier,2003-2012,1.0753693345333295,,284943
+D chain: stock's state in 5 days (3-class),chain + Fourier,2013-2026,1.066192867421709,,935233
+D chain: stock's state in 5 days (3-class),Fourier alone,2003-2012,1.0756506878897873,,284943
+D chain: stock's state in 5 days (3-class),Fourier alone,2013-2026,1.0668470276408808,,935233

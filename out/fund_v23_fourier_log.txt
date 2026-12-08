@@ -1,11 +1,80 @@
-Traceback (most recent call last):
-  File "/home/runner/work/fractales-finanzas/fractales-finanzas/fund_v23_fourier.py", line 34, in <module>
-    exec(open("fund_v6.py").read().split("VERS = {")[0], NS)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 78, in <module>
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 407, in concat
-    objs, keys, ndims = _clean_keys_and_objs(objs, keys)
-                        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 808, in _clean_keys_and_objs
-    raise ValueError("No objects to concatenate")
-ValueError: No objects to concatenate
+[  757s] engine loaded
+[  757s] SPY 1993-01-29 → 2026-12-08
+[  811s] chains rebuilt (HMM, MSM, stress)
+
+Spectral features of SPY, yearly averages (every 5th year):
+      spec_entropy  low_share  peak_ratio  abs_slope  abs_low_share
+Date                                                               
+1998         0.906      0.045       8.484     -0.361          0.209
+2003         0.911      0.072       8.411     -0.051          0.161
+2008         0.920      0.051       6.891     -0.191          0.218
+2013         0.918      0.059       7.212     -0.116          0.161
+2018         0.909      0.072       7.532     -0.409          0.296
+2023         0.910      0.064       7.732      0.023          0.123
+
+=== Market chains: chain alone vs chain + Fourier (walk-forward, out of sample) ===
+[  844s] HMM: wild state (4–5) in 20 days: done (+50 placebos)
+[  868s] MSM: log volatility of the next 20 days: done (+50 placebos)
+[  893s] Stress chain: reaches 'extreme' within 20 days: done (+50 placebos)
+[  909s] D chain: 1,269,548 stock-days (every 5th day, liquid universe)
+[  921s] D chain spectral features done
+[  926s] D chain: chain alone done
+[  943s] D chain: chain + Fourier done
+[  961s] D chain: Fourier alone done
+[  986s] D chain placebo 1/5 done
+[ 1013s] D chain placebo 2/5 done
+[ 1040s] D chain placebo 3/5 done
+[ 1066s] D chain placebo 4/5 done
+[ 1092s] D chain placebo 5/5 done
+
+=== All chains: out-of-sample loss (lower = better; MSM: 1 − R²) ===
+                                         chain           model    period    loss  skill_vs_base      n
+              HMM: wild state (4–5) in 20 days     chain alone 2003-2012 0.40815        0.32343   2317
+              HMM: wild state (4–5) in 20 days     chain alone 2013-2026 0.23910        0.25808   3225
+              HMM: wild state (4–5) in 20 days chain + Fourier 2003-2012 0.49029        0.18728   2317
+              HMM: wild state (4–5) in 20 days chain + Fourier 2013-2026 0.24053        0.25363   3225
+              HMM: wild state (4–5) in 20 days   Fourier alone 2003-2012 0.65817       -0.09101   2317
+              HMM: wild state (4–5) in 20 days   Fourier alone 2013-2026 0.33860       -0.05066   3225
+       MSM: log volatility of the next 20 days     chain alone 2003-2012 0.48805        0.51195   2517
+       MSM: log volatility of the next 20 days     chain alone 2013-2026 0.66962        0.33038   3485
+       MSM: log volatility of the next 20 days chain + Fourier 2003-2012 0.48543        0.51457   2517
+       MSM: log volatility of the next 20 days chain + Fourier 2013-2026 0.73254        0.26746   3485
+       MSM: log volatility of the next 20 days   Fourier alone 2003-2012 1.06166       -0.06166   2517
+       MSM: log volatility of the next 20 days   Fourier alone 2013-2026 1.08546       -0.08546   3485
+Stress chain: reaches 'extreme' within 20 days     chain alone 2003-2012 0.03763        0.21789   1003
+Stress chain: reaches 'extreme' within 20 days     chain alone 2013-2026 0.06116        0.11326   3425
+Stress chain: reaches 'extreme' within 20 days chain + Fourier 2003-2012 0.09267       -0.92594   1003
+Stress chain: reaches 'extreme' within 20 days chain + Fourier 2013-2026 0.08368       -0.21322   3425
+Stress chain: reaches 'extreme' within 20 days   Fourier alone 2003-2012 0.08896       -0.84874   1003
+Stress chain: reaches 'extreme' within 20 days   Fourier alone 2013-2026 0.09138       -0.32487   3425
+    D chain: stock's state in 5 days (3-class)     chain alone 2003-2012 1.07495            NaN 284943
+    D chain: stock's state in 5 days (3-class)     chain alone 2013-2026 1.06612            NaN 935233
+    D chain: stock's state in 5 days (3-class) chain + Fourier 2003-2012 1.07537            NaN 284943
+    D chain: stock's state in 5 days (3-class) chain + Fourier 2013-2026 1.06619            NaN 935233
+    D chain: stock's state in 5 days (3-class)   Fourier alone 2003-2012 1.07565            NaN 284943
+    D chain: stock's state in 5 days (3-class)   Fourier alone 2013-2026 1.06685            NaN 935233
+
+=== Verdict per chain (improvement = loss reduction from adding Fourier; must beat 0 AND the placebo's 95th pct) ===
+                                         chain    period  improvement  placebo_95th  beats_chain  beats_placebo  passes_period
+              HMM: wild state (4–5) in 20 days 2003-2012     -0.08214      -0.05110        False          False          False
+              HMM: wild state (4–5) in 20 days 2013-2026     -0.00143       0.01897        False          False          False
+       MSM: log volatility of the next 20 days 2003-2012      0.00263      -0.01422         True           True           True
+       MSM: log volatility of the next 20 days 2013-2026     -0.06293      -0.00071        False          False          False
+Stress chain: reaches 'extreme' within 20 days 2003-2012     -0.05504       0.01110        False          False          False
+Stress chain: reaches 'extreme' within 20 days 2013-2026     -0.02252       0.00548        False          False          False
+    D chain: stock's state in 5 days (3-class) 2003-2012     -0.00042      -0.00006        False          False          False
+    D chain: stock's state in 5 days (3-class) 2013-2026     -0.00007      -0.00001        False          False          False
+
+chain
+D chain: stock's state in 5 days (3-class)        False
+HMM: wild state (4–5) in 20 days                  False
+MSM: log volatility of the next 20 days           False
+Stress chain: reaches 'extreme' within 20 days    False
+
+=== Reported only: SPY up over the next 20 days (row 50 found no direction skill) ===
+           model    period    loss  skill_vs_base    n
+          chains 2003-2012 0.77394       -0.15850 2517
+          chains 2013-2026 0.64032       -0.01410 3485
+chains + Fourier 2003-2012 0.76425       -0.14400 2517
+chains + Fourier 2013-2026 0.66527       -0.05361 3485
+[ 1093s] done

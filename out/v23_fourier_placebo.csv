@@ -1,0 +1,311 @@
+chain,placebo,offset_days,period,improvement
+HMM: wild state (4–5) in 20 days,0,1409,2003-2012,-0.04176642605924141
+HMM: wild state (4–5) in 20 days,0,1409,2013-2026,-0.023517887285461114
+HMM: wild state (4–5) in 20 days,1,2392,2003-2012,-0.13459955893604814
+HMM: wild state (4–5) in 20 days,1,2392,2013-2026,-0.009735824737756471
+HMM: wild state (4–5) in 20 days,2,2203,2003-2012,-0.16671780291807492
+HMM: wild state (4–5) in 20 days,2,2203,2013-2026,-0.01948515214987573
+HMM: wild state (4–5) in 20 days,3,1439,2003-2012,-0.0498793840768198
+HMM: wild state (4–5) in 20 days,3,1439,2013-2026,-0.04170617467767257
+HMM: wild state (4–5) in 20 days,4,813,2003-2012,-0.05969026041151765
+HMM: wild state (4–5) in 20 days,4,813,2013-2026,-0.012051745091164578
+HMM: wild state (4–5) in 20 days,5,401,2003-2012,-0.17189547443638342
+HMM: wild state (4–5) in 20 days,5,401,2013-2026,-0.020775620789902638
+HMM: wild state (4–5) in 20 days,6,330,2003-2012,-0.15135671067295697
+HMM: wild state (4–5) in 20 days,6,330,2013-2026,-0.0073626263936217295
+HMM: wild state (4–5) in 20 days,7,974,2003-2012,-0.13986412273385118
+HMM: wild state (4–5) in 20 days,7,974,2013-2026,0.019016966342509323
+HMM: wild state (4–5) in 20 days,8,1463,2003-2012,-0.07408275417688032
+HMM: wild state (4–5) in 20 days,8,1463,2013-2026,-0.042263564555030664
+HMM: wild state (4–5) in 20 days,9,2199,2003-2012,-0.18239460634246596
+HMM: wild state (4–5) in 20 days,9,2199,2013-2026,-0.019226624609473053
+HMM: wild state (4–5) in 20 days,10,2342,2003-2012,-0.21029832188592457
+HMM: wild state (4–5) in 20 days,10,2342,2013-2026,-0.007703449107179794
+HMM: wild state (4–5) in 20 days,11,443,2003-2012,-0.05314160790877537
+HMM: wild state (4–5) in 20 days,11,443,2013-2026,-0.0076601186044883696
+HMM: wild state (4–5) in 20 days,12,1314,2003-2012,-0.13147878059607088
+HMM: wild state (4–5) in 20 days,12,1314,2013-2026,-0.006945450344252535
+HMM: wild state (4–5) in 20 days,13,2487,2003-2012,-0.15182279727662307
+HMM: wild state (4–5) in 20 days,13,2487,2013-2026,0.004664395250211756
+HMM: wild state (4–5) in 20 days,14,1958,2003-2012,-0.1457347150564695
+HMM: wild state (4–5) in 20 days,14,1958,2013-2026,-0.008991196775023302
+HMM: wild state (4–5) in 20 days,15,1670,2003-2012,-0.12456123004809816
+HMM: wild state (4–5) in 20 days,15,1670,2013-2026,-0.008109229884689761
+HMM: wild state (4–5) in 20 days,16,2128,2003-2012,-0.13668745069919186
+HMM: wild state (4–5) in 20 days,16,2128,2013-2026,-0.01826990120654992
+HMM: wild state (4–5) in 20 days,17,593,2003-2012,-0.1492903411801677
+HMM: wild state (4–5) in 20 days,17,593,2013-2026,-0.012827870683567666
+HMM: wild state (4–5) in 20 days,18,1781,2003-2012,-0.09694906072393628
+HMM: wild state (4–5) in 20 days,18,1781,2013-2026,0.020177697113366477
+HMM: wild state (4–5) in 20 days,19,328,2003-2012,-0.15316372914500342
+HMM: wild state (4–5) in 20 days,19,328,2013-2026,-0.007954104346957924
+HMM: wild state (4–5) in 20 days,20,1562,2003-2012,-0.1372992570914302
+HMM: wild state (4–5) in 20 days,20,1562,2013-2026,-0.0168243591194977
+HMM: wild state (4–5) in 20 days,21,1200,2003-2012,-0.07337627738525143
+HMM: wild state (4–5) in 20 days,21,1200,2013-2026,-0.04432924832302121
+HMM: wild state (4–5) in 20 days,22,1373,2003-2012,-0.09399483884742421
+HMM: wild state (4–5) in 20 days,22,1373,2013-2026,-0.017434606162528732
+HMM: wild state (4–5) in 20 days,23,1512,2003-2012,-0.05259053896616922
+HMM: wild state (4–5) in 20 days,23,1512,2013-2026,-0.020189880815308703
+HMM: wild state (4–5) in 20 days,24,2204,2003-2012,-0.16103128111611897
+HMM: wild state (4–5) in 20 days,24,2204,2013-2026,-0.019607640498144008
+HMM: wild state (4–5) in 20 days,25,1826,2003-2012,-0.09138358015268788
+HMM: wild state (4–5) in 20 days,25,1826,2013-2026,0.01347618951171145
+HMM: wild state (4–5) in 20 days,26,941,2003-2012,-0.15948359058727657
+HMM: wild state (4–5) in 20 days,26,941,2013-2026,0.013908150356050308
+HMM: wild state (4–5) in 20 days,27,359,2003-2012,-0.12318456762615237
+HMM: wild state (4–5) in 20 days,27,359,2013-2026,-0.0066649557557035555
+HMM: wild state (4–5) in 20 days,28,1018,2003-2012,-0.07299218143203517
+HMM: wild state (4–5) in 20 days,28,1018,2013-2026,0.0010818612223726931
+HMM: wild state (4–5) in 20 days,29,2430,2003-2012,-0.16878870847585037
+HMM: wild state (4–5) in 20 days,29,2430,2013-2026,-0.014566132426565404
+HMM: wild state (4–5) in 20 days,30,780,2003-2012,-0.1292007508525631
+HMM: wild state (4–5) in 20 days,30,780,2013-2026,-0.008053604712289386
+HMM: wild state (4–5) in 20 days,31,1520,2003-2012,-0.054116895190005176
+HMM: wild state (4–5) in 20 days,31,1520,2013-2026,-0.0185282412725567
+HMM: wild state (4–5) in 20 days,32,1778,2003-2012,-0.1011777033672121
+HMM: wild state (4–5) in 20 days,32,1778,2013-2026,0.02127810072060246
+HMM: wild state (4–5) in 20 days,33,1397,2003-2012,-0.05740714813377745
+HMM: wild state (4–5) in 20 days,33,1397,2013-2026,-0.030105759755565065
+HMM: wild state (4–5) in 20 days,34,1754,2003-2012,-0.16928877653842944
+HMM: wild state (4–5) in 20 days,34,1754,2013-2026,0.018917396838408207
+HMM: wild state (4–5) in 20 days,35,2031,2003-2012,-0.060722547329879584
+HMM: wild state (4–5) in 20 days,35,2031,2013-2026,-0.03269087690898176
+HMM: wild state (4–5) in 20 days,36,342,2003-2012,-0.12845712021881417
+HMM: wild state (4–5) in 20 days,36,342,2013-2026,-0.007730549297330497
+HMM: wild state (4–5) in 20 days,37,1811,2003-2012,-0.08467353332490557
+HMM: wild state (4–5) in 20 days,37,1811,2013-2026,0.017462583032718554
+HMM: wild state (4–5) in 20 days,38,1804,2003-2012,-0.07781073121579418
+HMM: wild state (4–5) in 20 days,38,1804,2013-2026,0.016838784244724236
+HMM: wild state (4–5) in 20 days,39,1534,2003-2012,-0.0684347279905756
+HMM: wild state (4–5) in 20 days,39,1534,2013-2026,-0.009092031504665837
+HMM: wild state (4–5) in 20 days,40,2499,2003-2012,-0.12373821236802662
+HMM: wild state (4–5) in 20 days,40,2499,2013-2026,0.007130123868769711
+HMM: wild state (4–5) in 20 days,41,1539,2003-2012,-0.07544708010150691
+HMM: wild state (4–5) in 20 days,41,1539,2013-2026,-0.011446812195267608
+HMM: wild state (4–5) in 20 days,42,871,2003-2012,-0.04806094227769647
+HMM: wild state (4–5) in 20 days,42,871,2013-2026,-0.010040365495770476
+HMM: wild state (4–5) in 20 days,43,2035,2003-2012,-0.058211518103546855
+HMM: wild state (4–5) in 20 days,43,2035,2013-2026,-0.030987864637285478
+HMM: wild state (4–5) in 20 days,44,757,2003-2012,-0.06424129531781081
+HMM: wild state (4–5) in 20 days,44,757,2013-2026,-0.008033249770022843
+HMM: wild state (4–5) in 20 days,45,2132,2003-2012,-0.14161405615407685
+HMM: wild state (4–5) in 20 days,45,2132,2013-2026,-0.018284838146665428
+HMM: wild state (4–5) in 20 days,46,1997,2003-2012,-0.20673611983404971
+HMM: wild state (4–5) in 20 days,46,1997,2013-2026,-0.013229138215474667
+HMM: wild state (4–5) in 20 days,47,319,2003-2012,-0.15047939593369408
+HMM: wild state (4–5) in 20 days,47,319,2013-2026,-0.011282794454464118
+HMM: wild state (4–5) in 20 days,48,642,2003-2012,-0.10728680658518852
+HMM: wild state (4–5) in 20 days,48,642,2013-2026,-0.03062076752908177
+HMM: wild state (4–5) in 20 days,49,2273,2003-2012,-0.10153217036446305
+HMM: wild state (4–5) in 20 days,49,2273,2013-2026,-0.012927955639885247
+MSM: log volatility of the next 20 days,0,1409,2003-2012,-0.015163941090652
+MSM: log volatility of the next 20 days,0,1409,2013-2026,-0.1104277854391279
+MSM: log volatility of the next 20 days,1,2392,2003-2012,-0.16854119631125541
+MSM: log volatility of the next 20 days,1,2392,2013-2026,-0.0441934109892983
+MSM: log volatility of the next 20 days,2,2203,2003-2012,-0.11067452092700847
+MSM: log volatility of the next 20 days,2,2203,2013-2026,-0.09372214808467005
+MSM: log volatility of the next 20 days,3,1439,2003-2012,-0.0293356465916349
+MSM: log volatility of the next 20 days,3,1439,2013-2026,-0.12395676318089677
+MSM: log volatility of the next 20 days,4,813,2003-2012,-0.07894329393919342
+MSM: log volatility of the next 20 days,4,813,2013-2026,-0.05639217976917377
+MSM: log volatility of the next 20 days,5,401,2003-2012,-0.02132347677732982
+MSM: log volatility of the next 20 days,5,401,2013-2026,-0.05791809198560305
+MSM: log volatility of the next 20 days,6,330,2003-2012,-0.10402109381016389
+MSM: log volatility of the next 20 days,6,330,2013-2026,-0.018471214040495454
+MSM: log volatility of the next 20 days,7,974,2003-2012,-0.1001778747387363
+MSM: log volatility of the next 20 days,7,974,2013-2026,0.027458479036651884
+MSM: log volatility of the next 20 days,8,1463,2003-2012,-0.02266059062572845
+MSM: log volatility of the next 20 days,8,1463,2013-2026,-0.1330369447539913
+MSM: log volatility of the next 20 days,9,2199,2003-2012,-0.10407272505844956
+MSM: log volatility of the next 20 days,9,2199,2013-2026,-0.09856453074957505
+MSM: log volatility of the next 20 days,10,2342,2003-2012,-0.08804491766135558
+MSM: log volatility of the next 20 days,10,2342,2013-2026,-0.04602968814773001
+MSM: log volatility of the next 20 days,11,443,2003-2012,-0.060851185070456726
+MSM: log volatility of the next 20 days,11,443,2013-2026,-0.029086871091312916
+MSM: log volatility of the next 20 days,12,1314,2003-2012,-0.04095439972027348
+MSM: log volatility of the next 20 days,12,1314,2013-2026,-0.031382851850254356
+MSM: log volatility of the next 20 days,13,2487,2003-2012,-0.1124225398834916
+MSM: log volatility of the next 20 days,13,2487,2013-2026,-0.011588656797653973
+MSM: log volatility of the next 20 days,14,1958,2003-2012,-0.05559583075955421
+MSM: log volatility of the next 20 days,14,1958,2013-2026,-0.06816065794170156
+MSM: log volatility of the next 20 days,15,1670,2003-2012,-0.06705561350399769
+MSM: log volatility of the next 20 days,15,1670,2013-2026,-0.0339617595709657
+MSM: log volatility of the next 20 days,16,2128,2003-2012,-0.057943654353650786
+MSM: log volatility of the next 20 days,16,2128,2013-2026,-0.10750118368307504
+MSM: log volatility of the next 20 days,17,593,2003-2012,-0.03842324105755557
+MSM: log volatility of the next 20 days,17,593,2013-2026,-0.0640216096705265
+MSM: log volatility of the next 20 days,18,1781,2003-2012,-0.13600745069689224
+MSM: log volatility of the next 20 days,18,1781,2013-2026,-0.07633206757719768
+MSM: log volatility of the next 20 days,19,328,2003-2012,-0.09992078049477571
+MSM: log volatility of the next 20 days,19,328,2013-2026,-0.01908910367483785
+MSM: log volatility of the next 20 days,20,1562,2003-2012,-0.05404009122761155
+MSM: log volatility of the next 20 days,20,1562,2013-2026,-0.08086993147876975
+MSM: log volatility of the next 20 days,21,1200,2003-2012,-0.09212568423263934
+MSM: log volatility of the next 20 days,21,1200,2013-2026,-0.019235448271025857
+MSM: log volatility of the next 20 days,22,1373,2003-2012,-0.02693063756526115
+MSM: log volatility of the next 20 days,22,1373,2013-2026,-0.09455434123163475
+MSM: log volatility of the next 20 days,23,1512,2003-2012,0.0030466244479516735
+MSM: log volatility of the next 20 days,23,1512,2013-2026,-0.15185421387175557
+MSM: log volatility of the next 20 days,24,2204,2003-2012,-0.11258490875790295
+MSM: log volatility of the next 20 days,24,2204,2013-2026,-0.0919555705751115
+MSM: log volatility of the next 20 days,25,1826,2003-2012,-0.09626477366900887
+MSM: log volatility of the next 20 days,25,1826,2013-2026,-0.09959085525429279
+MSM: log volatility of the next 20 days,26,941,2003-2012,-0.12866183048061341
+MSM: log volatility of the next 20 days,26,941,2013-2026,0.03338952176034182
+MSM: log volatility of the next 20 days,27,359,2003-2012,-0.1097063382045873
+MSM: log volatility of the next 20 days,27,359,2013-2026,-0.026011078034313573
+MSM: log volatility of the next 20 days,28,1018,2003-2012,-0.07824319828725823
+MSM: log volatility of the next 20 days,28,1018,2013-2026,-0.05273273516870092
+MSM: log volatility of the next 20 days,29,2430,2003-2012,-0.164714967967713
+MSM: log volatility of the next 20 days,29,2430,2013-2026,-0.03658730477517247
+MSM: log volatility of the next 20 days,30,780,2003-2012,-0.06796882306102714
+MSM: log volatility of the next 20 days,30,780,2013-2026,-0.0653250643396337
+MSM: log volatility of the next 20 days,31,1520,2003-2012,-0.001814658217308418
+MSM: log volatility of the next 20 days,31,1520,2013-2026,-0.1378613799477516
+MSM: log volatility of the next 20 days,32,1778,2003-2012,-0.12849740609133342
+MSM: log volatility of the next 20 days,32,1778,2013-2026,-0.07647033185945218
+MSM: log volatility of the next 20 days,33,1397,2003-2012,-0.01344411520629818
+MSM: log volatility of the next 20 days,33,1397,2013-2026,-0.10731351499102681
+MSM: log volatility of the next 20 days,34,1754,2003-2012,-0.027672910019268526
+MSM: log volatility of the next 20 days,34,1754,2013-2026,-0.07366432230893749
+MSM: log volatility of the next 20 days,35,2031,2003-2012,-0.10581068206133237
+MSM: log volatility of the next 20 days,35,2031,2013-2026,0.0024480933425069518
+MSM: log volatility of the next 20 days,36,342,2003-2012,-0.11856281933244628
+MSM: log volatility of the next 20 days,36,342,2013-2026,-0.02512125044927427
+MSM: log volatility of the next 20 days,37,1811,2003-2012,-0.0979102895932017
+MSM: log volatility of the next 20 days,37,1811,2013-2026,-0.10310402776493643
+MSM: log volatility of the next 20 days,38,1804,2003-2012,-0.10038836957890118
+MSM: log volatility of the next 20 days,38,1804,2013-2026,-0.09931229201387493
+MSM: log volatility of the next 20 days,39,1534,2003-2012,-0.02372237378604991
+MSM: log volatility of the next 20 days,39,1534,2013-2026,-0.10028333593023164
+MSM: log volatility of the next 20 days,40,2499,2003-2012,-0.09485579261880261
+MSM: log volatility of the next 20 days,40,2499,2013-2026,-0.023800396908201793
+MSM: log volatility of the next 20 days,41,1539,2003-2012,-0.02614925486809838
+MSM: log volatility of the next 20 days,41,1539,2013-2026,-0.09196716785876935
+MSM: log volatility of the next 20 days,42,871,2003-2012,-0.11838851819491558
+MSM: log volatility of the next 20 days,42,871,2013-2026,-0.05289959802290023
+MSM: log volatility of the next 20 days,43,2035,2003-2012,-0.10451405099289901
+MSM: log volatility of the next 20 days,43,2035,2013-2026,-0.004570970380373907
+MSM: log volatility of the next 20 days,44,757,2003-2012,-0.053271241698612526
+MSM: log volatility of the next 20 days,44,757,2013-2026,-0.07937862397279116
+MSM: log volatility of the next 20 days,45,2132,2003-2012,-0.05975663059739689
+MSM: log volatility of the next 20 days,45,2132,2013-2026,-0.10780728635162962
+MSM: log volatility of the next 20 days,46,1997,2003-2012,-0.07929035769970827
+MSM: log volatility of the next 20 days,46,1997,2013-2026,-0.02430331809242814
+MSM: log volatility of the next 20 days,47,319,2003-2012,-0.08121023781308212
+MSM: log volatility of the next 20 days,47,319,2013-2026,-0.019691713446761794
+MSM: log volatility of the next 20 days,48,642,2003-2012,-0.06053613637476474
+MSM: log volatility of the next 20 days,48,642,2013-2026,-0.04235917655127441
+MSM: log volatility of the next 20 days,49,2273,2003-2012,-0.12740225983089148
+MSM: log volatility of the next 20 days,49,2273,2013-2026,-0.03520980061136181
+Stress chain: reaches 'extreme' within 20 days,0,1409,2003-2012,0.007724779175691868
+Stress chain: reaches 'extreme' within 20 days,0,1409,2013-2026,0.0038013589035478385
+Stress chain: reaches 'extreme' within 20 days,1,2392,2003-2012,0.0023958556115128496
+Stress chain: reaches 'extreme' within 20 days,1,2392,2013-2026,-0.012847094627251233
+Stress chain: reaches 'extreme' within 20 days,2,2203,2003-2012,0.0001137595968393676
+Stress chain: reaches 'extreme' within 20 days,2,2203,2013-2026,-0.019487539943656908
+Stress chain: reaches 'extreme' within 20 days,3,1439,2003-2012,0.010244784200737735
+Stress chain: reaches 'extreme' within 20 days,3,1439,2013-2026,0.005052711769944859
+Stress chain: reaches 'extreme' within 20 days,4,813,2003-2012,0.011808010901813316
+Stress chain: reaches 'extreme' within 20 days,4,813,2013-2026,-0.006157422087420893
+Stress chain: reaches 'extreme' within 20 days,5,401,2003-2012,-0.004530043129502559
+Stress chain: reaches 'extreme' within 20 days,5,401,2013-2026,-0.034548882073864244
+Stress chain: reaches 'extreme' within 20 days,6,330,2003-2012,-0.01799619220998141
+Stress chain: reaches 'extreme' within 20 days,6,330,2013-2026,-0.01371803236841617
+Stress chain: reaches 'extreme' within 20 days,7,974,2003-2012,-0.012509176021010676
+Stress chain: reaches 'extreme' within 20 days,7,974,2013-2026,-0.014014126814443452
+Stress chain: reaches 'extreme' within 20 days,8,1463,2003-2012,0.012719688440322115
+Stress chain: reaches 'extreme' within 20 days,8,1463,2013-2026,-0.004022999865805114
+Stress chain: reaches 'extreme' within 20 days,9,2199,2003-2012,-0.00041746781655335047
+Stress chain: reaches 'extreme' within 20 days,9,2199,2013-2026,-0.02266478935123361
+Stress chain: reaches 'extreme' within 20 days,10,2342,2003-2012,-0.0019779444688973746
+Stress chain: reaches 'extreme' within 20 days,10,2342,2013-2026,-0.011757445114508845
+Stress chain: reaches 'extreme' within 20 days,11,443,2003-2012,-0.02090624715348985
+Stress chain: reaches 'extreme' within 20 days,11,443,2013-2026,-0.008318111935073973
+Stress chain: reaches 'extreme' within 20 days,12,1314,2003-2012,-0.015759624568473844
+Stress chain: reaches 'extreme' within 20 days,12,1314,2013-2026,-0.002950360952487678
+Stress chain: reaches 'extreme' within 20 days,13,2487,2003-2012,-0.012220091885535224
+Stress chain: reaches 'extreme' within 20 days,13,2487,2013-2026,-0.04401104081798916
+Stress chain: reaches 'extreme' within 20 days,14,1958,2003-2012,-0.013876860250258492
+Stress chain: reaches 'extreme' within 20 days,14,1958,2013-2026,-0.03701687482732762
+Stress chain: reaches 'extreme' within 20 days,15,1670,2003-2012,-0.011128408148979307
+Stress chain: reaches 'extreme' within 20 days,15,1670,2013-2026,-0.030519419416864056
+Stress chain: reaches 'extreme' within 20 days,16,2128,2003-2012,-0.01757790526463418
+Stress chain: reaches 'extreme' within 20 days,16,2128,2013-2026,-0.027313815846907917
+Stress chain: reaches 'extreme' within 20 days,17,593,2003-2012,-0.02177524091753999
+Stress chain: reaches 'extreme' within 20 days,17,593,2013-2026,-0.007193175411208667
+Stress chain: reaches 'extreme' within 20 days,18,1781,2003-2012,0.002546064254845555
+Stress chain: reaches 'extreme' within 20 days,18,1781,2013-2026,-0.014972365805195863
+Stress chain: reaches 'extreme' within 20 days,19,328,2003-2012,-0.01757326933061506
+Stress chain: reaches 'extreme' within 20 days,19,328,2013-2026,-0.01269801891406016
+Stress chain: reaches 'extreme' within 20 days,20,1562,2003-2012,-0.04161218833992358
+Stress chain: reaches 'extreme' within 20 days,20,1562,2013-2026,0.0008663549504039844
+Stress chain: reaches 'extreme' within 20 days,21,1200,2003-2012,0.003663366550218816
+Stress chain: reaches 'extreme' within 20 days,21,1200,2013-2026,-0.012701936496909545
+Stress chain: reaches 'extreme' within 20 days,22,1373,2003-2012,0.0041839495943794755
+Stress chain: reaches 'extreme' within 20 days,22,1373,2013-2026,0.013103436192108277
+Stress chain: reaches 'extreme' within 20 days,23,1512,2003-2012,0.005254409783416243
+Stress chain: reaches 'extreme' within 20 days,23,1512,2013-2026,-0.005440376786260699
+Stress chain: reaches 'extreme' within 20 days,24,2204,2003-2012,0.00046449324009592563
+Stress chain: reaches 'extreme' within 20 days,24,2204,2013-2026,-0.018753281380055643
+Stress chain: reaches 'extreme' within 20 days,25,1826,2003-2012,-0.00093033197349493
+Stress chain: reaches 'extreme' within 20 days,25,1826,2013-2026,-0.006666877558709643
+Stress chain: reaches 'extreme' within 20 days,26,941,2003-2012,0.0053374609540823015
+Stress chain: reaches 'extreme' within 20 days,26,941,2013-2026,-0.0035974897459035912
+Stress chain: reaches 'extreme' within 20 days,27,359,2003-2012,-0.02404417552211361
+Stress chain: reaches 'extreme' within 20 days,27,359,2013-2026,-0.07667084306099964
+Stress chain: reaches 'extreme' within 20 days,28,1018,2003-2012,-0.09790778556039034
+Stress chain: reaches 'extreme' within 20 days,28,1018,2013-2026,-0.014367727281177002
+Stress chain: reaches 'extreme' within 20 days,29,2430,2003-2012,0.0015198245442639771
+Stress chain: reaches 'extreme' within 20 days,29,2430,2013-2026,-0.01864529738356984
+Stress chain: reaches 'extreme' within 20 days,30,780,2003-2012,-0.010714551013287242
+Stress chain: reaches 'extreme' within 20 days,30,780,2013-2026,-0.016225522845288005
+Stress chain: reaches 'extreme' within 20 days,31,1520,2003-2012,0.0019785724203853286
+Stress chain: reaches 'extreme' within 20 days,31,1520,2013-2026,-0.004815086022488278
+Stress chain: reaches 'extreme' within 20 days,32,1778,2003-2012,-0.0005912270761002231
+Stress chain: reaches 'extreme' within 20 days,32,1778,2013-2026,-0.01318830240081715
+Stress chain: reaches 'extreme' within 20 days,33,1397,2003-2012,0.01531004896898882
+Stress chain: reaches 'extreme' within 20 days,33,1397,2013-2026,-0.0016303050304504116
+Stress chain: reaches 'extreme' within 20 days,34,1754,2003-2012,0.008906686604315931
+Stress chain: reaches 'extreme' within 20 days,34,1754,2013-2026,-0.00557842723440783
+Stress chain: reaches 'extreme' within 20 days,35,2031,2003-2012,-0.006776930780810694
+Stress chain: reaches 'extreme' within 20 days,35,2031,2013-2026,-0.01938743302262256
+Stress chain: reaches 'extreme' within 20 days,36,342,2003-2012,-0.017485169628325054
+Stress chain: reaches 'extreme' within 20 days,36,342,2013-2026,-0.031074994614103894
+Stress chain: reaches 'extreme' within 20 days,37,1811,2003-2012,0.007855912090429022
+Stress chain: reaches 'extreme' within 20 days,37,1811,2013-2026,-0.005329795825340954
+Stress chain: reaches 'extreme' within 20 days,38,1804,2003-2012,0.008372644398968013
+Stress chain: reaches 'extreme' within 20 days,38,1804,2013-2026,-0.007244970110722705
+Stress chain: reaches 'extreme' within 20 days,39,1534,2003-2012,-0.017193087007210735
+Stress chain: reaches 'extreme' within 20 days,39,1534,2013-2026,0.00601555331656773
+Stress chain: reaches 'extreme' within 20 days,40,2499,2003-2012,-0.01238008821820849
+Stress chain: reaches 'extreme' within 20 days,40,2499,2013-2026,-0.035759269579271453
+Stress chain: reaches 'extreme' within 20 days,41,1539,2003-2012,-0.028389505251549728
+Stress chain: reaches 'extreme' within 20 days,41,1539,2013-2026,0.005830257687266305
+Stress chain: reaches 'extreme' within 20 days,42,871,2003-2012,0.001276854586008451
+Stress chain: reaches 'extreme' within 20 days,42,871,2013-2026,-0.004346740707247783
+Stress chain: reaches 'extreme' within 20 days,43,2035,2003-2012,-0.0020897442828097593
+Stress chain: reaches 'extreme' within 20 days,43,2035,2013-2026,-0.020420241204587262
+Stress chain: reaches 'extreme' within 20 days,44,757,2003-2012,-0.010058663660552386
+Stress chain: reaches 'extreme' within 20 days,44,757,2013-2026,-0.020805220818342164
+Stress chain: reaches 'extreme' within 20 days,45,2132,2003-2012,-0.0036654392953754875
+Stress chain: reaches 'extreme' within 20 days,45,2132,2013-2026,-0.026212441049176437
+Stress chain: reaches 'extreme' within 20 days,46,1997,2003-2012,-0.035392355075693986
+Stress chain: reaches 'extreme' within 20 days,46,1997,2013-2026,-0.01389278347815829
+Stress chain: reaches 'extreme' within 20 days,47,319,2003-2012,-0.01238453662785926
+Stress chain: reaches 'extreme' within 20 days,47,319,2013-2026,-0.004842918742624373
+Stress chain: reaches 'extreme' within 20 days,48,642,2003-2012,-0.03636309530963632
+Stress chain: reaches 'extreme' within 20 days,48,642,2013-2026,-0.008121253207171407
+Stress chain: reaches 'extreme' within 20 days,49,2273,2003-2012,-0.01103159128101891
+Stress chain: reaches 'extreme' within 20 days,49,2273,2013-2026,-0.013612758516517671
+D chain: stock's state in 5 days (3-class),0,-1,2003-2012,-8.340908969728389e-05
+D chain: stock's state in 5 days (3-class),0,-1,2013-2026,-3.0357773135536448e-05
+D chain: stock's state in 5 days (3-class),1,-1,2003-2012,-9.104706759655024e-05
+D chain: stock's state in 5 days (3-class),1,-1,2013-2026,-1.9052951424791686e-05
+D chain: stock's state in 5 days (3-class),2,-1,2003-2012,-0.0001239931770713465
+D chain: stock's state in 5 days (3-class),2,-1,2013-2026,-3.0814329310180355e-05
+D chain: stock's state in 5 days (3-class),3,-1,2003-2012,-9.838906067960451e-05
+D chain: stock's state in 5 days (3-class),3,-1,2013-2026,-1.582799812216429e-05
+D chain: stock's state in 5 days (3-class),4,-1,2003-2012,-5.407008405855507e-05
+D chain: stock's state in 5 days (3-class),4,-1,2013-2026,-1.3617466423809788e-05

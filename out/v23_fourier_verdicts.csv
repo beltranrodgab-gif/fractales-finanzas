@@ -1,0 +1,9 @@
+chain,period,improvement,placebo_95th,beats_chain,beats_placebo,passes_period
+HMM: wild state (4–5) in 20 days,2003-2012,-0.08213540120411178,-0.05109940377702705,False,False,False
+HMM: wild state (4–5) in 20 days,2013-2026,-0.0014334975204352562,0.01897216006566382,False,False,False
+MSM: log volatility of the next 20 days,2003-2012,0.002629930881127285,-0.014218036854257404,True,True,True
+MSM: log volatility of the next 20 days,2013-2026,-0.06292509506528743,-0.0007104853327894543,False,False,False
+Stress chain: reaches 'extreme' within 20 days,2003-2012,-0.05503842974202439,0.0111045588863293,False,False,False
+Stress chain: reaches 'extreme' within 20 days,2013-2026,-0.022518354737911868,0.005480362024471652,False,False,False
+D chain: stock's state in 5 days (3-class),2003-2012,-0.00041919506305321264,-5.993788518630084e-05,False,False,False
+D chain: stock's state in 5 days (3-class),2013-2026,-6.918464808491898e-05,-1.4059572763480687e-05,False,False,False
