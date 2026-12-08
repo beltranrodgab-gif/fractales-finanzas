@@ -1,0 +1,5 @@
+# Solid / liquid / gas market-state layer (market_states.py, TRIALS.md row 66).
+# OBSERVATION ONLY: when on, paper_daily.py appends states and probabilities to logs/market_states.csv after all orders
+# and the report are written. It never changes trades, exits, risk limits or sizing, and never sends orders.
+# Off by default. Turn on here or with the environment variable MARKET_STATES_OBSERVE=1.
+enabled = false

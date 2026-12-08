@@ -315,6 +315,10 @@ def main():
     print(f"{today.date()} → orders for {nxt.date()}: {len(O)}  ·  state {info['state']}  ·  "
           f"{'KILL: ' + '; '.join(kill) if kill else 'kill switches clear'}")
     print(f"report: {OUT}/report_{nxt.date()}.md")
+    # observation-only research layer (TRIALS row 66): OFF by default; runs after every order, log and the report are
+    # written, logs to logs/market_states.csv only, and catches its own errors — trading behaviour is unchanged
+    import market_states as MS
+    MS.run_if_enabled(mk["SPY"].loc[:today], LOGS)
 
 def AD_universe():
     path = f"{CACHE}/nasdaqtraded.txt"
