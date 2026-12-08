@@ -1,0 +1,7 @@
+[  387s] engine loaded
+[  387s] daily: 6774 days, sleeves ['A', 'B', 'C', 'H', 'T', 'M', 'TOM', 'AI', 'FOMC']
+[  388s] A trades taken: 6217; reproduces the frozen A sleeve: True
+2000-2012 (design)     return +26.1%/yr  Sharpe 1.24  worst drop -22.0%
+2013-now (check)       return +14.9%/yr  Sharpe 0.83  worst drop -26.0%
+All years              return +20.2%/yr  Sharpe 1.04  worst drop -26.0%
+[  388s] done
