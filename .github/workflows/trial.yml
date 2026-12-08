@@ -53,6 +53,9 @@ jobs:
             trial-data-
             system-d-prices-
 
+      - name: Build the frozen engine's extra signal caches (read by fund_v6.py; ~15-20 min, once)
+        run: ls data_cache/v6sig_*.pkl >/dev/null 2>&1 || python fund_v6_signals.py 2>&1 | grep -v "Warning\|getattr(ufunc" ; exit ${PIPESTATUS[0]}
+
       - name: Run the trial
         run: |
           PYTHONPATH=. python "$SCRIPT" 2>&1 | grep -v "Warning\|getattr(ufunc\|converging" \

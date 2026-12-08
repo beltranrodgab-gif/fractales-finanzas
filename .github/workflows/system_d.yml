@@ -49,6 +49,9 @@ jobs:
       - name: Download prices (all US common stocks, 1998 → now)
         run: python tools/build_price_cache.py 2>&1 | grep -v "Warning\|getattr(ufunc" ; exit ${PIPESTATUS[0]}
 
+      - name: Build the frozen engine's extra signal caches (read by fund_v6.py; ~15-20 min, once)
+        run: ls data_cache/v6sig_*.pkl >/dev/null 2>&1 || python fund_v6_signals.py 2>&1 | grep -v "Warning\|getattr(ufunc" ; exit ${PIPESTATUS[0]}
+
       - name: Run trial 62 (real + 2 controls + fund test)
         run: |
           PYTHONPATH=. python -m system_d.run_system_d --neutral --awareness 2>&1 \
