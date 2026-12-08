@@ -1,0 +1,894 @@
+{
+ "generated_utc": "2026-12-08 19:49",
+ "generated_ny": "2026-12-08 14:49",
+ "session": "open",
+ "kind": "hourly",
+ "headline": "SPY +0.43% \u00b7 VIX 22.2 \u00b7 WILD falling \u00b7 account \u2248 $99,797 (+$0 today)",
+ "market_lines": [
+  "S&P 500 +0.43% today (5 days -2.00%, year to date +7.04%); Nasdaq 100 +0.79%, small caps -0.42%.",
+  "5 of 11 sectors up; best Communication +1.84%, worst Materials -1.03%.",
+  "VIX 22.2 (-1.0): elevated fear.",
+  "Market condition WILD (20-day volatility 26%; calm below 13%, wild above 23%) for 16 days, trend falling (-3.78% over 20 days), below its 200-day average; short-term volatility easing.",
+  "10-year yield 4.99% (-1 bp), dollar +0.10%, gold +0.28%, oil +0.75%."
+ ],
+ "strategy_lines": [
+  "Account \u2248 $99,797 (+$0 today, -0.20% since start).",
+  "No open stock positions.",
+  "Orders for 2026-12-08: 29; 8 limit prices reached so far today."
+ ],
+ "condition": {
+  "state": "WILD",
+  "vol20": 0.2638,
+  "vol5": 0.1274,
+  "calm_below": 0.1343,
+  "wild_above": 0.2282,
+  "days_in_state": 16,
+  "ret20": -0.0378,
+  "direction": "falling",
+  "above_200d": false,
+  "above_50d": false,
+  "vol_rising": false
+ },
+ "watch": [
+  {
+   "ticker": "SPY",
+   "name": "S&P 500",
+   "last": 724.25,
+   "prev": 721.14,
+   "chg": 0.00431,
+   "chg5": -0.020025692493637837,
+   "chg21": -0.015014454646807618,
+   "ytd": 0.07037,
+   "high": 725.8195190429688,
+   "low": 719.3599853515625,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "QQQ",
+   "name": "Nasdaq 100",
+   "last": 649.24,
+   "prev": 644.16,
+   "chg": 0.00789,
+   "chg5": -0.030999566019193514,
+   "chg21": -0.010455701275459028,
+   "ytd": 0.06046,
+   "high": 652.1799926757812,
+   "low": 643.9719848632812,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "IWM",
+   "name": "Russell 2000",
+   "last": 270.295,
+   "prev": 271.44,
+   "chg": -0.00422,
+   "chg5": -0.018964052679597887,
+   "chg21": -0.012332370498791212,
+   "ytd": 0.10549,
+   "high": 272.0799865722656,
+   "low": 268.94000244140625,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "DIA",
+   "name": "Dow 30",
+   "last": 507.08,
+   "prev": 504.42,
+   "chg": 0.00527,
+   "chg5": -0.0040851934065585516,
+   "chg21": -0.008932137904231086,
+   "ytd": 0.06812,
+   "high": 507.1600036621094,
+   "low": 502.7650146484375,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "^VIX",
+   "name": "VIX",
+   "last": 22.24,
+   "prev": 23.26,
+   "chg": -0.04385,
+   "chg5": 0.15472479266991868,
+   "chg21": 0.11646584768767965,
+   "ytd": 0.48763,
+   "high": 23.65999984741211,
+   "low": 21.479999542236328,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "^TNX",
+   "name": "US 10Y yield",
+   "last": 4.992,
+   "prev": 5.004,
+   "chg": -0.0024,
+   "chg5": -0.012267565467931618,
+   "chg21": 0.027371766727228852,
+   "ytd": 0.19914,
+   "high": 5.01200008392334,
+   "low": 4.9670000076293945,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "DX-Y.NYB",
+   "name": "US dollar",
+   "last": 104.742,
+   "prev": 104.64,
+   "chg": 0.00097,
+   "chg5": 0.00021004148373937603,
+   "chg21": 0.023870905577034973,
+   "ytd": 0.06575,
+   "high": 104.94300079345703,
+   "low": 104.61000061035156,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "GC=F",
+   "name": "Gold",
+   "last": 3795.3999,
+   "prev": 3784.8,
+   "chg": 0.0028,
+   "chg5": 0.04622762450838902,
+   "chg21": -0.06859064190490682,
+   "ytd": -0.12571,
+   "high": 3826.300048828125,
+   "low": 3781.5,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "CL=F",
+   "name": "Crude oil",
+   "last": 82.2,
+   "prev": 81.59,
+   "chg": 0.00748,
+   "chg5": -0.0487212884555549,
+   "chg21": -0.0950127128574152,
+   "ytd": 0.43156,
+   "high": 82.62999725341797,
+   "low": 80.80000305175781,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "TLT",
+   "name": "20Y Treasuries",
+   "last": 80.68,
+   "prev": 80.63,
+   "chg": 0.00062,
+   "chg5": 0.010015061082436105,
+   "chg21": -0.015136693011299385,
+   "ytd": -0.03803,
+   "high": 81.07499694824219,
+   "low": 80.61000061035156,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "HYG",
+   "name": "High-yield bonds",
+   "last": 76.19,
+   "prev": 76.16,
+   "chg": 0.00039,
+   "chg5": -0.000655763690505573,
+   "chg21": -0.013466280853579371,
+   "ytd": -0.00706,
+   "high": 76.26000213623047,
+   "low": 76.125,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "BTC-USD",
+   "name": "Bitcoin",
+   "last": 47595.8281,
+   "prev": 47403.4336,
+   "chg": 0.00406,
+   "chg5": -0.09789566549797035,
+   "chg21": -0.2665598015993643,
+   "ytd": -0.4561,
+   "high": 48075.14453125,
+   "low": 46197.66015625,
+   "date": "2026-12-08"
+  }
+ ],
+ "sectors": [
+  {
+   "ticker": "XLK",
+   "name": "Technology",
+   "last": 159.27,
+   "prev": 157.23,
+   "chg": 0.01297,
+   "chg5": -0.03787597721376201,
+   "chg21": -0.03320384265089815,
+   "ytd": 0.11026,
+   "high": 160.39999389648438,
+   "low": 157.7100067138672,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLF",
+   "name": "Financials",
+   "last": 56.2976,
+   "prev": 56.25,
+   "chg": 0.00085,
+   "chg5": -0.009542581960790608,
+   "chg21": -0.015087474759163833,
+   "ytd": 0.04046,
+   "high": 56.400001525878906,
+   "low": 55.79999923706055,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLV",
+   "name": "Health care",
+   "last": 185.44,
+   "prev": 185.34,
+   "chg": 0.00054,
+   "chg5": 0.025720500735424867,
+   "chg21": 0.0034632001032446347,
+   "ytd": 0.21279,
+   "high": 186.0800018310547,
+   "low": 184.69500732421875,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLY",
+   "name": "Cons. discretionary",
+   "last": 117.02,
+   "prev": 117.33,
+   "chg": -0.00264,
+   "chg5": -0.0361585280176796,
+   "chg21": -0.004762758796286848,
+   "ytd": -0.01392,
+   "high": 117.4749984741211,
+   "low": 116.37999725341797,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLC",
+   "name": "Communication",
+   "last": 111.93,
+   "prev": 109.91,
+   "chg": 0.01838,
+   "chg5": 0.009378671848242703,
+   "chg21": 0.06813626612527734,
+   "ytd": -0.04052,
+   "high": 111.98999786376953,
+   "low": 110.37999725341797,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLI",
+   "name": "Industrials",
+   "last": 166.535,
+   "prev": 166.91,
+   "chg": -0.00225,
+   "chg5": -0.020497591593791387,
+   "chg21": 0.02375979305753706,
+   "ytd": 0.08215,
+   "high": 167.4499969482422,
+   "low": 164.9499969482422,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLP",
+   "name": "Cons. staples",
+   "last": 92.01,
+   "prev": 92.45,
+   "chg": -0.00476,
+   "chg5": 0.016460512024093044,
+   "chg21": 0.021425402597077037,
+   "ytd": 0.20729,
+   "high": 92.48999786376953,
+   "low": 91.8499984741211,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLE",
+   "name": "Energy",
+   "last": 62.685,
+   "prev": 62.49,
+   "chg": 0.00312,
+   "chg5": -0.006419381491795106,
+   "chg21": 0.01728338948177388,
+   "ytd": 0.42982,
+   "high": 62.810001373291016,
+   "low": 62.25,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLU",
+   "name": "Utilities",
+   "last": 43.76,
+   "prev": 44.16,
+   "chg": -0.00906,
+   "chg5": -0.002961974707748505,
+   "chg21": 0.014606938043498108,
+   "ytd": 0.04646,
+   "high": 44.09000015258789,
+   "low": 43.65999984741211,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLB",
+   "name": "Materials",
+   "last": 51.185,
+   "prev": 51.72,
+   "chg": -0.01034,
+   "chg5": -0.0099613033278253,
+   "chg21": -0.014725685821244117,
+   "ytd": 0.14316,
+   "high": 51.83000183105469,
+   "low": 50.84000015258789,
+   "date": "2026-12-08"
+  },
+  {
+   "ticker": "XLRE",
+   "name": "Real estate",
+   "last": 44.055,
+   "prev": 44.19,
+   "chg": -0.00305,
+   "chg5": 0.01136361148483056,
+   "chg21": 0.0012500069358132304,
+   "ytd": 0.11812,
+   "high": 44.244998931884766,
+   "low": 43.89500045776367,
+   "date": "2026-12-08"
+  }
+ ],
+ "spy_intraday": [
+  {
+   "t": "2026-12-02 09:30",
+   "v": 739.91
+  },
+  {
+   "t": "2026-12-02 10:00",
+   "v": 737.22
+  },
+  {
+   "t": "2026-12-02 10:30",
+   "v": 738.76
+  },
+  {
+   "t": "2026-12-02 11:00",
+   "v": 738.74
+  },
+  {
+   "t": "2026-12-02 11:30",
+   "v": 739.12
+  },
+  {
+   "t": "2026-12-02 12:00",
+   "v": 739.66
+  },
+  {
+   "t": "2026-12-02 12:30",
+   "v": 740.62
+  },
+  {
+   "t": "2026-12-02 13:00",
+   "v": 740.22
+  },
+  {
+   "t": "2026-12-02 13:30",
+   "v": 739.47
+  },
+  {
+   "t": "2026-12-02 14:00",
+   "v": 740.13
+  },
+  {
+   "t": "2026-12-02 14:30",
+   "v": 740.38
+  },
+  {
+   "t": "2026-12-02 15:00",
+   "v": 740.41
+  },
+  {
+   "t": "2026-12-02 15:30",
+   "v": 738.85
+  },
+  {
+   "t": "2026-12-03 09:30",
+   "v": 735.73
+  },
+  {
+   "t": "2026-12-03 10:00",
+   "v": 736.25
+  },
+  {
+   "t": "2026-12-03 10:30",
+   "v": 736.8
+  },
+  {
+   "t": "2026-12-03 11:00",
+   "v": 738.53
+  },
+  {
+   "t": "2026-12-03 11:30",
+   "v": 739.13
+  },
+  {
+   "t": "2026-12-03 12:00",
+   "v": 739.59
+  },
+  {
+   "t": "2026-12-03 12:30",
+   "v": 739.63
+  },
+  {
+   "t": "2026-12-03 13:00",
+   "v": 738.43
+  },
+  {
+   "t": "2026-12-03 13:30",
+   "v": 737.94
+  },
+  {
+   "t": "2026-12-03 14:00",
+   "v": 737.78
+  },
+  {
+   "t": "2026-12-03 14:30",
+   "v": 737.51
+  },
+  {
+   "t": "2026-12-03 15:00",
+   "v": 738.43
+  },
+  {
+   "t": "2026-12-03 15:30",
+   "v": 739.03
+  },
+  {
+   "t": "2026-12-04 09:30",
+   "v": 732.37
+  },
+  {
+   "t": "2026-12-04 10:00",
+   "v": 730.07
+  },
+  {
+   "t": "2026-12-04 10:30",
+   "v": 729.96
+  },
+  {
+   "t": "2026-12-04 11:00",
+   "v": 731.4
+  },
+  {
+   "t": "2026-12-04 11:30",
+   "v": 732.23
+  },
+  {
+   "t": "2026-12-04 12:00",
+   "v": 730.97
+  },
+  {
+   "t": "2026-12-04 12:30",
+   "v": 728.83
+  },
+  {
+   "t": "2026-12-04 13:00",
+   "v": 728.74
+  },
+  {
+   "t": "2026-12-04 13:30",
+   "v": 728.52
+  },
+  {
+   "t": "2026-12-04 14:00",
+   "v": 729.37
+  },
+  {
+   "t": "2026-12-04 14:30",
+   "v": 728.46
+  },
+  {
+   "t": "2026-12-04 15:00",
+   "v": 726.35
+  },
+  {
+   "t": "2026-12-04 15:30",
+   "v": 728.16
+  },
+  {
+   "t": "2026-12-07 09:30",
+   "v": 723.47
+  },
+  {
+   "t": "2026-12-07 10:00",
+   "v": 723.78
+  },
+  {
+   "t": "2026-12-07 10:30",
+   "v": 721.56
+  },
+  {
+   "t": "2026-12-07 11:00",
+   "v": 720.33
+  },
+  {
+   "t": "2026-12-07 11:30",
+   "v": 721.48
+  },
+  {
+   "t": "2026-12-07 12:00",
+   "v": 719.96
+  },
+  {
+   "t": "2026-12-07 12:30",
+   "v": 719.15
+  },
+  {
+   "t": "2026-12-07 13:00",
+   "v": 720.73
+  },
+  {
+   "t": "2026-12-07 13:30",
+   "v": 719.59
+  },
+  {
+   "t": "2026-12-07 14:00",
+   "v": 719.6
+  },
+  {
+   "t": "2026-12-07 14:30",
+   "v": 719.02
+  },
+  {
+   "t": "2026-12-07 15:00",
+   "v": 719.89
+  },
+  {
+   "t": "2026-12-07 15:30",
+   "v": 721.11
+  },
+  {
+   "t": "2026-12-08 09:30",
+   "v": 722.86
+  },
+  {
+   "t": "2026-12-08 10:00",
+   "v": 722.4
+  },
+  {
+   "t": "2026-12-08 10:30",
+   "v": 719.98
+  },
+  {
+   "t": "2026-12-08 11:00",
+   "v": 720.29
+  },
+  {
+   "t": "2026-12-08 11:30",
+   "v": 721.81
+  },
+  {
+   "t": "2026-12-08 12:00",
+   "v": 721.95
+  },
+  {
+   "t": "2026-12-08 12:30",
+   "v": 723.59
+  },
+  {
+   "t": "2026-12-08 13:00",
+   "v": 723.39
+  },
+  {
+   "t": "2026-12-08 13:30",
+   "v": 723.67
+  },
+  {
+   "t": "2026-12-08 14:00",
+   "v": 724.3
+  },
+  {
+   "t": "2026-12-08 14:30",
+   "v": 724.25
+  }
+ ],
+ "positions": [],
+ "futures": [],
+ "orders": [
+  {
+   "ticker": "NBTB",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 47.81,
+   "last": 48.32,
+   "chg": 0.00145,
+   "status": "not touched",
+   "gap": 0.01067
+  },
+  {
+   "ticker": "BANR",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 65.84,
+   "last": 66.525,
+   "chg": -0.00113,
+   "status": "not touched",
+   "gap": 0.0104
+  },
+  {
+   "ticker": "CHCO",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 131.73,
+   "last": 133.37,
+   "chg": 0.00331,
+   "status": "not touched",
+   "gap": 0.01245
+  },
+  {
+   "ticker": "COLM",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 69.07,
+   "last": 70.28,
+   "chg": -0.00284,
+   "status": "not touched",
+   "gap": 0.01752
+  },
+  {
+   "ticker": "OSBC",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 22.75,
+   "last": 22.92,
+   "chg": -0.00304,
+   "status": "touched",
+   "gap": 0.00747
+  },
+  {
+   "ticker": "EGBN",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 30.49,
+   "last": 30.89,
+   "chg": -0.00258,
+   "status": "touched",
+   "gap": 0.01312
+  },
+  {
+   "ticker": "CATY",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 57.54,
+   "last": 58.17,
+   "chg": -0.00137,
+   "status": "touched",
+   "gap": 0.01095
+  },
+  {
+   "ticker": "TRIN",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 16.74,
+   "last": 16.815,
+   "chg": -0.00444,
+   "status": "touched",
+   "gap": 0.00448
+  },
+  {
+   "ticker": "SRCE",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 82.36,
+   "last": 83.395,
+   "chg": 0.00234,
+   "status": "not touched",
+   "gap": 0.01257
+  },
+  {
+   "ticker": "LNC",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 38.36,
+   "last": 38.93,
+   "chg": -0.00051,
+   "status": "not touched",
+   "gap": 0.01486
+  },
+  {
+   "ticker": "ESQ",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 123.26,
+   "last": 125.26,
+   "chg": -0.0012,
+   "status": "not touched",
+   "gap": 0.01623
+  },
+  {
+   "ticker": "RIGL",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 39.17,
+   "last": 39.8,
+   "chg": -0.01363,
+   "status": "not touched",
+   "gap": 0.01608
+  },
+  {
+   "ticker": "AMP",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 486.84,
+   "last": 493.43,
+   "chg": 0.00099,
+   "status": "not touched",
+   "gap": 0.01354
+  },
+  {
+   "ticker": "VFC",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 18.45,
+   "last": 18.435,
+   "chg": -0.02563,
+   "status": "touched",
+   "gap": -0.00081
+  },
+  {
+   "ticker": "PRSU",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 47.59,
+   "last": 48.05,
+   "chg": -0.00641,
+   "status": "not touched",
+   "gap": 0.00967
+  },
+  {
+   "ticker": "EPAC",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 36.17,
+   "last": 36.58,
+   "chg": -0.00544,
+   "status": "not touched",
+   "gap": 0.01134
+  },
+  {
+   "ticker": "CRBG",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 33.46,
+   "last": 33.795,
+   "chg": -0.00515,
+   "status": "not touched",
+   "gap": 0.01001
+  },
+  {
+   "ticker": "STBA",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 47.29,
+   "last": 47.73,
+   "chg": 0.00084,
+   "status": "touched",
+   "gap": 0.0093
+  },
+  {
+   "ticker": "JXN",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 120.16,
+   "last": 120.5433,
+   "chg": -0.01275,
+   "status": "not touched",
+   "gap": 0.00319
+  },
+  {
+   "ticker": "HELE",
+   "system": "A",
+   "action": "BUY limit (tomorrow only)",
+   "limit": 34.31,
+   "last": 34.18,
+   "chg": -0.02343,
+   "status": "touched",
+   "gap": -0.00379
+  },
+  {
+   "ticker": "1398.HK",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 7.51,
+   "last": 7.615,
+   "chg": -0.02058,
+   "status": null,
+   "gap": 0.01398
+  },
+  {
+   "ticker": "4661.T",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 3627.35,
+   "last": 3691.0,
+   "chg": -0.02225,
+   "status": null,
+   "gap": 0.01755
+  },
+  {
+   "ticker": "068270.KS",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 213750.0,
+   "last": 217500.0,
+   "chg": -0.00229,
+   "status": null,
+   "gap": 0.01754
+  },
+  {
+   "ticker": "3988.HK",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 5.7,
+   "last": 5.78,
+   "chg": -0.01617,
+   "status": null,
+   "gap": 0.01404
+  },
+  {
+   "ticker": "6758.T",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 4173.65,
+   "last": 4237.0,
+   "chg": -0.00235,
+   "status": null,
+   "gap": 0.01518
+  },
+  {
+   "ticker": "8411.T",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 7603.15,
+   "last": 7755.0,
+   "chg": -0.03063,
+   "status": null,
+   "gap": 0.01997
+  },
+  {
+   "ticker": "WOW.AX",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 41.29,
+   "last": 40.68,
+   "chg": -0.02493,
+   "status": "touched",
+   "gap": -0.01477
+  },
+  {
+   "ticker": "6098.T",
+   "system": "AI",
+   "action": "BUY limit (next local session)",
+   "limit": 16364.75,
+   "last": 16720.0,
+   "chg": -0.01531,
+   "status": null,
+   "gap": 0.02171
+  },
+  {
+   "ticker": "MES",
+   "system": "futures",
+   "action": "BUY at open",
+   "limit": null,
+   "last": null,
+   "chg": null,
+   "status": null,
+   "gap": null
+  }
+ ],
+ "orders_for": "2026-12-08",
+ "account": {
+  "last_close_equity": 99796.63,
+  "last_close_date": "2026-12-07",
+  "est_equity": 99796.63,
+  "day_pl": 0.0,
+  "unrealized": 0.0,
+  "n_positions": 0,
+  "n_winning": 0
+ },
+ "note": "Observation only: no orders are placed. Market condition describes volatility now; it is not a forecast."
+}
