@@ -1,0 +1,30 @@
+system,ticker,action,limit,shares,stop,sector,note,weight
+A,NBTB,BUY limit (tomorrow only),47.81,71.0,45.18,Financial Services,"RSI 0.6, Hurst 0.41, P(profit) 60%",
+A,BANR,BUY limit (tomorrow only),65.84,52.0,61.26,Financial Services,"RSI 0.6, Hurst 0.46, P(profit) 60%",
+A,CHCO,BUY limit (tomorrow only),131.73,26.0,124.54,Financial Services,"RSI 0.6, Hurst 0.48, P(profit) 60%",
+A,COLM,BUY limit (tomorrow only),69.07,49.0,60.59,Consumer Cyclical,"RSI 0.6, Hurst 0.49, P(profit) 63%",
+A,OSBC,BUY limit (tomorrow only),22.75,151.0,21.28,Financial Services,"RSI 0.8, Hurst 0.47, P(profit) 60%",
+A,EGBN,BUY limit (tomorrow only),30.49,112.0,27.61,Financial Services,"RSI 0.9, Hurst 0.46, P(profit) 62%",
+A,CATY,BUY limit (tomorrow only),57.54,59.0,53.25,Financial Services,"RSI 1.0, Hurst 0.47, P(profit) 62%",
+A,TRIN,BUY limit (tomorrow only),16.74,205.0,15.84,Financial Services,"RSI 1.4, Hurst 0.45, P(profit) 61%",
+A,SRCE,BUY limit (tomorrow only),82.36,41.0,77.33,Financial Services,"RSI 1.6, Hurst 0.48, P(profit) 59%",
+A,LNC,BUY limit (tomorrow only),38.36,89.0,34.81,Financial Services,"RSI 2.1, Hurst 0.39, P(profit) 64%",
+A,ESQ,BUY limit (tomorrow only),123.26,27.0,110.37,Financial Services,"RSI 2.1, Hurst 0.50, P(profit) 60%",
+A,RIGL,BUY limit (tomorrow only),39.17,87.0,32.12,Healthcare,"RSI 2.3, Hurst 0.41, P(profit) 66%",
+A,AMP,BUY limit (tomorrow only),486.84,7.0,450.22,Financial Services,"RSI 2.4, Hurst 0.49, P(profit) 63%",
+A,VFC,BUY limit (tomorrow only),18.45,186.0,15.62,Consumer Cyclical,"RSI 2.5, Hurst 0.48, P(profit) 66%",
+A,PRSU,BUY limit (tomorrow only),47.59,72.0,42.96,Consumer Cyclical,"RSI 2.5, Hurst 0.46, P(profit) 61%",
+A,EPAC,BUY limit (tomorrow only),36.17,95.0,32.51,Industrials,"RSI 2.7, Hurst 0.42, P(profit) 61%",
+A,CRBG,BUY limit (tomorrow only),33.46,102.0,30.38,Financial Services,"RSI 2.8, Hurst 0.32, P(profit) 65%",
+A,STBA,BUY limit (tomorrow only),47.29,72.0,44.9,Financial Services,"RSI 2.8, Hurst 0.45, P(profit) 61%",
+A,JXN,BUY limit (tomorrow only),120.16,28.0,108.51,Unknown,"RSI 2.9, Hurst 0.42, P(profit) 63%",
+A,HELE,BUY limit (tomorrow only),34.31,100.0,30.15,Consumer Defensive,"RSI 3.0, Hurst 0.43, P(profit) 62%",
+AI,1398.HK,BUY limit (next local session),7.51,,6.87,,RSI 7.0; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,4661.T,BUY limit (next local session),3627.35,,3245.45,,RSI 8.3; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,068270.KS,BUY limit (next local session),213750.0,,191250.0,,RSI 10.0; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,3988.HK,BUY limit (next local session),5.7,,5.24,,RSI 11.2; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,6758.T,BUY limit (next local session),4173.65,,3793.55,,RSI 12.7; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,8411.T,BUY limit (next local session),7603.15,,6692.05,,RSI 13.7; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,WOW.AX,BUY limit (next local session),41.29,,38.71,,RSI 14.7; size 7.1% of equity in local currency (FX-hedged),0.0707
+AI,6098.T,BUY limit (next local session),16364.75,,14233.25,,RSI 14.9; size 7.1% of equity in local currency (FX-hedged),0.0707
+futures,MES,BUY at open,,3.0,,,target 3 (+106.4% of equity),

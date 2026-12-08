@@ -1,0 +1,6 @@
+market,instrument,target_weight,notional
+VGTSX,UCITS world ex-US (e.g. MSCI World ex-USA),0.042,4233
+VEIEX,UCITS emerging markets,0.036,3595
+VGSIX,UCITS developed REITs,0.051,5079
+^SPGSCI,UCITS broad commodities,0.041,4127
+DX-Y.NYB,USD index future / FX,0.165,16483
