@@ -1,0 +1,38 @@
+# Market & strategy report every 15 minutes in the US session for the paper-trading website (index.html). Observation only: reads the paper
+# account, places no orders. Writes logs/market_report.json and logs/market_reports.csv and commits them.
+name: Market report (every 15 min in session)
+
+on:
+  schedule:
+    - cron: "*/15 13-20 * * 1-5"  # every 15 minutes through the US session (13:00–20:45 UTC covers winter and summer time)
+    - cron: "17 21 * * 1-5"      # after the close (21:17 UTC): the day's closing report
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-report
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install packages
+        run: pip install yfinance==1.8.0 pandas==3.0.5 numpy==2.5.3
+      - name: Build the report
+        run: python tools/market_report.py
+      - name: Save it
+        run: |
+          git config user.name "market-report-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/market_report.json logs/market_reports.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Market report $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 15; done

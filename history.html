@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBSIDIAN FUND · Backtest history · Rodriguez Capital</title>
+<link rel="stylesheet" href="terminal.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  .mheat td { text-align:right; color:#000; font-weight:800; padding:3px 6px; } .mheat td.y, .mheat td.t { color:var(--fg); }
+  .mheat td.t { border-left:2px solid var(--amber); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; padding:6px 8px; align-items:center; }
+  .filters select, .filters input { background:#000; color:var(--amber); border:1px solid var(--amber); font:inherit; padding:2px 6px; }
+  .warn { grid-column:span 12; border:1px solid var(--amber); color:var(--amber); padding:6px 10px; }
+  .help p { margin:4px 0 8px; } .help b { color:var(--amber); }
+</style>
+</head>
+<body>
+<header class="brandbar"><img src="logo.svg" alt="" class="logo"><div><div class="fund">OBSIDIAN FUND</div><div class="by">BACKTEST HISTORY · BY RODRIGUEZ CAPITAL</div></div>
+  <div class="eq">z = e<sup>−(x²+y²)/2</sup> / 2π</div></header>
+<div class="top"><span class="go">HIST &lt;GO&gt;</span><span>FROZEN FUND · BACKTEST 2000 → NOW · FREE SURVIVOR-ONLY DATA (OPTIMISTIC)</span><span class="clock" id="clock">—</span></div>
+<nav class="fkeys"><a href="index.html"><span>F1</span>LIVE</a><a href="index.html#markets"><span>MKT</span>MARKETS</a><a href="index.html#orders"><span>ORD</span>ORDERS</a><a href="history.html" class="on"><span>F2</span>HISTORY</a><a href="history.html#trades"><span>F3</span>BT TRADES</a><a href="history.html#years"><span>F4</span>YEARS</a>
+  <form id="cmd"><input aria-label="Command" placeholder="TYPE: LIVE · HIST · TRADES" autocomplete="off"><button>&lt;GO&gt;</button></form></nav>
+<div class="tape"><div id="tape">LOADING BACKTEST…</div></div>
+<nav class="tabs" id="tabs" aria-label="Sections"><button data-t="summary">1) SUMMARY</button><button data-t="equity">2) EQUITY</button><button data-t="years">3) YEARS</button><button data-t="months">4) MONTHS</button><button data-t="sleeves">5) SLEEVES</button><button data-t="trades">6) TRADES</button><button data-t="risk">7) RISK</button><button data-t="help">8) HELP</button><button data-t="all">9) ALL</button></nav>
+<main>
+  <div class="warn" id="warn">Backtest, not real results: free price data that contains only companies that still exist, so the numbers are optimistic. Compare with the live paper account on the LIVE page.</div>
+
+  <section class="p" data-tab="summary all"><div class="h">Backtest summary <small id="sum-s">—</small></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Return per year</div><div class="v" id="h-cagr">—</div><div class="s" id="h-cagr-s"></div></div>
+      <div class="kpi"><div class="k">$100,000 became</div><div class="v" id="h-end">—</div><div class="s" id="h-end-s"></div></div>
+      <div class="kpi"><div class="k">Sharpe</div><div class="v" id="h-sh">—</div><div class="s" id="h-sh-s"></div></div>
+      <div class="kpi"><div class="k">Worst drop</div><div class="v down" id="h-dd">—</div><div class="s" id="h-dd-s"></div></div>
+      <div class="kpi"><div class="k">Up years</div><div class="v" id="h-up">—</div><div class="s" id="h-up-s"></div></div>
+      <div class="kpi"><div class="k">Best year</div><div class="v up" id="h-by">—</div><div class="s" id="h-by-s"></div></div>
+      <div class="kpi"><div class="k">Worst year</div><div class="v" id="h-wy">—</div><div class="s" id="h-wy-s"></div></div>
+      <div class="kpi"><div class="k">Volatility</div><div class="v" id="h-vol">—</div><div class="s">per year</div></div>
+    </div>
+    <div class="kpis" style="border-top:1px solid var(--line)">
+      <div class="kpi"><div class="k">A trades taken</div><div class="v" id="h-n">—</div><div class="s" id="h-n-s"></div></div>
+      <div class="kpi"><div class="k">Win rate</div><div class="v" id="h-win">—</div><div class="s" id="h-win-s"></div></div>
+      <div class="kpi"><div class="k">Biggest win</div><div class="v up" id="h-bw">—</div><div class="s" id="h-bw-s"></div></div>
+      <div class="kpi"><div class="k">Biggest loss</div><div class="v down" id="h-bl">—</div><div class="s" id="h-bl-s"></div></div>
+      <div class="kpi"><div class="k">Avg win / loss</div><div class="v" id="h-wl" style="font-size:16px">—</div><div class="s" id="h-wl-s"></div></div>
+      <div class="kpi"><div class="k">Profit factor</div><div class="v" id="h-pf">—</div><div class="s">A trades, gross wins ÷ losses</div></div>
+      <div class="kpi"><div class="k">Best day</div><div class="v up" id="h-bd">—</div><div class="s" id="h-bd-s"></div></div>
+      <div class="kpi"><div class="k">Worst day</div><div class="v down" id="h-wd">—</div><div class="s" id="h-wd-s"></div></div>
+    </div></section>
+  <section class="p w8" data-tab="summary equity all"><div class="h">Growth of $100,000 <small>log scale · amber = fund · cyan = S&amp;P 500</small></div><div class="b"><div class="chart tall" id="c-eq"></div></div></section>
+  <section class="p w4" data-tab="summary all"><div class="h">Fund vs S&amp;P 500 by period</div><div class="scroll"><table id="t-per"></table></div></section>
+
+  <section class="p w8" data-tab="equity risk all"><div class="h">Drawdown from peak</div><div class="b"><div class="chart" id="c-dd"></div></div></section>
+  <section class="p w4" data-tab="equity risk all"><div class="h">Worst drawdowns</div><div class="scroll"><table id="t-dds"></table></div></section>
+  <section class="p w6" data-tab="equity all"><div class="h">Rolling 12-month return <small>amber = fund · cyan = S&amp;P 500</small></div><div class="b"><div class="chart" id="c-roll"></div></div></section>
+  <section class="p w6" data-tab="equity risk all"><div class="h">Rolling 12-month Sharpe</div><div class="b"><div class="chart" id="c-rsh"></div></div></section>
+
+  <section class="p w8" data-tab="years summary all"><div class="h">Return by year <small>tooltip shows the S&amp;P 500</small></div><div class="b"><div class="chart tall" id="c-yr"></div></div></section>
+  <section class="p w4" data-tab="years all"><div class="h">Year by year</div><div class="scroll" style="max-height:300px"><table id="t-yr"></table></div></section>
+  <section class="p" data-tab="years all"><div class="h">Fund minus S&amp;P 500 by year</div><div class="b"><div class="chart" id="c-ex"></div></div></section>
+
+  <section class="p" data-tab="months all"><div class="h">Monthly returns <small>green = up · red = down · last column = year</small></div><div class="scroll" style="max-height:none"><table class="mheat" id="t-mo"></table></div></section>
+  <section class="p w6" data-tab="months all"><div class="h">Average return by calendar month</div><div class="b"><div class="chart" id="c-moavg"></div></div></section>
+  <section class="p w6" data-tab="months risk all"><div class="h">Distribution of monthly returns</div><div class="b"><div class="chart" id="c-mohist"></div></div></section>
+
+  <section class="p w5" data-tab="sleeves all"><div class="h">Total contribution by sleeve <small>sum of daily returns, all years</small></div><div class="b"><div class="chart tall" id="c-sl"></div></div></section>
+  <section class="p w7" data-tab="sleeves all"><div class="h">Contribution by sleeve and year</div><div class="scroll"><table class="mheat" id="t-sl"></table></div></section>
+  <section class="p w6" data-tab="sleeves all"><div class="h">Average weight by sleeve</div><div class="b"><div class="chart" id="c-slw"></div></div></section>
+  <section class="p w6" data-tab="sleeves help all"><div class="h">What the sleeves are</div><div class="scroll"><table id="t-sldef"></table></div></section>
+
+  <section class="p" data-tab="trades all"><div class="h">System A trades — US dip buyer <small id="tr-s"></small></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Trades</div><div class="v" id="a-n">—</div><div class="s" id="a-n-s"></div></div>
+      <div class="kpi"><div class="k">Win rate</div><div class="v" id="a-win">—</div><div class="s" id="a-win-s"></div></div>
+      <div class="kpi"><div class="k">Average trade</div><div class="v" id="a-avg">—</div><div class="s" id="a-avg-s"></div></div>
+      <div class="kpi"><div class="k">Total P&amp;L (approx)</div><div class="v" id="a-pl">—</div><div class="s">on the $100,000 account</div></div>
+      <div class="kpi"><div class="k">Longest streaks</div><div class="v" id="a-st" style="font-size:16px">—</div><div class="s">wins / losses in a row</div></div>
+      <div class="kpi"><div class="k">Avg days held</div><div class="v" id="a-d">—</div><div class="s" id="a-d-s"></div></div>
+    </div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">Top 15 wins</div><div class="scroll"><table id="t-bw"></table></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">Top 15 losses</div><div class="scroll"><table id="t-bl"></table></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">Trade return distribution</div><div class="b"><div class="chart" id="c-trh"></div></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">Win rate and average trade by year</div><div class="b"><div class="chart" id="c-try"></div></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">By year</div><div class="scroll"><table id="t-try"></table></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">By sector</div><div class="scroll"><table id="t-trs"></table></div></section>
+  <section class="p" data-tab="trades all"><div class="h">Trade blotter <small id="bl-s"></small></div>
+    <div class="filters"><label>Year <select id="f-year"></select></label><label>Ticker <input id="f-tk" placeholder="e.g. AAPL" size="8"></label>
+      <label>Result <select id="f-res"><option value="">all</option><option value="w">wins</option><option value="l">losses</option></select></label></div>
+    <div class="scroll" style="max-height:560px"><table id="t-bl2"></table></div></section>
+
+  <section class="p w6" data-tab="risk all"><div class="h">Daily return distribution</div><div class="b"><div class="chart" id="c-dh"></div></div></section>
+  <section class="p w6" data-tab="risk all"><div class="h">Rolling 3-month volatility</div><div class="b"><div class="chart" id="c-rv"></div></div></section>
+  <section class="p w6" data-tab="risk all"><div class="h">10 worst days</div><div class="scroll"><table id="t-wd"></table></div></section>
+  <section class="p w6" data-tab="risk all"><div class="h">10 best days</div><div class="scroll"><table id="t-bd"></table></div></section>
+
+  <section class="p help" data-tab="help all"><div class="h">How to read this page</div><div class="b">
+    <p><b>What it is.</b> The frozen fund's rules (FROZEN_SYSTEM.md) replayed on 2000 → now with the same costs the paper account uses. 2000–2012 is the design period the rules were picked on; 2013–now is the check period.</p>
+    <p><b>Why it is optimistic.</b> The free price data holds only companies that still exist, so stocks that went bust are missing; and the rules were chosen after many trials (see TRIALS.md). Expect live results nearer the check period, minus that bias.</p>
+    <p><b>Trades.</b> Only System A (the US dip buyer) is listed trade by trade; it is the stock sleeve the others size around. Its dollar P&amp;L is approximate: equity at entry × A's weight that day × a 5% slot × the trade's return.</p>
+    <p><b>Keys.</b> 1–9 switch tabs; F1 live page, F2 history; type LIVE, HIST, TRADES or YEARS in the command line and press &lt;GO&gt;.</p></div></section>
+
+  <div class="foot">Data: history/ (export_history.py, run on GitHub). Backtest only — paper trading results are on the LIVE page.</div>
+</main>
+<script src="terminal.js"></script>
+<script>
+startClock();
+const SLEEVES = {A: 'US dip buyer: oversold stocks in up-trends', B: 'trend: S&P 500 + Nasdaq futures when the market is up over 12 months', C: 'crash shorts: short overbought stocks in crash regimes',
+  H: 'hedge: short S&P futures against A', T: 'safe haven: long Treasuries + gold', M: 'multi-asset trend: 10 markets, monthly', TOM: 'turn of the month: long S&P around month-end',
+  AI: 'A abroad: dip buying in 11 foreign markets', FOMC: 'Fed drift: long S&P around Fed decisions', CS: 'crash sectors: short weakest sectors in crashes'};
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const heatBg = (v, scale = 0.05) => { if (!isFinite(v)) return '#111'; const a = Math.min(Math.abs(v) / scale, 1); return v >= 0 ? `rgba(0,226,91,${0.2 + 0.8 * a})` : `rgba(255,59,59,${0.2 + 0.8 * a})`; };
+let H = null;
+
+function roll(arr, n, f) { const out = []; for (let i = n - 1; i < arr.length; i++) out.push([i, f(arr.slice(i - n + 1, i + 1))]); return out; }
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+function hist(vals, lo, hi, step) { const b = []; for (let x = lo; x < hi - 1e-12; x += step) b.push({lo: x, n: 0}); vals.forEach((v) => { const i = Math.min(Math.max(Math.floor((v - lo) / step), 0), b.length - 1); b[i].n++; }); return b; }
+
+function render() {
+  if (!H) return;
+  const {D, T, S} = H;
+  const all = S.periods['All years'], yrs = S.yearly;
+  /* summary */
+  $('sum-s').textContent = `${all.start} → ${all.end} · ${all.days.toLocaleString()} trading days`;
+  set('h-cagr', pct(all.ret, 1), undefined, all.ret); set('h-cagr-s', `S&P 500 ${pct(S.spy_periods['All years'].ret, 1)} per year`);
+  const end = D[D.length - 1].equity; set('h-end', usd(end, 0)); set('h-end-s', `S&P 500: ${usd(100000 * D.reduce((p, d) => p * (1 + d.spy), 1), 0)}`);
+  set('h-sh', all.sharpe.toFixed(2)); set('h-sh-s', `S&P 500 ${S.spy_periods['All years'].sharpe.toFixed(2)}`);
+  set('h-dd', pct(all.worst_drop, 1)); set('h-dd-s', `S&P 500 ${pct(S.spy_periods['All years'].worst_drop, 1)}`);
+  const up = yrs.filter((y) => y.fund > 0).length; set('h-up', `${up} / ${yrs.length}`); set('h-up-s', `beat the S&P 500 in ${yrs.filter((y) => y.fund > y.spy).length}`);
+  const by = yrs.reduce((a, y) => (y.fund > a.fund ? y : a)), wy = yrs.reduce((a, y) => (y.fund < a.fund ? y : a));
+  set('h-by', pct(by.fund, 1)); set('h-by-s', `${by.year} · S&P ${pct(by.spy, 1)}`); set('h-wy', pct(wy.fund, 1), undefined, wy.fund); set('h-wy-s', `${wy.year} · S&P ${pct(wy.spy, 1)}`);
+  set('h-vol', pct(all.vol, 1).replace('+', ''));
+  const W = T.filter((t) => t.ret > 0), L = T.filter((t) => t.ret <= 0);
+  set('h-n', T.length.toLocaleString()); set('h-n-s', `${(T.length / yrs.length).toFixed(0)} per year`);
+  set('h-win', (W.length / T.length * 100).toFixed(1) + '%'); set('h-win-s', `${W.length.toLocaleString()} wins · ${L.length.toLocaleString()} losses`);
+  const bw = T.reduce((a, t) => (t.ret > a.ret ? t : a)), bl = T.reduce((a, t) => (t.ret < a.ret ? t : a));
+  set('h-bw', pct(bw.ret, 1)); set('h-bw-s', `${bw.ticker} · ${bw.entry} · ${susd(bw.pnl_usd, 0)}`);
+  set('h-bl', pct(bl.ret, 1)); set('h-bl-s', `${bl.ticker} · ${bl.entry} · ${susd(bl.pnl_usd, 0)}`);
+  set('h-wl', `${pct(mean(W.map((t) => t.ret)), 1)} / ${pct(mean(L.map((t) => t.ret)), 1)}`); set('h-wl-s', `${susd(mean(W.map((t) => t.pnl_usd).filter(isFinite)), 0)} / ${susd(mean(L.map((t) => t.pnl_usd).filter(isFinite)), 0)}`);
+  const gw = W.reduce((s, t) => s + (isFinite(t.pnl_usd) ? t.pnl_usd : 0), 0), gl = -L.reduce((s, t) => s + (isFinite(t.pnl_usd) ? t.pnl_usd : 0), 0);
+  set('h-pf', gl > 0 ? (gw / gl).toFixed(2) : '—');
+  const bd = D.reduce((a, d) => (d.ret > a.ret ? d : a)), wd = D.reduce((a, d) => (d.ret < a.ret ? d : a));
+  set('h-bd', pct(bd.ret)); set('h-bd-s', bd.date); set('h-wd', pct(wd.ret)); set('h-wd-s', wd.date);
+  const perRows = Object.keys(S.periods).map((k) => ({period: k, f: S.periods[k], s: S.spy_periods[k]}));
+  table($('t-per'), perRows, [['period', 'Period'], [(r) => r.f.ret, 'Fund/yr', 1, (v) => ({text: pct(v, 1), cls: cls(v)})], [(r) => r.s.ret, 'S&P/yr', 1, (v) => ({text: pct(v, 1), cls: cls(v)})],
+    [(r) => r.f.sharpe, 'Sharpe', 1, (v) => v.toFixed(2)], [(r) => r.s.sharpe, 'S&P', 1, (v) => v.toFixed(2)], [(r) => r.f.worst_drop, 'Worst drop', 1, (v) => ({text: pct(v, 1), cls: 'down'})]], '—',
+    (r) => (r.f.ret > r.s.ret ? 'win' : 'loss'));
+
+  /* tape */
+  const tp = $('tape'); tp.replaceChildren();
+  const tape = [['RETURN/YR', pct(all.ret, 1), all.ret], ['SHARPE', all.sharpe.toFixed(2)], ['WORST DROP', pct(all.worst_drop, 1), -1], ['UP YEARS', `${up}/${yrs.length}`],
+    ...Object.entries(S.periods).slice(0, 2).map(([k, v]) => [k.toUpperCase(), `${pct(v.ret, 1)}/yr · Sharpe ${v.sharpe.toFixed(2)}`, v.ret]),
+    ['A TRADES', T.length.toLocaleString()], ['WIN RATE', (W.length / T.length * 100).toFixed(1) + '%'], ['BIGGEST WIN', `${bw.ticker} ${pct(bw.ret, 1)}`, 1], ['BIGGEST LOSS', `${bl.ticker} ${pct(bl.ret, 1)}`, -1],
+    ...yrs.slice(-6).map((y) => [String(y.year), pct(y.fund, 1), y.fund])];
+  for (let k = 0; k < 2; k++) tape.forEach(([a, b, v]) => { const s = document.createElement('span'), bb = document.createElement('b'), val = document.createElement('span'); bb.textContent = a; val.textContent = b; val.style.margin = 0; if (v !== undefined) val.className = cls(v); s.append(bb, val); tp.appendChild(s); });
+
+  /* equity, drawdown, rolling */
+  const step = Math.max(1, Math.floor(D.length / 1500));
+  const thin = D.filter((d, i) => i % step === 0 || i === D.length - 1);
+  let spyEq = 100000; const spyCurve = D.map((d) => (spyEq *= 1 + d.spy));
+  const pts = thin.map((d) => ({x: d.t, label: d.date, v: Math.log10(d.equity)}));
+  const spts = thin.map((d) => ({x: d.t, label: d.date, v: Math.log10(spyCurve[D.indexOf(d)])}));
+  lineChart($('c-eq'), [{pts, color: C('--amber')}, {pts: spts, color: C('--cyan')}], {fmt: (v) => usd(10 ** v, 0), ref: 5, label: 'Growth of $100,000, log scale',
+    tipFmt: (p) => { const i = D.findIndex((d) => d.date === p.label); return `${p.label}  fund ${usd(D[i].equity, 0)} · S&P ${usd(spyCurve[i], 0)}`; }});
+  let pk = 0; const ddAll = D.map((d) => { pk = Math.max(pk, d.equity); return d.equity / pk - 1; });
+  lineChart($('c-dd'), [{pts: thin.map((d) => ({x: d.t, label: d.date, v: ddAll[D.indexOf(d)]})), color: C('--down'), area: 0}], {fmt: (v) => pct(v, 0), hi: 0, label: 'Drawdown'});
+  const dds = []; let start = 0, trough = 0; pk = D[0].equity; let pkI = 0;
+  D.forEach((d, i) => { if (d.equity >= pk) { if (trough < -0.05) dds.push({from: D[pkI].date, low: D[start].date, to: d.date, depth: trough}); pk = d.equity; pkI = i; trough = 0; } else { const dd = d.equity / pk - 1; if (dd < trough) { trough = dd; start = i; } } });
+  if (trough < -0.05) dds.push({from: D[pkI].date, low: D[start].date, to: 'not yet', depth: trough});
+  table($('t-dds'), dds.sort((a, b) => a.depth - b.depth).slice(0, 10), [['depth', 'Drop', 1, (v) => ({text: pct(v, 1), cls: 'down'})], ['from', 'Peak'], ['low', 'Bottom'], ['to', 'Recovered']], '—');
+  const R = D.map((d) => d.ret), SR = D.map((d) => d.spy);
+  const r12 = roll(R, 252, (a) => a.reduce((p, x) => p * (1 + x), 1) - 1).filter((_, k) => k % step === 0);
+  const s12 = roll(SR, 252, (a) => a.reduce((p, x) => p * (1 + x), 1) - 1).filter((_, k) => k % step === 0);
+  lineChart($('c-roll'), [{pts: r12.map(([i, v]) => ({x: D[i].t, label: D[i].date, v})), color: C('--amber')}, {pts: s12.map(([i, v]) => ({x: D[i].t, label: D[i].date, v})), color: C('--cyan')}], {fmt: (v) => pct(v, 0), ref: 0, label: 'Rolling 12-month return'});
+  const rf = D.map((d) => d.rf || 0);
+  const rsh = roll(R.map((r, i) => r - rf[i]), 252, (a) => mean(a) / sd(a) * Math.sqrt(252)).filter((_, k) => k % step === 0);
+  lineChart($('c-rsh'), [{pts: rsh.map(([i, v]) => ({x: D[i].t, label: D[i].date, v})), color: C('--yellow')}], {fmt: (v) => v.toFixed(1), ref: 0, label: 'Rolling Sharpe'});
+
+  /* years */
+  barChart($('c-yr'), yrs.map((y) => ({label: String(y.year), v: y.fund, tip: `${y.year}  fund ${pct(y.fund, 1)} · S&P ${pct(y.spy, 1)}`})), {fmt: (v) => pct(v, 0), label: 'Return by year'});
+  barChart($('c-ex'), yrs.map((y) => ({label: String(y.year), v: y.fund - y.spy, tip: `${y.year}  fund − S&P = ${pct(y.fund - y.spy, 1)}`})), {fmt: (v) => pct(v, 0), label: 'Fund minus S&P'});
+  table($('t-yr'), yrs.slice().reverse(), [['year', 'Year'], ['fund', 'Fund', 1, (v) => ({text: pct(v, 1), cls: cls(v)})], ['spy', 'S&P 500', 1, (v) => ({text: pct(v, 1), cls: cls(v)})],
+    [(y) => y.fund - y.spy, 'Diff', 1, (v) => ({text: pct(v, 1), cls: cls(v)})]], '—', (y) => (y.fund > 0 ? 'win' : 'loss'));
+
+  /* months heat map */
+  const mt = $('t-mo'); mt.replaceChildren();
+  const hr = mt.appendChild(document.createElement('thead')).appendChild(document.createElement('tr'));
+  ['Year', ...MONTHS, 'Year'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; th.className = 'n'; hr.appendChild(th); });
+  const tb = mt.appendChild(document.createElement('tbody'));
+  yrs.slice().reverse().forEach((y) => {
+    const tr = tb.appendChild(document.createElement('tr')); const c0 = tr.appendChild(document.createElement('td')); c0.textContent = y.year; c0.className = 'y';
+    for (let m = 1; m <= 12; m++) { const v = (S.monthly.find((x) => x.year === y.year && x.month === m) || {}).ret; const td = tr.appendChild(document.createElement('td')); td.textContent = isFinite(v) ? (v * 100).toFixed(1) : ''; td.style.background = heatBg(v); td.title = `${MONTHS[m - 1]} ${y.year}: ${pct(v)}`; }
+    const tt = tr.appendChild(document.createElement('td')); tt.textContent = (y.fund * 100).toFixed(1); tt.className = 't ' + cls(y.fund);
+  });
+  barChart($('c-moavg'), MONTHS.map((m, i) => { const v = S.monthly.filter((x) => x.month === i + 1).map((x) => x.ret); return {label: m, v: mean(v), tip: `${m}: average ${pct(mean(v))}, up ${v.filter((x) => x > 0).length} of ${v.length}`}; }), {fmt: (v) => pct(v, 1), label: 'Average by month'});
+  const mh = hist(S.monthly.map((x) => x.ret), -0.12, 0.14, 0.01);
+  barChart($('c-mohist'), mh.map((b) => ({label: pct(b.lo, 0), v: b.n, color: b.lo + 0.005 >= 0 ? C('--up') : C('--down'), tip: `${pct(b.lo, 0)} to ${pct(b.lo + 0.01, 0)}: ${b.n} months`})), {fmt: (v) => v.toFixed(0), label: 'Monthly distribution'});
+
+  /* sleeves */
+  const sl = S.sleeves.filter((k) => D.some((d) => d['c_' + k]));
+  const tot = sl.map((k) => ({label: k, v: D.reduce((s, d) => s + (d['c_' + k] || 0), 0)})).sort((a, b) => b.v - a.v);
+  barChart($('c-sl'), tot.map((t) => ({...t, tip: `${t.label}: ${pct(t.v, 0)} in total · ${SLEEVES[t.label] || ''}`})), {fmt: (v) => pct(v, 0), horizontal: true, label: 'Contribution by sleeve'});
+  const st = $('t-sl'); st.replaceChildren();
+  const sh = st.appendChild(document.createElement('thead')).appendChild(document.createElement('tr'));
+  ['Year', ...tot.map((t) => t.label)].forEach((h) => { const th = document.createElement('th'); th.textContent = h; th.className = 'n'; sh.appendChild(th); });
+  const sb = st.appendChild(document.createElement('tbody'));
+  S.sleeve_contrib_yearly.slice().reverse().forEach((r) => { const tr = sb.appendChild(document.createElement('tr')); const c0 = tr.appendChild(document.createElement('td')); c0.textContent = r.year; c0.className = 'y';
+    tot.forEach((t) => { const v = r[t.label]; const td = tr.appendChild(document.createElement('td')); td.textContent = isFinite(v) ? (v * 100).toFixed(1) : ''; td.style.background = heatBg(v, 0.08); td.title = `${t.label} ${r.year}: ${pct(v)}`; }); });
+  barChart($('c-slw'), sl.map((k) => ({label: k, v: mean(D.map((d) => d['w_' + k] || 0)), color: C('--amber')})), {fmt: (v) => v.toFixed(2), horizontal: true, label: 'Average weight'});
+  table($('t-sldef'), tot.map((t) => ({k: t.label, d: SLEEVES[t.label] || '', v: t.v})), [['k', 'Sleeve'], ['d', 'What it does'], ['v', 'Total', 1, (v) => ({text: pct(v, 0), cls: cls(v)})]], '—');
+
+  /* trades */
+  const pnlTot = T.reduce((s, t) => s + (isFinite(t.pnl_usd) ? t.pnl_usd : 0), 0);
+  $('tr-s').textContent = `${T.length.toLocaleString()} trades · ${T[0].entry} → ${T[T.length - 1].exit}`;
+  set('a-n', T.length.toLocaleString()); set('a-n-s', `${(T.length / yrs.length).toFixed(0)} per year`);
+  set('a-win', (W.length / T.length * 100).toFixed(1) + '%'); set('a-win-s', `${W.length.toLocaleString()} / ${L.length.toLocaleString()}`);
+  const avgR = mean(T.map((t) => t.ret)); set('a-avg', pct(avgR), undefined, avgR); set('a-avg-s', `median ${pct(T.map((t) => t.ret).sort((a, b) => a - b)[Math.floor(T.length / 2)])}`);
+  set('a-pl', susd(pnlTot, 0), undefined, pnlTot);
+  let bwS = 0, blS = 0, cw = 0, cl = 0; T.forEach((t) => { if (t.ret > 0) { cw++; cl = 0; } else { cl++; cw = 0; } bwS = Math.max(bwS, cw); blS = Math.max(blS, cl); });
+  set('a-st', `${bwS}W / ${blS}L`); set('a-d', mean(T.map((t) => t.days)).toFixed(1)); set('a-d-s', `wins ${mean(W.map((t) => t.days)).toFixed(1)} · losses ${mean(L.map((t) => t.days)).toFixed(1)}`);
+  const tcols = [['entry', 'Entry'], ['exit', 'Exit'], ['ticker', 'Ticker'], ['sector', 'Sector'], ['rsi', 'RSI(2)', 1, (v) => num(v).toFixed(1)], ['days', 'Days', 1],
+    ['ret', 'Return', 1, (v) => ({text: pct(v), cls: cls(v)})], ['pnl_usd', 'P&L $ (approx)', 1, (v) => ({text: susd(v, 0), cls: cls(v)})]];
+  const rc = (t) => (t.ret > 0 ? 'win' : 'loss');
+  table($('t-bw'), T.slice().sort((a, b) => b.ret - a.ret).slice(0, 15), tcols, '—', rc);
+  table($('t-bl'), T.slice().sort((a, b) => a.ret - b.ret).slice(0, 15), tcols, '—', rc);
+  const th = hist(T.map((t) => t.ret), -0.2, 0.2, 0.01);
+  barChart($('c-trh'), th.map((b) => ({label: pct(b.lo, 0), v: b.n, color: b.lo + 0.005 >= 0 ? C('--up') : C('--down'), tip: `${pct(b.lo, 0)} to ${pct(b.lo + 0.01, 0)}: ${b.n} trades`})), {fmt: (v) => v.toFixed(0), label: 'Trade returns'});
+  const byY = {}; T.forEach((t) => { const y = t.entry.slice(0, 4); const o = byY[y] ||= {year: y, n: 0, w: 0, r: 0, pnl: 0}; o.n++; o.w += t.ret > 0; o.r += t.ret; o.pnl += isFinite(t.pnl_usd) ? t.pnl_usd : 0; });
+  const yRows = Object.values(byY);
+  barChart($('c-try'), yRows.map((o) => ({label: o.year, v: o.r / o.n, tip: `${o.year}: ${o.n} trades · win ${(o.w / o.n * 100).toFixed(0)}% · avg ${pct(o.r / o.n)}`})), {fmt: (v) => pct(v, 1), label: 'Average trade by year'});
+  table($('t-try'), yRows.slice().reverse(), [['year', 'Year'], ['n', 'Trades', 1], [(o) => o.w / o.n, 'Win %', 1, (v) => (v * 100).toFixed(1) + '%'], [(o) => o.r / o.n, 'Avg', 1, (v) => ({text: pct(v), cls: cls(v)})], ['pnl', 'P&L $', 1, (v) => ({text: susd(v, 0), cls: cls(v)})]], '—', (o) => (o.pnl > 0 ? 'win' : 'loss'));
+  const byS = {}; T.forEach((t) => { const o = byS[t.sector] ||= {sector: t.sector, n: 0, w: 0, r: 0, pnl: 0}; o.n++; o.w += t.ret > 0; o.r += t.ret; o.pnl += isFinite(t.pnl_usd) ? t.pnl_usd : 0; });
+  table($('t-trs'), Object.values(byS).sort((a, b) => b.pnl - a.pnl), [['sector', 'Sector'], ['n', 'Trades', 1], [(o) => o.w / o.n, 'Win %', 1, (v) => (v * 100).toFixed(1) + '%'], [(o) => o.r / o.n, 'Avg', 1, (v) => ({text: pct(v), cls: cls(v)})], ['pnl', 'P&L $', 1, (v) => ({text: susd(v, 0), cls: cls(v)})]], '—', (o) => (o.pnl > 0 ? 'win' : 'loss'));
+  blotter();
+
+  /* risk */
+  const dh = hist(R, -0.05, 0.05, 0.0025);
+  barChart($('c-dh'), dh.map((b) => ({label: pct(b.lo, 1), v: b.n, color: b.lo + 0.001 >= 0 ? C('--up') : C('--down'), tip: `${pct(b.lo, 2)} to ${pct(b.lo + 0.0025, 2)}: ${b.n} days`})), {fmt: (v) => v.toFixed(0), label: 'Daily returns'});
+  const rv = roll(R, 63, (a) => sd(a) * Math.sqrt(252)).filter((_, k) => k % step === 0);
+  lineChart($('c-rv'), [{pts: rv.map(([i, v]) => ({x: D[i].t, label: D[i].date, v})), color: C('--yellow'), area: 0}], {fmt: (v) => pct(v, 0), lo: 0, label: 'Rolling volatility'});
+  const dcols = [['date', 'Date'], ['ret', 'Fund', 1, (v) => ({text: pct(v), cls: cls(v)})], ['spy', 'S&P 500', 1, (v) => ({text: pct(v), cls: cls(v)})], ['equity', 'Equity', 1, (v) => usd(v, 0)]];
+  table($('t-wd'), D.slice().sort((a, b) => a.ret - b.ret).slice(0, 10), dcols, '—', () => 'loss');
+  table($('t-bd'), D.slice().sort((a, b) => b.ret - a.ret).slice(0, 10), dcols, '—', () => 'win');
+}
+
+function blotter() {
+  const {T} = H, y = $('f-year').value, tk = $('f-tk').value.trim().toUpperCase(), r = $('f-res').value;
+  const rows = T.filter((t) => (!y || t.entry.startsWith(y)) && (!tk || t.ticker.includes(tk)) && (!r || (r === 'w' ? t.ret > 0 : t.ret <= 0))).slice().reverse();
+  $('bl-s').textContent = `${rows.length.toLocaleString()} trades shown${rows.length > 600 ? ' (latest 600)' : ''}`;
+  const tag = (t) => { const s = document.createElement('span'); s.className = 'tag ' + (t.ret > 0 ? 'w' : 'l'); s.textContent = t.ret > 0 ? 'WIN' : 'LOSS'; return s; };
+  table($('t-bl2'), rows.slice(0, 600), [[(t) => t, 'W/L', 0, (t) => tag(t)], ['signal', 'Signal'], ['entry', 'Entry'], ['exit', 'Exit'], ['ticker', 'Ticker'], ['sector', 'Sector'],
+    ['rsi', 'RSI(2)', 1, (v) => num(v).toFixed(1)], ['days', 'Days', 1], ['ret', 'Return', 1, (v) => ({text: pct(v), cls: cls(v)})], ['pnl_usd', 'P&L $ (approx)', 1, (v) => ({text: susd(v, 0), cls: cls(v)})]],
+    'No trades match.', (t) => (t.ret > 0 ? 'win' : 'loss'));
+}
+
+(async () => {
+  const [d, t, sTxt] = await Promise.all([load('history/daily.csv'), load('history/trades_A.csv'), getText('history/summary.json')]);
+  let S = null; try { S = JSON.parse(sTxt); } catch (e) {}
+  if (!d.length || !S) { $('warn').textContent = 'The backtest export is not here yet: it is produced by export_history.py on GitHub (Actions → Research trial).'; setupTabs(); return; }
+  const D = d.map((r) => { const o = {date: r.date, t: Date.parse(r.date + 'T00:00:00Z')}; for (const k in r) if (k !== 'date') o[k] = num(r[k]); o.spy = isFinite(o.spy) ? o.spy : 0; return o; });
+  const T = t.map((r) => ({...r, ret: num(r.ret), rsi: num(r.rsi), days: num(r.days), pnl_usd: num(r.pnl_usd)})).filter((x) => isFinite(x.ret));
+  H = {D, T, S};
+  const ys = [...new Set(T.map((x) => x.entry.slice(0, 4)))].sort().reverse();
+  $('f-year').replaceChildren(new Option('all', ''), ...ys.map((y) => new Option(y, y)));
+  ['f-year', 'f-tk', 'f-res'].forEach((id) => $(id).addEventListener('input', blotter));
+  setupTabs(render);
+})();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+</script>
+</body>
+</html>
