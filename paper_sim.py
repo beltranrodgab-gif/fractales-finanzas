@@ -17,7 +17,7 @@ Foreign stocks are sized in dollars at the entry exchange rate and treated as cu
 Then it runs paper_daily.py, which reads the updated account and writes tomorrow's orders and report.
 
 Files (all created automatically): positions.csv, futures.csv, equity.csv,
-logs/fills.csv (every execution), logs/trades.csv (closed trades), logs/orders_log.csv (filled or not),
+logs/fills.csv (every execution), logs/trades.csv (closed trades; pnl = $ after slippage and exit commission), logs/orders_log.csv (filled or not),
 logs/ucits.csv (trend-sleeve ETF holdings).
 """
 import os, sys, argparse, subprocess, numpy as np, pandas as pd
@@ -131,7 +131,8 @@ def settle():
             pnl += sd * sh * (px - float(p.last_px)) * fx; c = commission(sh, px, fx); costs += c
             fills.append(dict(date=d.date(), system=p.system, ticker=p.ticker, action="exit at open", shares=sh, price=round(px, 4), cost=round(c, 2), reason=r.note))
             trades.append(dict(system=p.system, ticker=p.ticker, entry_date=p.entry_date, entry=p.entry_price, exit_date=d.date(),
-                               exit=round(px, 4), ret=round(sd * (px / float(p.entry_price) - 1), 5), reason="rule exit"))
+                               exit=round(px, 4), ret=round(sd * (px / float(p.entry_price) - 1), 5), reason="rule exit",
+                               shares=sh, pnl=round(sd * sh * (px - float(p.entry_price)) * fx - c, 2)))
             pos = pos.drop(k[0])
         # ---- futures: change contracts at the open, P&L on yesterday's holding close-to-close
         have = dict(zip(fut.contract, fut.qty.astype(int))) if len(fut) else {}
@@ -185,7 +186,8 @@ def settle():
                 pnl += sd * sh * (px - float(p.last_px)) * fx; c = commission(sh, px, fx); costs += c
                 fills.append(dict(date=d.date(), system=p.system, ticker=p.ticker, action="stop", shares=sh, price=round(px, 4), cost=round(c, 2), reason="stop hit"))
                 trades.append(dict(system=p.system, ticker=p.ticker, entry_date=p.entry_date, entry=p.entry_price, exit_date=d.date(),
-                                   exit=round(px, 4), ret=round(sd * (px / float(p.entry_price) - 1), 5), reason="stop"))
+                                   exit=round(px, 4), ret=round(sd * (px / float(p.entry_price) - 1), 5), reason="stop",
+                                   shares=sh, pnl=round(sd * sh * (px - float(p.entry_price)) * fx - c, 2)))
                 drop.append(k)
             else:
                 pnl += sd * sh * (float(b.Close) - float(p.last_px)) * fx
