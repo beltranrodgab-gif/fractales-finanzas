@@ -61,6 +61,14 @@ def awareness_features(feats, comp, vixz):
         feats[f"aw_x_{k}"] = (c * feats[k]).astype(np.float32)
     return feats
 
+def awareness_columns(col, comp, vixz, rt):
+    """awareness_features evaluated only at candidate rows rt. col(k): feature k at the candidates."""
+    c = np.nan_to_num(comp, nan=0.0)[rt]
+    out = {"aw_comp": c.astype(np.float32), "aw_vixz": np.nan_to_num(vixz, nan=0.0)[rt].astype(np.float32)}
+    for k in AW_INTERACT:
+        out[f"aw_x_{k}"] = (c * col(k)).astype(np.float32)
+    return out
+
 def load_awareness(dates, spy_close):
     """Composite stress z, VIX past-only z and the protection switch on `dates`, each lagged one extra day
     (the awareness inputs already include their publication delays). Needs network (Yahoo, FRED, EPU, GPR)."""

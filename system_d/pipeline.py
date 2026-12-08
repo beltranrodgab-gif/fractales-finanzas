@@ -14,13 +14,24 @@ from .patterns import pattern_vectors, PatternBook
 from .ev import WinLossModel, round_trip_cost, expected_values
 from .backtest import run_backtest
 from .pca import residuals, residual_features, idio_share, market_mode_filter
-from .neutral import market_return, yearly_betas, hedged, relative, awareness_features, AW_FEATS
+from .neutral import market_return, yearly_betas, hedged, relative, awareness_columns, AW_FEATS
 
 PCA_FEATS = ["res1z", "res5z", "res20z", "s_score", "idio"]
 BASE = ["hurst", "regime", "trend_sig", "revert_sig", "ret1z", "ret5z", "ret20z", "dist20z", "leadlag", "mkt_corr", "logvol", "logdv"]
 
 def _shift(a, k=1):
     out = np.full_like(a, np.nan); out[k:] = a[:-k]; return out
+
+def feature_matrix(make, FEATS, rt, ri, aw=None):
+    """Candidate-row feature matrix (float32). make: name -> function returning the (T x N) array;
+    aw: (comp, vixz) daily arrays for the awareness columns. Equal to stacking the full arrays, then indexing."""
+    cache = {}
+    def col(k):
+        if k not in cache:
+            cache[k] = make[k]()[rt, ri]
+        return cache[k]
+    extra = awareness_columns(col, aw[0], aw[1], rt) if aw is not None else {}
+    return np.column_stack([extra[k] if k in extra else col(k) for k in FEATS]).astype(np.float32)
 
 def run(C, DV, cfg, log=print, label="real", aw=None, P=None):
     """aw: DataFrame (comp, vixz, protect) on C's dates, already lagged — needed when cfg awareness is on.
@@ -73,17 +84,18 @@ def run(C, DV, cfg, log=print, label="real", aw=None, P=None):
     say("lead-lag + correlation done")
 
     sq = lambda k: vol20 * np.sqrt(k)
-    feats = {"hurst": Hst, "regime": reg.astype(float),
-             "ret1z": Rv / vol20, "ret5z": lc.diff(5).values / sq(5), "ret20z": lc.diff(20).values / sq(20),
-             "dist20z": (lc - lc.rolling(20).mean()).values / vol20, "leadlag": LL, "mkt_corr": MC,
-             "logvol": np.log(vol20), "logdv": np.log(np.maximum(DV.values, 1.0))}
-    feats["trend_sig"] = np.where(reg == 1, feats["ret20z"], 0.0)
-    feats["revert_sig"] = np.where(reg == -1, -feats["ret5z"], 0.0)
+    ret5z = lambda: lc.diff(5).values / sq(5)
+    ret20z = lambda: lc.diff(20).values / sq(20)
+    make = {"hurst": lambda: Hst, "regime": lambda: reg.astype(float),
+            "ret1z": lambda: Rv / vol20, "ret5z": ret5z, "ret20z": ret20z,
+            "dist20z": lambda: (lc - lc.rolling(20).mean()).values / vol20, "leadlag": lambda: LL, "mkt_corr": lambda: MC,
+            "logvol": lambda: np.log(vol20), "logdv": lambda: np.log(np.maximum(DV.values, 1.0)),
+            "trend_sig": lambda: np.where(reg == 1, ret20z(), 0.0),
+            "revert_sig": lambda: np.where(reg == -1, -ret5z(), 0.0)}
     FEATS = BASE + (PCA_FEATS if PCA else [])
     if PCA:
-        feats.update(RFE)
+        make.update({k: (lambda v=v: v) for k, v in RFE.items()})
     if AWR:
-        feats = awareness_features(feats, aw["comp"].values, aw["vixz"].values)
         FEATS = FEATS + AW_FEATS
     T_MIN = 260
     mask = uni & (reg != 0) & np.isfinite(Hst) & np.isfinite(vol20) & np.isfinite(vol60) & (vol20 > 0)
@@ -91,8 +103,8 @@ def run(C, DV, cfg, log=print, label="real", aw=None, P=None):
         mask &= np.isfinite(E)                                               # only stocks that can be hedged
     mask[:T_MIN] = False; mask[T - 2:] = False
     rt, ri = np.nonzero(mask)
-    X0 = np.column_stack([feats[k][rt, ri] for k in FEATS]).astype(np.float32)
-    del feats
+    # build one (T x N) feature at a time and keep only the candidate stock-days: same numbers, far less memory
+    X0 = feature_matrix(make, FEATS, rt, ri, (aw["comp"].values, aw["vixz"].values) if AWR else None)
     ryear = years[rt]; sigma = vol20[rt, ri]; dv = DV.values[rt, ri]
     cost_rt = round_trip_cost(dv, costs)
     if PCA:

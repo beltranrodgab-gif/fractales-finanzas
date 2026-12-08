@@ -73,3 +73,18 @@ def test_beats_control_needs_both_ci_and_sharpe():
     assert ok.passed.all()
     worse_sharpe = beats_control(_trades(0.01), rep(0.2), _trades(0.0, seed=1), rep(1.0), per)
     assert not worse_sharpe.passed.any()
+
+def test_feature_matrix_matches_full_arrays():
+    """The memory-light builder (row 67) gives exactly the old full-array result."""
+    from system_d.pipeline import feature_matrix
+    rng = np.random.default_rng(0); T, N = 40, 7
+    base = {k: rng.normal(size=(T, N)) for k in ["ret1z", "ret5z", "ret20z", "dist20z", "trend_sig", "revert_sig",
+                                                   "leadlag", "mkt_corr", "logvol", "hurst"]}
+    base["ret5z"][3, 2] = np.nan
+    comp = rng.normal(size=T); comp[:4] = np.nan; vixz = rng.normal(size=T); vixz[7] = np.nan
+    FEATS = list(base) + AW_FEATS
+    full = awareness_features({k: v.copy() for k, v in base.items()}, comp, vixz)
+    rt, ri = np.nonzero(rng.random((T, N)) > 0.4)
+    old = np.column_stack([full[k][rt, ri] for k in FEATS]).astype(np.float32)
+    new = feature_matrix({k: (lambda v=v: v) for k, v in base.items()}, FEATS, rt, ri, (comp, vixz))
+    assert np.array_equal(old, new, equal_nan=True)
