@@ -1,0 +1,118 @@
+[    16s] clean (1): dropped 7 exchange test symbols
+[    16s] clean (2): 175,811 impossible prices
+[    17s] clean (3) pass 1: 275 spike-and-revert days
+[    18s] clean (3) pass 2: 0 spike-and-revert days
+[    19s] clean (4): 280 remaining one-day moves beyond x10 / /10 made gaps
+[    20s] clean (5): 176,366 bad prices removed; dollar volume unknown on 210,713 stock-days
+[    20s] 6,854 stocks × 7,277 days
+[    20s] awareness loaded: composite z available on 93% of days, protection 1.7%
+[    33s] [real    12s] hurst + markov done
+[    81s] [real    60s] market hedge done: median beta 0.89, stock-days with a beta 46%
+[    81s] [real    60s] awareness: protection on 1.7% of days
+[    81s] [real    60s] lead-lag + correlation done
+[    91s] [real    71s] 5,368,607 candidate stock-days (liquid, not random by Hurst)
+[   120s] [real   100s] patterns done
+[   158s] [real   138s] model h=1 done
+[   196s] [real   176s] model h=3 done
+[   239s] [real   218s] model h=5 done
+[   282s] [real   262s] model h=10 done
+[   330s] [real   309s] model h=20 done
+[   330s] [real   310s] horizon by year: {2003: 5, 2004: 5, 2005: 5, 2006: 20, 2007: 20, 2008: 20, 2009: 20, 2010: 10, 2011: 10, 2012: 10, 2013: 20, 2014: 20, 2015: 20, 2016: 20, 2017: 20, 2018: 20, 2019: 20, 2020: 20, 2021: 20, 2022: 20, 2023: 20, 2024: 20, 2025: 20, 2026: 20}
+[   357s] [real   337s] backtest chosen: 3,777 trades
+[   359s] [real   338s] backtest fixed h=1: 27 trades
+[   378s] [real   358s] backtest fixed h=3: 3,140 trades
+[   400s] [real   380s] backtest fixed h=5: 5,375 trades
+[   422s] [real   402s] backtest fixed h=10: 4,765 trades
+[   448s] [real   428s] backtest fixed h=20: 2,960 trades
+[   461s] [control: shuffled in time    11s] hurst + markov done
+[   504s] [control: shuffled in time    53s] market hedge done: median beta 0.32, stock-days with a beta 46%
+[   504s] [control: shuffled in time    53s] awareness: protection on 1.7% of days
+[   504s] [control: shuffled in time    53s] lead-lag + correlation done
+[   515s] [control: shuffled in time    65s] 5,014,310 candidate stock-days (liquid, not random by Hurst)
+[   545s] [control: shuffled in time    94s] patterns done
+[   575s] [control: shuffled in time   125s] model h=1 done
+[   609s] [control: shuffled in time   159s] model h=3 done
+[   643s] [control: shuffled in time   193s] model h=5 done
+[   680s] [control: shuffled in time   230s] model h=10 done
+[   717s] [control: shuffled in time   267s] model h=20 done
+[   718s] [control: shuffled in time   268s] horizon by year: {2003: 5, 2004: 5, 2005: 5, 2006: 20, 2007: 20, 2008: 20, 2009: 20, 2010: 20, 2011: 20, 2012: 20, 2013: 20, 2014: 20, 2015: 20, 2016: 20, 2017: 20, 2018: 20, 2019: 20, 2020: 20, 2021: 20, 2022: 20, 2023: 20, 2024: 20, 2025: 20, 2026: 20}
+[   746s] [control: shuffled in time   296s] backtest chosen: 2,188 trades
+[   747s] [control: shuffled in time   297s] backtest fixed h=1: 0 trades
+[   749s] [control: shuffled in time   299s] backtest fixed h=3: 17 trades
+[   767s] [control: shuffled in time   317s] backtest fixed h=5: 1,953 trades
+[   795s] [control: shuffled in time   345s] backtest fixed h=10: 3,055 trades
+[   823s] [control: shuffled in time   372s] backtest fixed h=20: 2,290 trades
+[   834s] [control: shifted between stocks    10s] hurst + markov done
+[   876s] [control: shifted between stocks    52s] market hedge done: median beta 0.26, stock-days with a beta 46%
+[   876s] [control: shifted between stocks    52s] awareness: protection on 1.7% of days
+[   876s] [control: shifted between stocks    52s] lead-lag + correlation done
+[   886s] [control: shifted between stocks    62s] 5,474,968 candidate stock-days (liquid, not random by Hurst)
+[   918s] [control: shifted between stocks    93s] patterns done
+[   954s] [control: shifted between stocks   130s] model h=1 done
+[   991s] [control: shifted between stocks   167s] model h=3 done
+[  1030s] [control: shifted between stocks   206s] model h=5 done
+[  1071s] [control: shifted between stocks   247s] model h=10 done
+[  1112s] [control: shifted between stocks   287s] model h=20 done
+[  1112s] [control: shifted between stocks   288s] horizon by year: {2003: 5, 2004: 5, 2005: 5, 2006: 20, 2007: 20, 2008: 20, 2009: 20, 2010: 20, 2011: 20, 2012: 20, 2013: 20, 2014: 20, 2015: 20, 2016: 20, 2017: 20, 2018: 20, 2019: 20, 2020: 20, 2021: 20, 2022: 20, 2023: 20, 2024: 20, 2025: 20, 2026: 20}
+[  1139s] [control: shifted between stocks   315s] backtest chosen: 3,549 trades
+[  1140s] [control: shifted between stocks   316s] backtest fixed h=1: 0 trades
+[  1160s] [control: shifted between stocks   336s] backtest fixed h=3: 1,500 trades
+[  1181s] [control: shifted between stocks   357s] backtest fixed h=5: 3,128 trades
+[  1205s] [control: shifted between stocks   381s] backtest fixed h=10: 4,686 trades
+[  1236s] [control: shifted between stocks   411s] backtest fixed h=20: 4,360 trades
+
+=== System D (walk-forward, after costs) ===
+                                         run    period  trades win_rate ev_per_trade ev_ci_low ev_ci_high long_share ann_return sharpe max_drawdown
+                               real | chosen 2003-2012    1863    51.9%      +0.093%   -0.286%    +0.450%      55.2%       0.7%   0.21        -9.2%
+                               real | chosen 2013-2026    1914    59.8%      +4.370%   +3.218%    +5.482%      31.5%       2.4%   0.62       -10.5%
+                            real | fixed h=1 2003-2012      27    33.3%      -0.588%   -1.131%    +0.084%      81.5%      -0.1%  -0.52        -1.2%
+                            real | fixed h=1 2013-2026       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+                            real | fixed h=3 2003-2012    1680    50.1%      -0.127%   -0.422%    +0.162%      56.5%      -1.1%  -0.37       -10.8%
+                            real | fixed h=3 2013-2026    1460    56.6%      +0.599%   -0.457%    +1.598%       2.2%       0.1%   0.05        -9.4%
+                            real | fixed h=5 2003-2012    2550    51.6%      -0.065%   -0.334%    +0.196%      50.8%      -0.4%  -0.10       -16.1%
+                            real | fixed h=5 2013-2026    2825    57.0%      +1.245%   +0.267%    +2.139%      18.6%       1.0%   0.28       -13.4%
+                           real | fixed h=10 2003-2012    1865    50.8%      -0.044%   -0.444%    +0.345%      53.2%      -0.2%  -0.04       -15.9%
+                           real | fixed h=10 2013-2026    2900    57.0%      +1.919%   +1.120%    +2.675%      34.6%       2.5%   0.60       -12.4%
+                           real | fixed h=20 2003-2012    1053    51.1%      +0.029%   -0.804%    +0.817%      53.5%       1.4%   0.50        -6.6%
+                           real | fixed h=20 2013-2026    1907    58.3%      +4.254%   +3.170%    +5.392%      31.9%       1.9%   0.49       -11.0%
+          control: shuffled in time | chosen 2003-2012     707    46.7%      -0.567%   -1.521%    +0.421%      99.6%      -0.1%  -0.03        -6.3%
+          control: shuffled in time | chosen 2013-2026    1481    47.5%      +0.981%   -0.419%    +2.557%     100.0%       0.1%   0.06       -10.1%
+       control: shuffled in time | fixed h=1 2003-2012       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+       control: shuffled in time | fixed h=1 2013-2026       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+       control: shuffled in time | fixed h=3 2003-2012      17    52.9%      -0.284%   -1.143%    +0.480%     100.0%      -0.0%  -0.18        -0.5%
+       control: shuffled in time | fixed h=3 2013-2026       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+       control: shuffled in time | fixed h=5 2003-2012     878    48.7%      +0.126%   -0.217%    +0.501%      99.7%       0.1%   0.05        -5.3%
+       control: shuffled in time | fixed h=5 2013-2026    1075    47.2%      +0.299%   -0.399%    +1.010%     100.0%       0.4%   0.21        -9.9%
+      control: shuffled in time | fixed h=10 2003-2012    1001    46.8%      -0.057%   -0.731%    +0.642%      99.3%      -0.1%  -0.04        -8.0%
+      control: shuffled in time | fixed h=10 2013-2026    2054    48.5%      +0.784%   +0.105%    +1.499%     100.0%       1.3%   0.48        -7.8%
+      control: shuffled in time | fixed h=20 2003-2012     809    46.1%      +0.028%   -1.371%    +1.519%     100.0%      -0.1%  -0.02        -6.3%
+      control: shuffled in time | fixed h=20 2013-2026    1481    47.5%      +0.981%   -0.419%    +2.557%     100.0%       0.1%   0.06       -10.1%
+    control: shifted between stocks | chosen 2003-2012    2144    52.5%      +1.790%   +0.944%    +2.659%      80.0%       5.8%   1.19        -8.4%
+    control: shifted between stocks | chosen 2013-2026    1405    56.0%      +5.286%   +3.624%    +7.083%      96.7%       6.0%   1.79        -2.9%
+ control: shifted between stocks | fixed h=1 2003-2012       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+ control: shifted between stocks | fixed h=1 2013-2026       0     nan%        +nan%     +nan%      +nan%       nan%       nan%    nan         nan%
+ control: shifted between stocks | fixed h=3 2003-2012     768    52.9%      +0.450%   +0.015%    +0.890%      99.5%       1.0%   0.49        -2.7%
+ control: shifted between stocks | fixed h=3 2013-2026     732    52.6%      +0.304%   -0.010%    +0.651%      97.4%       0.6%   0.41        -2.4%
+ control: shifted between stocks | fixed h=5 2003-2012    1568    53.0%      +0.841%   +0.281%    +1.421%      88.5%       3.1%   0.78        -4.5%
+ control: shifted between stocks | fixed h=5 2013-2026    1560    55.2%      +1.092%   +0.469%    +1.770%      98.5%       2.9%   0.84        -6.7%
+control: shifted between stocks | fixed h=10 2003-2012    3042    50.8%      +1.220%   +0.642%    +1.838%      73.8%       5.9%   1.08        -9.0%
+control: shifted between stocks | fixed h=10 2013-2026    1644    57.5%      +3.188%   +2.189%    +4.275%      99.5%       5.3%   1.36        -4.8%
+control: shifted between stocks | fixed h=20 2003-2012    2955    51.7%      +1.930%   +1.216%    +2.652%      73.0%       7.5%   1.26        -8.4%
+control: shifted between stocks | fixed h=20 2013-2026    1405    56.0%      +5.286%   +3.624%    +7.083%      96.7%       6.0%   1.79        -2.9%
+
+holding period chosen each year: {2003: 5, 2004: 5, 2005: 5, 2006: 20, 2007: 20, 2008: 20, 2009: 20, 2010: 10, 2011: 10, 2012: 10, 2013: 20, 2014: 20, 2015: 20, 2016: 20, 2017: 20, 2018: 20, 2019: 20, 2020: 20, 2021: 20, 2022: 20, 2023: 20, 2024: 20, 2025: 20, 2026: 20}
+candidate stock-days (liquid, not random by Hurst): 5,368,607
+
+EV lower bound > 0 in both periods: False; Sharpe > 0.5 in both: False
+control: shuffled in time: no edge (good)
+control: shifted between stocks: EDGE ON RANDOMIZED DATA → OVERFIT / LEAK FLAG
+
+=== Real minus control (row 62 rule c) ===
+                        control    period     diff  diff_ci_low  diff_ci_high  real_sharpe  control_sharpe  passed
+      control: shuffled in time 2003-2012  0.00661     -0.00410       0.01770      0.20812        -0.03291   False
+      control: shuffled in time 2013-2026  0.03389      0.01400       0.05200      0.61894         0.06058    True
+control: shifted between stocks 2003-2012 -0.01697     -0.02697      -0.00764      0.20812         1.18975   False
+control: shifted between stocks 2013-2026 -0.00917     -0.02974       0.01034      0.61894         1.78871   False
+
+Adopt rule (row 68, diagnostic: no fund test): reject  [EV CI False, Sharpe False, beats both controls False, fund None]
+[  1236s] done
