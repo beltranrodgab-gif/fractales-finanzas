@@ -11,7 +11,7 @@ on:
         description: "trial script"
         default: "fund_v24_regimes.py"
         type: choice
-        options: ["fund_v24_regimes.py", "fund_v23_fourier.py", "fund_v21_sec.py"]
+        options: ["fund_v24_regimes.py", "fund_v23_fourier.py", "fund_v21_sec.py", "tools/d62_short_check.py"]
   push:
     branches: ["claude/**"]
     paths: [".github/workflows/trial.yml"]
@@ -54,12 +54,13 @@ jobs:
             system-d-prices-
 
       - name: Build the frozen engine's extra signal caches (read by fund_v6.py; ~15-20 min, once)
+        if: ${{ !startsWith(env.SCRIPT, 'tools/') }}
         run: ls data_cache/v6sig_*.pkl >/dev/null 2>&1 || python fund_v6_signals.py 2>&1 | grep -v "Warning\|getattr(ufunc" ; exit ${PIPESTATUS[0]}
 
       - name: Run the trial
         run: |
           PYTHONPATH=. python "$SCRIPT" 2>&1 | grep -v "Warning\|getattr(ufunc\|converging" \
-            | tee "out/${SCRIPT%.py}_log.txt" ; exit ${PIPESTATUS[0]}
+            | tee "out/$(basename "${SCRIPT%.py}")_log.txt" ; exit ${PIPESTATUS[0]}
 
       - name: Save outputs
         if: always()
