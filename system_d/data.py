@@ -25,11 +25,23 @@ def load_prices(cache="data_cache", start="1998-01-01"):
     C = C.where(C > 0)
     return C, DV
 
-def universe(C, DV, cfg):
-    """Point-in-time tradable mask: price, 20-day average dollar volume, enough history (all known at day t)."""
+def load_tiingo(cache="data_cache/tiingo", start="1998-01-01"):
+    """TRIALS.md row 67: survivorship-aware Tiingo cache (tools/tiingo_cache.py), on SPY's trading days.
+    Returns (adjusted closes, 20-day $volume from UNADJUSTED close × volume, UNADJUSTED closes, SPY adjusted close)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tiingo_cache", HERE.parent / "tools" / "tiingo_cache.py")
+    tc = importlib.util.module_from_spec(spec); spec.loader.exec_module(tc)
+    A, P, DV, spy = tc.load(cache)
+    dates = spy.index[spy.index >= start]
+    C = A.reindex(dates).astype("float64"); C = C.where(C > 0)
+    return C, DV.reindex(dates)[C.columns].astype("float64"), P.reindex(dates)[C.columns].astype("float64"), spy.reindex(dates).astype("float64")
+
+def universe(C, DV, cfg, P=None):
+    """Point-in-time tradable mask: price, 20-day average dollar volume, enough history (all known at day t).
+    P: prices for the $ filter (row 67: unadjusted closes); default C (split-adjusted — lets reverse-split stocks in)."""
     d = cfg["data"]
     hist = C.notna().cumsum()
-    return (C > d["min_price"]) & (DV > d["min_dollar_volume"]) & (hist > d["min_history"])
+    return ((C if P is None else P) > d["min_price"]) & (DV > d["min_dollar_volume"]) & (hist > d["min_history"])
 
 def _rebuild(C, transform, seed):
     """Apply `transform(returns, rng)` to each stock's valid log-return run and rebuild its price path."""

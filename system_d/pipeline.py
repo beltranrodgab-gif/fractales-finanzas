@@ -22,14 +22,15 @@ BASE = ["hurst", "regime", "trend_sig", "revert_sig", "ret1z", "ret5z", "ret20z"
 def _shift(a, k=1):
     out = np.full_like(a, np.nan); out[k:] = a[:-k]; return out
 
-def run(C, DV, cfg, log=print, label="real", aw=None):
-    """aw: DataFrame (comp, vixz, protect) on C's dates, already lagged — needed when cfg awareness is on."""
+def run(C, DV, cfg, log=print, label="real", aw=None, P=None):
+    """aw: DataFrame (comp, vixz, protect) on C's dates, already lagged — needed when cfg awareness is on.
+    P: prices for the universe's $ filter (row 67: real unadjusted closes, also for the controls); default C."""
     t0 = time.time()
     say = lambda m: log(f"[{label} {time.time() - t0:5.0f}s] {m}")
     dates = C.index; T, N = C.shape; years = dates.year.values
     H_LIST = cfg["model"]["horizons"]; costs = cfg["costs"]
     lc = np.log(C); R = lc.diff(); Rv = R.values; lcv = lc.values
-    uni = universe(C, DV, cfg).values
+    uni = universe(C, DV, cfg, P).values
     Hst = rolling_hurst(lc, cfg["hurst"]["window"], cfg["hurst"]["lag"]).values
     reg = classify(Hst, cfg["hurst"]["random_band"])
     vol20 = R.rolling(20, min_periods=15).std().values
