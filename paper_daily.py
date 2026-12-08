@@ -81,7 +81,13 @@ def stock_features(df):
                 last=c.index[-1])
 
 def read_csv(path, cols):
-    return pd.read_csv(path, keep_default_na=False) if os.path.exists(path) else pd.DataFrame(columns=cols)
+    """Missing or empty file (e.g. a day with no orders) -> empty frame with `cols`."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return pd.DataFrame(columns=cols)
+    try:
+        return pd.read_csv(path, keep_default_na=False)
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame(columns=cols)
 
 def last_closed_session(buffer_min=20):
     """Latest NYSE session whose close was at least `buffer_min` minutes ago."""
