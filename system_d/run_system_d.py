@@ -1,41 +1,56 @@
-"""Run System D: real data, the two shuffled-data controls, and the fund test (TRIALS.md row 58).
+"""Run System D: real data, the two shuffled-data controls, and the fund test (TRIALS.md rows 58, 59, 62).
 
   PYTHONPATH=. python -m system_d.run_system_d            # everything (~1–2 h)
   PYTHONPATH=. python -m system_d.run_system_d --no-fund  # skip the frozen-fund comparison
   PYTHONPATH=. python -m system_d.run_system_d --quick    # 400 stocks, smoke test
+  PYTHONPATH=. python -m system_d.run_system_d --neutral --awareness   # row 62: D-neutral + awareness
 """
 import argparse, io, contextlib, time, warnings, gc
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
 from .data import load_config, load_prices, shuffle_time, shift_circular
 from .pipeline import run
-from .validate import report, overfit_flag
+from .validate import report, overfit_flag, beats_control
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fund", action="store_true"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
+    ap.add_argument("--neutral", action="store_true"); ap.add_argument("--awareness", action="store_true")
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
     if a.pca:
         cfg["pca"]["enabled"] = True
+    if a.neutral:
+        cfg["neutral"]["enabled"] = True; cfg["trading"]["max_net"] = cfg["neutral"]["max_net"]
+    if a.awareness:
+        cfg["awareness"]["enabled"] = True
+    row = 62 if (a.neutral or a.awareness) else 59 if a.pca else 58
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
     C, DV = load_prices(start=cfg["data"]["start"])
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
-    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "")
+    tag = ("_pca" if a.pca else "") + ("_neutral" if a.neutral else "") + ("_aw" if a.awareness else "") + ("_quick" if a.quick else "")
+    aw = None
+    if a.awareness:
+        from .neutral import load_awareness
+        _, spy, _ = pd.read_pickle(sorted(__import__("glob").glob("data_cache/market_*.pkl"))[-1])
+        aw = load_awareness(C.index, spy.Close.squeeze())
+        aw.to_csv(f"out/system_d_awareness{tag}.csv")
+        log(f"awareness loaded: composite z available on {aw.comp.notna().mean():.0%} of days, protection {aw.protect.mean():.1%}")
     pd.set_option("display.width", 230)
 
     runs = [("real", C)]
     if not a.no_controls:
         runs += [("control: shuffled in time", None), ("control: shifted between stocks", None)]
-    reports, real_out = [], None
+    reports, real_out, trades_by = [], None, {}
     for label, data in runs:
         if data is None:
             data = shuffle_time(C, vc["seed"]) if "time" in label else shift_circular(C, vc["seed"])
-        out = run(data, DV, cfg, log, label)
+        out = run(data, DV, cfg, log, label, aw=aw)
+        trades_by[label] = out["results"]["chosen"][0]
         for name, (tr, pnl) in out["results"].items():
             reports.append(report(tr, pnl, periods, vc["bootstrap"], vc["seed"], f"{label} | {name}"))
         if label == "real":
@@ -69,6 +84,14 @@ def main():
     print(f"\nEV lower bound > 0 in both periods: {ok_ev}; Sharpe > 0.5 in both: {ok_sh}")
     for k, v in flags.items():
         print(f"{k}: {'EDGE ON RANDOMIZED DATA → OVERFIT / LEAK FLAG' if v else 'no edge (good)' if v is not None else 'not run'}")
+    beat = {}
+    if row == 62 and not a.no_controls:
+        rr = REP[REP.run == "real | chosen"]
+        for lab in ["control: shuffled in time", "control: shifted between stocks"]:
+            b = beats_control(trades_by["real"], rr, trades_by[lab], REP[REP.run == f"{lab} | chosen"], periods, vc["bootstrap"], vc["seed"])
+            b.insert(0, "control", lab); beat[lab] = b
+        BC = pd.concat(beat.values(), ignore_index=True); BC.to_csv(f"out/system_d_real_minus_control{tag}.csv", index=False)
+        print("\n=== Real minus control (row 62 rule c) ==="); print(BC.round(5).to_string(index=False))
     ok_fund = None
     if not a.no_fund and not a.quick:
         NS = {}
@@ -88,9 +111,15 @@ def main():
         f = FD.set_index(["version", "period"])
         ok_fund = all(f.loc[("Frozen fund + 0.5 × D", p), c] > f.loc[("Frozen fund", p), c]
                       for p in ["2000-2012", "2013-2026"] for c in ["ret", "sharpe"])
-    adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
-    print(f"\nAdopt rule (row {59 if a.pca else 58}): {'PASS' if adopt else 'reject'}  "
-          f"[EV CI {ok_ev}, Sharpe {ok_sh}, controls clean {not any(v for v in flags.values() if v)}, fund {ok_fund}]")
+    if row == 62:
+        ok_ctrl = bool(beat) and all(b.passed.all() for b in beat.values())
+        adopt = ok_ev and ok_sh and ok_ctrl and bool(ok_fund)
+        print(f"\nAdopt rule (row 62): {'PASS' if adopt else 'reject'}  "
+              f"[EV CI {ok_ev}, Sharpe {ok_sh}, beats both controls {ok_ctrl}, fund {ok_fund}]")
+    else:
+        adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
+        print(f"\nAdopt rule (row {row}): {'PASS' if adopt else 'reject'}  "
+              f"[EV CI {ok_ev}, Sharpe {ok_sh}, controls clean {not any(v for v in flags.values() if v)}, fund {ok_fund}]")
     log("done")
 
 if __name__ == "__main__":

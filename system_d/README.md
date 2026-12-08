@@ -42,11 +42,27 @@ Not part of the frozen fund. Nothing here changes `FROZEN_SYSTEM.md`.
 * **Controls**: the whole pipeline re-run on (1) each stock's returns shuffled in time and (2) each stock's
   returns rotated by a random offset. Any edge there = overfit or leak, and the run is rejected.
 
+## Trial 62: D-neutral + awareness (`--neutral --awareness`)
+
+Rows 58–59 failed because free data holds only surviving stocks: every stock drifts up, so a model that just
+says "long" looks good, even on shuffled data. Row 62 removes that payoff, so only patterns that unfold over time can pay:
+* **market hedge** (`neutral.py`): each trade is hedged against the equal-weight market of the same price set, with
+  a beta refit each January; P&L and targets use hedged returns;
+* **relative target**: predict whether a stock beats the day's median candidate, not whether it goes up;
+* **balanced book**: net exposure ≤ ±10%;
+* **awareness as context**: composite stress z, VIX z and their products with the stock features (a pattern may pay
+  more in fear); the awareness protection switch blocks new trades;
+* **adopt rule compares real with control**: real must beat EACH randomized control (95% CI of the difference > 0)
+  in both periods, not just make money.
+
+Runs on GitHub Actions (`.github/workflows/system_d.yml`) because it needs fresh downloads.
+
 ## Run
 
 ```bash
 PYTHONPATH=. python -m system_d.run_system_d --quick --no-controls   # 400 stocks, ~2 min smoke test
 PYTHONPATH=. python -m system_d.run_system_d                         # full: all stocks, controls, fund test
+PYTHONPATH=. python -m system_d.run_system_d --neutral --awareness  # trial 62 (needs network)
 python -m pytest tests -q                                            # unit tests (synthetic data with known answers)
 ```
 

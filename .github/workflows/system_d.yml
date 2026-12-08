@@ -1,0 +1,65 @@
+# TRIALS.md row 62: System D-neutral + awareness, run on GitHub's computers (free on this public repository).
+# Downloads the stock prices, runs real data + both randomized controls + the fund test, and commits the outputs
+# (out/system_d_*_neutral_aw*) back to the branch it ran on. Start it: Actions tab → "System D trial" → "Run workflow".
+name: System D trial
+
+on:
+  workflow_dispatch: {}
+  push:                          # also runs when this file changes on a claude/ branch
+    branches: ["claude/**"]
+    paths: [".github/workflows/system_d.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: system-d-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-paper.txt
+
+      - name: Install packages
+        run: pip install -r requirements-paper.txt pytest
+
+      - name: Unit tests
+        run: python -m pytest tests -q
+
+      - name: Restore price downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            data_cache/fund2_*.pkl
+            data_cache/market_*.pkl
+            data_cache/nasdaqtraded.txt
+            data_cache/aw_*.pkl
+          key: system-d-prices-${{ github.run_id }}
+          restore-keys: system-d-prices-
+
+      - name: Download prices (all US common stocks, 1998 → now)
+        run: python tools/build_price_cache.py 2>&1 | grep -v "Warning\|getattr(ufunc" ; exit ${PIPESTATUS[0]}
+
+      - name: Run trial 62 (real + 2 controls + fund test)
+        run: |
+          PYTHONPATH=. python -m system_d.run_system_d --neutral --awareness 2>&1 \
+            | grep -v "Warning\|getattr(ufunc\|converging" | tee out/system_d_run_neutral_aw.txt ; exit ${PIPESTATUS[0]}
+
+      - name: Save outputs
+        if: always()
+        run: |
+          git config user.name "system-d-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f out/system_d_*neutral_aw* || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "System D trial 62: real-data outputs"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 10; done

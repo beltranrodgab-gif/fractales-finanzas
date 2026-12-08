@@ -14,6 +14,7 @@ from .patterns import pattern_vectors, PatternBook
 from .ev import WinLossModel, round_trip_cost, expected_values
 from .backtest import run_backtest
 from .pca import residuals, residual_features, idio_share, market_mode_filter
+from .neutral import market_return, yearly_betas, hedged, relative, awareness_features, AW_FEATS
 
 PCA_FEATS = ["res1z", "res5z", "res20z", "s_score", "idio"]
 BASE = ["hurst", "regime", "trend_sig", "revert_sig", "ret1z", "ret5z", "ret20z", "dist20z", "leadlag", "mkt_corr", "logvol", "logdv"]
@@ -21,7 +22,8 @@ BASE = ["hurst", "regime", "trend_sig", "revert_sig", "ret1z", "ret5z", "ret20z"
 def _shift(a, k=1):
     out = np.full_like(a, np.nan); out[k:] = a[:-k]; return out
 
-def run(C, DV, cfg, log=print, label="real"):
+def run(C, DV, cfg, log=print, label="real", aw=None):
+    """aw: DataFrame (comp, vixz, protect) on C's dates, already lagged — needed when cfg awareness is on."""
     t0 = time.time()
     say = lambda m: log(f"[{label} {time.time() - t0:5.0f}s] {m}")
     dates = C.index; T, N = C.shape; years = dates.year.values
@@ -55,6 +57,18 @@ def run(C, DV, cfg, log=print, label="real"):
         BLOCK, RHO = market_mode_filter(MC, pc_["mode_quantile"])
         LE = np.where(np.isfinite(E), E, 0.0).cumsum(0)                   # hedged "price" path (log)
         say(f"PCA done: factors per year {PCAINFO.factors.astype(int).to_dict()}; market-mode days blocked {BLOCK.mean():.0%}")
+    NEU = cfg.get("neutral", {}).get("enabled", False); AWR = cfg.get("awareness", {}).get("enabled", False)
+    assert not (NEU and PCA), "row 62 (neutral) and row 59 (PCA) are separate trials"
+    if NEU:
+        nc = cfg["neutral"]
+        MKT = market_return(Rv, uni)
+        BETA = yearly_betas(Rv, MKT, years, nc["beta_window"], nc["beta_min_obs"], tuple(nc["beta_clip"]))
+        E, LE = hedged(Rv, MKT, BETA)
+        say(f"market hedge done: median beta {np.nanmedian(BETA):.2f}, stock-days with a beta {np.isfinite(BETA).mean():.0%}")
+    if AWR:
+        assert aw is not None and aw.index.equals(dates), "awareness series must be on the price dates"
+        PROT = aw["protect"].values.astype(bool)
+        say(f"awareness: protection on {PROT.mean():.1%} of days")
     say("lead-lag + correlation done")
 
     sq = lambda k: vol20 * np.sqrt(k)
@@ -67,9 +81,12 @@ def run(C, DV, cfg, log=print, label="real"):
     FEATS = BASE + (PCA_FEATS if PCA else [])
     if PCA:
         feats.update(RFE)
+    if AWR:
+        feats = awareness_features(feats, aw["comp"].values, aw["vixz"].values)
+        FEATS = FEATS + AW_FEATS
     T_MIN = 260
     mask = uni & (reg != 0) & np.isfinite(Hst) & np.isfinite(vol20) & np.isfinite(vol60) & (vol20 > 0)
-    if PCA:
+    if PCA or NEU:
         mask &= np.isfinite(E)                                               # only stocks that can be hedged
     mask[:T_MIN] = False; mask[T - 2:] = False
     rt, ri = np.nonzero(mask)
@@ -79,7 +96,9 @@ def run(C, DV, cfg, log=print, label="real"):
     cost_rt = round_trip_cost(dv, costs)
     if PCA:
         cost_rt = cost_rt + 2 * cfg["pca"]["hedge_cost"]
-    lp_trade = LE if PCA else lcv                                            # trade P&L: hedged residual or raw price
+    if NEU:
+        cost_rt = cost_rt + 2 * cfg["neutral"]["hedge_cost"]
+    lp_trade = LE if (PCA or NEU) else lcv                                            # trade P&L: hedged residual or raw price
     FWD = {}
     for h in H_LIST:
         tgt = rt + 1 + h
@@ -87,6 +106,7 @@ def run(C, DV, cfg, log=print, label="real"):
         ok = tgt < T
         f[ok] = np.expm1(lp_trade[tgt[ok], ri[ok]] - lp_trade[rt[ok] + 1, ri[ok]])
         FWD[h] = f
+    TGT = {h: relative(FWD[h], rt) for h in H_LIST} if NEU else FWD     # row 62: beat the day's median candidate
     say(f"{len(rt):,} candidate stock-days (liquid, not random by Hurst)")
 
     # repeating patterns: codebook refit each January on past patterns with complete outcomes
@@ -123,10 +143,10 @@ def run(C, DV, cfg, log=print, label="real"):
             if not te.any():
                 continue
             start = np.where(years == y)[0][0]
-            tr = (rt + 1 + h < start) & np.isfinite(FWD[h])
+            tr = (rt + 1 + h < start) & np.isfinite(TGT[h])
             if tr.sum() < 20000:
                 continue
-            m = WinLossModel(mc["C"], mc["train_sample"], cfg["validation"]["seed"] + y).fit(X[tr], FWD[h][tr])
+            m = WinLossModel(mc["C"], mc["train_sample"], cfg["validation"]["seed"] + y).fit(X[tr], TGT[h][tr])
             p, W, L = m.predict(X[te])
             evl[te], evs[te] = expected_values(p, W, L, cost_rt[te], costs["borrow_annual"], h)
         EVL[h], EVS[h] = evl, evs
@@ -136,7 +156,7 @@ def run(C, DV, cfg, log=print, label="real"):
     thr = cfg["trading"]["ev_threshold"]; oos = []
     for h in H_LIST:
         side = np.where(EVL[h] >= EVS[h], 1, -1); ev = np.fmax(EVL[h], EVS[h])
-        real = side * FWD[h] - cost_rt - np.where(side < 0, costs["borrow_annual"] * h / 252, 0.0)
+        real = side * TGT[h] - cost_rt - np.where(side < 0, costs["borrow_annual"] * h / 252, 0.0)
         go = (ev > thr) & np.isfinite(real)
         df = pd.DataFrame({"year": ryear[go], "real": real[go], "t": rt[go]})
         for y, g in df.groupby("year"):
@@ -162,6 +182,8 @@ def run(C, DV, cfg, log=print, label="real"):
             ok = ev > thr
             if PCA:
                 ok &= ~BLOCK[rt[m]]                                          # eigenvalue regime filter
+            if AWR:
+                ok &= ~PROT[rt[m]]                                           # awareness protection switch
             parts.append(pd.DataFrame({"t": rt[m][ok], "i": ri[m][ok], "side": side[ok], "ev": ev[ok], "sigma": sigma[m][ok],
                                        "cost_side": cost_rt[m][ok] / 2}))
         out = pd.concat(parts, ignore_index=True).sort_values(["t", "ev"], ascending=[True, False])
@@ -176,7 +198,7 @@ def run(C, DV, cfg, log=print, label="real"):
     results = {}
     for name, hfun in [("chosen", lambda y: choice[y])] + [(f"fixed h={h}", (lambda hh: (lambda y: hh))(h)) for h in H_LIST]:
         cd = cands_for(hfun)
-        tr_log, pnl = run_backtest(cd, np.exp(LE) if PCA else C.values, dates, hfun, lambda y: CLUS.get(y, np.full(N, -1)), corr_of_year, cfg,
+        tr_log, pnl = run_backtest(cd, np.exp(LE) if (PCA or NEU) else C.values, dates, hfun, lambda y: CLUS.get(y, np.full(N, -1)), corr_of_year, cfg,
                                    names=np.array(C.columns))
         results[name] = (tr_log, pnl)
         say(f"backtest {name}: {len(tr_log):,} trades")

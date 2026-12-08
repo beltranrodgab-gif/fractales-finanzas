@@ -72,3 +72,14 @@ min_obs = 150
 max_factors = 15
 hedge_cost = 0.0002          # per side, for trading the factor hedge
 mode_quantile = 0.8          # block new trades when average correlation (≈ λ1 / N) > its past 80th percentile
+
+[neutral]                    # TRIALS.md row 62; off for rows 58-59 (turned on by --neutral)
+enabled = false
+beta_window = 250            # past days before each January used to fit each stock's beta to the market
+beta_min_obs = 150
+beta_clip = [0.0, 2.5]
+hedge_cost = 0.0002          # per side, for trading the market hedge
+max_net = 0.10               # replaces trading.max_net when on: balanced book
+
+[awareness]                  # TRIALS.md row 62 (turned on by --awareness): stress context + protection switch
+enabled = false
