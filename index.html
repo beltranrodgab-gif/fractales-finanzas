@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading account</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --fg:#1d1d1b; --muted:#6b6b66; --line:#e2e2dc; --ok:#1a7f4b; --bad:#b3261e; --accent:#2f5d9f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --panel:#20201e; --fg:#ecece8; --muted:#9a9a93; --line:#34342f; --ok:#4cc38a; --bad:#ff7b72; --accent:#7aa7e8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:24px; margin:0 0 4px; font-weight:600; }
+  h2 { font-size:16px; margin:28px 0 10px; font-weight:600; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .k { color:var(--muted); font-size:13px; }
+  .card .v { font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px; }
+  .card .s { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .pos { color:var(--ok); } .neg { color:var(--bad); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .chart { position:relative; width:100%; height:260px; }
+  .chart svg { width:100%; height:100%; display:block; }
+  .tip { position:absolute; pointer-events:none; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.15); display:none; white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  td.n, th.n { text-align:right; }
+  .empty { color:var(--muted); padding:10px 8px; }
+  .note { color:var(--muted); font-size:13px; margin-top:8px; }
+  a { color:var(--accent); }
+  .kill { padding:10px 14px; border-radius:8px; margin:0 0 16px; }
+  .kill.on { background:rgba(179,38,30,.12); color:var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Paper trading account</h1>
+  <p class="sub" id="summary">Loading…</p>
+  <div id="kill" class="kill" hidden></div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Account value</div><div class="v" id="c-eq">—</div><div class="s" id="c-eq-s"></div></div>
+    <div class="card"><div class="k">Return since start</div><div class="v" id="c-ret">—</div><div class="s" id="c-ret-s"></div></div>
+    <div class="card"><div class="k">Last day</div><div class="v" id="c-day">—</div><div class="s" id="c-day-s"></div></div>
+    <div class="card"><div class="k">Worst drop from peak</div><div class="v" id="c-dd">—</div><div class="s">limit −15% (kill switch)</div></div>
+    <div class="card"><div class="k">Closed trades</div><div class="v" id="c-tr">—</div><div class="s" id="c-tr-s"></div></div>
+    <div class="card"><div class="k">Open positions</div><div class="v" id="c-op">—</div><div class="s" id="c-op-s"></div></div>
+  </div>
+
+  <h2>Account value</h2>
+  <div class="panel"><div class="chart" id="chart"><svg role="img" aria-label="Account value over time"></svg><div class="tip"></div></div></div>
+
+  <h2>Open stock positions</h2>
+  <div class="panel scroll"><table id="t-pos"></table></div>
+  <h2>Futures held</h2>
+  <div class="panel scroll"><table id="t-fut"></table></div>
+
+  <h2 id="h-orders">Orders for the next session</h2>
+  <div class="panel scroll"><table id="t-ord"></table></div>
+
+  <h2>Recent executions</h2>
+  <div class="panel scroll"><table id="t-fills"></table></div>
+  <h2>Closed trades</h2>
+  <div class="panel scroll"><table id="t-trades"></table></div>
+
+  <h2>Daily log (market state and exposure)</h2>
+  <div class="panel scroll"><table id="t-log"></table></div>
+
+  <p class="note">Simulated account (fake money) run by <code>paper_sim.py</code> every weekday after the US close; this page reads the files it commits.
+    Full daily report: <a id="report" href="#">latest report</a>. Data updated: <span id="updated">—</span>.</p>
+</main>
+<script>
+const START = 100000;
+const fmtUSD = (x, d = 0) => isFinite(x) ? x.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: d, minimumFractionDigits: d}) : '—';
+const fmtPct = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(d) + '%' : '—';
+const num = (s) => { const v = parseFloat(s); return isFinite(v) ? v : NaN; };
+const px = (v, r) => v === '' ? '' : /\.[A-Z]+$/.test(r.ticker || '') ? num(v).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' local' : fmtUSD(num(v), 2);
+const cls = (x) => x > 0 ? 'pos' : x < 0 ? 'neg' : '';
+const $ = (id) => document.getElementById(id);
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  if (!rows.length) return [];
+  const head = rows[0];
+  return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+async function load(path) {
+  try {
+    const r = await fetch(path + '?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) return [];
+    return parseCSV(await r.text());
+  } catch (e) { return []; }
+}
+function table(el, rows, cols, emptyMsg) {
+  el.replaceChildren();
+  if (!rows.length) { const td = document.createElement('td'); td.className = 'empty'; td.textContent = emptyMsg; el.appendChild(document.createElement('tr')).appendChild(td); return; }
+  const tr = el.appendChild(document.createElement('thead')).appendChild(document.createElement('tr'));
+  cols.forEach(([, label, n]) => { const th = document.createElement('th'); th.textContent = label; if (n) th.className = 'n'; tr.appendChild(th); });
+  const tb = el.appendChild(document.createElement('tbody'));
+  rows.forEach((r) => {
+    const row = tb.appendChild(document.createElement('tr'));
+    cols.forEach(([key, , n, f]) => {
+      const td = row.appendChild(document.createElement('td'));
+      const v = typeof key === 'function' ? key(r) : r[key];
+      const out = f ? f(v, r) : v;
+      if (out && typeof out === 'object') { td.textContent = out.text; if (out.cls) td.className = out.cls; } else td.textContent = out ?? '';
+      if (n) td.classList.add('n');
+    });
+  });
+}
+
+function chart(eq) {
+  const box = $('chart'), svg = box.querySelector('svg'), tip = box.querySelector('.tip');
+  const W = box.clientWidth, H = box.clientHeight, m = {l: 64, r: 12, t: 10, b: 26};
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+  if (eq.length < 2) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', W / 2); t.setAttribute('y', H / 2); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', 'currentColor'); t.textContent = 'Needs at least two days'; svg.appendChild(t); return; }
+  const xs = eq.map((d) => d.t), ys = eq.map((d) => d.v);
+  let lo = Math.min(...ys, START), hi = Math.max(...ys, START); const pad = (hi - lo) * 0.1 || hi * 0.01; lo -= pad; hi += pad;
+  const x = (t) => m.l + (t - xs[0]) / (xs[xs.length - 1] - xs[0] || 1) * (W - m.l - m.r);
+  const y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const NS = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+  const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted'), line = getComputedStyle(document.documentElement).getPropertyValue('--line');
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: line}); const t = el('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: muted}); t.textContent = fmtUSD(v); }
+  el('line', {x1: m.l, x2: W - m.r, y1: y(START), y2: y(START), stroke: muted, 'stroke-dasharray': '4 4'});
+  const nT = Math.min(6, eq.length); for (let i = 0; i < nT; i++) { const d = eq[Math.round(i * (eq.length - 1) / Math.max(nT - 1, 1))]; const t = el('text', {x: x(d.t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nT - 1 ? 'end' : 'middle', 'font-size': 12, fill: muted}); t.textContent = d.date; }
+  el('path', {d: eq.map((d, i) => (i ? 'L' : 'M') + x(d.t) + ',' + y(d.v)).join(''), fill: 'none', stroke: getComputedStyle(document.documentElement).getPropertyValue('--accent'), 'stroke-width': 2});
+  const dot = el('circle', {r: 4, fill: getComputedStyle(document.documentElement).getPropertyValue('--accent'), visibility: 'hidden'});
+  svg.onpointermove = (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    let best = eq[0]; for (const d of eq) if (Math.abs(x(d.t) - px) < Math.abs(x(best.t) - px)) best = d;
+    dot.setAttribute('cx', x(best.t)); dot.setAttribute('cy', y(best.v)); dot.setAttribute('visibility', 'visible');
+    tip.style.display = 'block'; tip.textContent = `${best.date}: ${fmtUSD(best.v, 2)} (${fmtPct(best.v / START - 1)})`;
+    const tx = Math.min(Math.max(x(best.t) * r.width / W - tip.offsetWidth / 2, 0), r.width - tip.offsetWidth);
+    tip.style.left = tx + 'px'; tip.style.top = Math.max(y(best.v) * r.height / H - 36, 0) + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; dot.setAttribute('visibility', 'hidden'); };
+}
+
+(async () => {
+  const [eqR, pos, fut, fills, trades, log] = await Promise.all([load('equity.csv'), load('positions.csv'), load('futures.csv'), load('logs/fills.csv'), load('logs/trades.csv'), load('logs/targets.csv')]);
+  const eq = eqR.map((r) => ({date: r.date, v: num(r.equity), t: Date.parse(r.date + 'T00:00:00Z')})).filter((d) => isFinite(d.v));
+  const last = eq[eq.length - 1], prev = eq[eq.length - 2], first = eq[0];
+  if (last) {
+    const start = first ? first.v : START;
+    let peak = -Infinity, dd = 0; eq.forEach((d) => { peak = Math.max(peak, d.v); dd = Math.min(dd, d.v / peak - 1); });
+    const tot = last.v / start - 1, day = prev ? last.v / prev.v - 1 : NaN;
+    const days = Math.round((last.t - first.t) / 864e5);
+    $('c-eq').textContent = fmtUSD(last.v, 2); $('c-eq-s').textContent = `on ${last.date}`;
+    $('c-ret').textContent = fmtPct(tot); $('c-ret').className = 'v ' + cls(tot); $('c-ret-s').textContent = `${fmtUSD(last.v - start, 2)} since ${first.date} (${eq.length} sessions)`;
+    $('c-day').textContent = fmtPct(day); $('c-day').className = 'v ' + cls(day); $('c-day-s').textContent = prev ? `${fmtUSD(last.v - prev.v, 2)} vs ${prev.date}` : '';
+    $('c-dd').textContent = fmtPct(dd); $('c-dd').className = 'v ' + cls(dd);
+    $('summary').textContent = `The account is ${tot >= 0 ? 'up' : 'down'} ${fmtPct(Math.abs(tot)).replace('+', '')} since it opened on ${first.date} (${days} calendar days); last session ${last.date}.`;
+    $('updated').textContent = last.date;
+  } else $('summary').textContent = 'No account data found yet.';
+  chart(eq); addEventListener('resize', () => chart(eq));
+
+  const rets = trades.map((t) => num(t.ret)).filter(isFinite), wins = rets.filter((r) => r > 0).length;
+  $('c-tr').textContent = trades.length;
+  $('c-tr-s').textContent = rets.length ? `${Math.round(wins / rets.length * 100)}% winners · avg ${fmtPct(rets.reduce((a, b) => a + b, 0) / rets.length)}` : 'none closed yet';
+  const futHeld = fut.filter((f) => num(f.qty) !== 0);
+  $('c-op').textContent = pos.length; $('c-op-s').textContent = futHeld.length ? 'futures: ' + futHeld.map((f) => `${f.qty} ${f.contract}`).join(', ') : 'no futures held';
+
+  const pnl = (r) => { const px = num(r.last_px), en = num(r.entry_price), sh = num(r.shares), side = r.system === 'C' ? -1 : 1; return side * (px - en) * sh * (num(r.fx) || 1); };
+  table($('t-pos'), pos, [['ticker', 'Ticker'], ['system', 'System'], ['entry_date', 'Since'], ['entry_price', 'Entry', 1, px],
+    ['last_px', 'Last', 1, px], ['shares', 'Shares', 1, (v) => num(v).toLocaleString()], ['stop', 'Stop', 1, px],
+    [(r) => pnl(r), 'Profit / loss', 1, (v) => ({text: fmtUSD(v, 2), cls: cls(v)})], [(r) => (r.system === 'C' ? -1 : 1) * (num(r.last_px) / num(r.entry_price) - 1), 'Return', 1, (v) => ({text: fmtPct(v), cls: cls(v)})], ['sector', 'Sector']], 'No open stock positions.');
+  table($('t-fut'), futHeld, [['contract', 'Contract'], ['qty', 'Contracts', 1]], 'No futures held.');
+
+  const lastLog = log[log.length - 1];
+  if (lastLog) {
+    $('h-orders').textContent = `Orders for ${lastLog.for_day}`;
+    $('report').href = `https://github.com/beltranrodgab-gif/fractales-finanzas/blob/claude/gifted-galileo-tms08q/out/report_${lastLog.for_day}.md`;
+    if (lastLog.kill) { $('kill').hidden = false; $('kill').className = 'kill on'; $('kill').textContent = 'Kill switch: ' + lastLog.kill; }
+    const ord = await load(`out/orders_${lastLog.for_day}.csv`);
+    table($('t-ord'), ord, [['system', 'System'], ['ticker', 'Ticker'], ['action', 'Action'], ['limit', 'Limit', 1, px],
+      ['shares', 'Shares', 1, (v) => v === '' ? '' : num(v).toLocaleString()], ['stop', 'Stop', 1, px], ['note', 'Why']], 'No orders for this session.');
+  } else table($('t-ord'), [], [], 'No orders yet.');
+
+  table($('t-fills'), fills.slice(-40).reverse(), [['date', 'Date'], ['system', 'System'], ['ticker', 'Ticker'], ['action', 'Action'], ['shares', 'Shares', 1, (v) => num(v).toLocaleString()],
+    ['price', 'Price', 1, px], ['cost', 'Costs', 1, (v) => fmtUSD(num(v), 2)], ['reason', 'Note']], 'No executions yet.');
+  table($('t-trades'), trades.slice(-40).reverse(), [['exit_date', 'Closed'], ['system', 'System'], ['ticker', 'Ticker'], ['entry_date', 'Opened'],
+    ['ret', 'Return', 1, (v) => ({text: fmtPct(num(v)), cls: cls(num(v))})]], 'No closed trades yet.');
+  table($('t-log'), log.slice(-20).reverse(), [['date', 'Date'], ['state', 'Market state (0 calm – 5 wild)', 1], ['stress_z', 'Stress z', 1], ['gross', 'Gross exposure', 1], ['beta', 'Stock exposure', 1],
+    ['equity', 'Equity', 1, (v) => fmtUSD(num(v), 2)], ['n_orders', 'Orders', 1], ['kill', 'Kill switch', 0, (v) => v || 'clear']], 'No log yet.');
+})();
+</script>
+</body>
+</html>
