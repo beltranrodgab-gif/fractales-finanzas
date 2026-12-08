@@ -11,7 +11,7 @@ on:
         description: "trial script"
         default: "fund_v24_regimes.py"
         type: choice
-        options: ["fund_v25_states.py", "fund_v24_regimes.py", "fund_v23_fourier.py", "fund_v21_sec.py", "tools/d62_short_check.py"]
+        options: ["fund_v25_states.py", "fund_v24_regimes.py", "fund_v23_fourier.py", "fund_v21_sec.py", "tools/d62_short_check.py", "tools/d62_split_check.py"]
   push:
     branches: ["claude/**"]
     paths: [".github/workflows/trial.yml"]
