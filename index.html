@@ -3,83 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper trading account</title>
+<title>FRACTALES PAPER &lt;GO&gt;</title>
 <style>
-  :root { --bg:#f7f7f5; --panel:#fff; --fg:#1d1d1b; --muted:#6b6b66; --line:#e2e2dc; --ok:#1a7f4b; --bad:#b3261e; --accent:#2f5d9f; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --panel:#20201e; --fg:#ecece8; --muted:#9a9a93; --line:#34342f; --ok:#4cc38a; --bad:#ff7b72; --accent:#7aa7e8; } }
+  :root {
+    --bg:#000; --panel:#0a0a0a; --line:#2a2a2a; --head:#1a3d8f; --headfg:#ffd400;
+    --fg:#ffffff; --amber:#ffa500; --dim:#c8c8c8; --up:#00e25b; --down:#ff3b3b; --cyan:#3fd0ff; --yellow:#ffd400;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
-  h1 { font-size:24px; margin:0 0 4px; font-weight:600; }
-  h2 { font-size:16px; margin:28px 0 10px; font-weight:600; }
-  .sub { color:var(--muted); margin:0 0 18px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
-  .card .k { color:var(--muted); font-size:13px; }
-  .card .v { font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px; }
-  .card .s { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .pos { color:var(--ok); } .neg { color:var(--bad); }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
-  .chart { position:relative; width:100%; height:260px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:600 13px/1.35 Consolas,"IBM Plex Mono",Menlo,"DejaVu Sans Mono",monospace; }
+  .top { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:center; background:var(--amber); color:#000; padding:5px 10px; font-weight:800; }
+  .top .brand { font-size:15px; letter-spacing:1px; }
+  .top .go { background:#000; color:var(--amber); padding:0 6px; }
+  .top .clock { margin-left:auto; }
+  .tape { white-space:nowrap; overflow:hidden; border-bottom:1px solid var(--line); background:#050505; }
+  .tape div { display:inline-block; padding:5px 0; animation:scroll 40s linear infinite; }
+  .tape span { margin-right:34px; } .tape b { color:var(--amber); margin-right:6px; }
+  @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tape div { animation:none; } }
+  main { padding:8px; display:grid; gap:8px; grid-template-columns:repeat(12, 1fr); }
+  .p { background:var(--panel); border:1px solid var(--line); grid-column:span 12; min-width:0; }
+  @media (min-width:900px) { .w4 { grid-column:span 4; } .w6 { grid-column:span 6; } .w8 { grid-column:span 8; } .w3 { grid-column:span 3; } }
+  .h { background:var(--head); color:var(--headfg); padding:3px 8px; font-weight:800; display:flex; justify-content:space-between; gap:8px; text-transform:uppercase; letter-spacing:.5px; }
+  .h small { color:#fff; font-weight:600; text-transform:none; letter-spacing:0; }
+  .b { padding:6px 8px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:1px; background:var(--line); }
+  .kpi { background:var(--panel); padding:8px 10px; }
+  .kpi .k { color:var(--amber); font-size:11px; text-transform:uppercase; }
+  .kpi .v { font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .kpi .s { color:var(--dim); font-size:11px; }
+  .up { color:var(--up) !important; } .down { color:var(--down) !important; } .am { color:var(--amber); } .cy { color:var(--cyan); }
+  .chart { position:relative; height:210px; } .chart.tall { height:260px; }
   .chart svg { width:100%; height:100%; display:block; }
-  .tip { position:absolute; pointer-events:none; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.15); display:none; white-space:nowrap; }
-  .scroll { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
-  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
-  th { color:var(--muted); font-weight:500; font-size:13px; }
+  .chart text { font:600 11px Consolas,Menlo,monospace; fill:var(--dim); }
+  .tip { position:absolute; pointer-events:none; background:#000; border:1px solid var(--amber); color:var(--fg); padding:3px 7px; font-size:12px; display:none; white-space:nowrap; z-index:2; }
+  .scroll { overflow:auto; max-height:420px; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { padding:3px 8px; white-space:nowrap; text-align:left; border-bottom:1px solid #161616; }
+  th { color:var(--amber); font-weight:800; position:sticky; top:0; background:#111; text-transform:uppercase; font-size:11px; }
   td.n, th.n { text-align:right; }
-  .empty { color:var(--muted); padding:10px 8px; }
-  .note { color:var(--muted); font-size:13px; margin-top:8px; }
-  a { color:var(--accent); }
-  .kill { padding:10px 14px; border-radius:8px; margin:0 0 16px; }
-  .kill.on { background:rgba(179,38,30,.12); color:var(--bad); }
+  tr:hover td { background:#13202f; }
+  .empty { color:var(--dim); padding:10px 8px; }
+  .tag { padding:0 5px; font-weight:800; }
+  .tag.w { background:var(--up); color:#000; } .tag.l { background:var(--down); color:#000; }
+  .kill { grid-column:span 12; background:var(--down); color:#000; padding:6px 10px; font-weight:800; }
+  .foot { grid-column:span 12; color:var(--dim); font-size:11px; padding:4px 2px 20px; }
+  a { color:var(--cyan); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--dim); padding:0 0 4px; }
+  .legend i { display:inline-block; width:10px; height:3px; vertical-align:middle; margin-right:5px; }
 </style>
 </head>
 <body>
+<div class="top"><span class="brand">FRACTALES</span><span class="go">PAPER &lt;GO&gt;</span><span>SIMULATED ACCOUNT · FAKE MONEY</span><span class="clock" id="clock">—</span></div>
+<div class="tape"><div id="tape">LOADING…</div></div>
 <main>
-  <h1>Paper trading account</h1>
-  <p class="sub" id="summary">Loading…</p>
-  <div id="kill" class="kill" hidden></div>
+  <div class="kill" id="kill" hidden></div>
 
-  <div class="cards">
-    <div class="card"><div class="k">Account value</div><div class="v" id="c-eq">—</div><div class="s" id="c-eq-s"></div></div>
-    <div class="card"><div class="k">Return since start</div><div class="v" id="c-ret">—</div><div class="s" id="c-ret-s"></div></div>
-    <div class="card"><div class="k">Last day</div><div class="v" id="c-day">—</div><div class="s" id="c-day-s"></div></div>
-    <div class="card"><div class="k">Worst drop from peak</div><div class="v" id="c-dd">—</div><div class="s">limit −15% (kill switch)</div></div>
-    <div class="card"><div class="k">Closed trades</div><div class="v" id="c-tr">—</div><div class="s" id="c-tr-s"></div></div>
-    <div class="card"><div class="k">Open positions</div><div class="v" id="c-op">—</div><div class="s" id="c-op-s"></div></div>
-  </div>
+  <section class="p"><div class="h">Account summary <small id="asof">—</small></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Equity</div><div class="v" id="k-eq">—</div><div class="s" id="k-eq-s"></div></div>
+      <div class="kpi"><div class="k">Total P&amp;L</div><div class="v" id="k-pl">—</div><div class="s" id="k-pl-s"></div></div>
+      <div class="kpi"><div class="k">Day P&amp;L</div><div class="v" id="k-day">—</div><div class="s" id="k-day-s"></div></div>
+      <div class="kpi"><div class="k">Max drawdown</div><div class="v" id="k-dd">—</div><div class="s">kill switch at −15%</div></div>
+      <div class="kpi"><div class="k">Realized P&amp;L</div><div class="v" id="k-real">—</div><div class="s" id="k-real-s"></div></div>
+      <div class="kpi"><div class="k">Unrealized P&amp;L</div><div class="v" id="k-unr">—</div><div class="s" id="k-unr-s"></div></div>
+      <div class="kpi"><div class="k">Win rate</div><div class="v" id="k-win">—</div><div class="s" id="k-win-s"></div></div>
+      <div class="kpi"><div class="k">Avg win / loss</div><div class="v" id="k-wl" style="font-size:17px">—</div><div class="s" id="k-wl-s"></div></div>
+    </div>
+  </section>
 
-  <h2>Account value</h2>
-  <div class="panel"><div class="chart" id="chart"><svg role="img" aria-label="Account value over time"></svg><div class="tip"></div></div></div>
+  <section class="p w8"><div class="h">Equity curve <small>dashed = $100,000 start</small></div><div class="b"><div class="chart tall" id="ch-eq"></div></div></section>
+  <section class="p w4"><div class="h">Drawdown from peak</div><div class="b"><div class="chart tall" id="ch-dd"></div></div></section>
 
-  <h2>Open stock positions</h2>
-  <div class="panel scroll"><table id="t-pos"></table></div>
-  <h2>Futures held</h2>
-  <div class="panel scroll"><table id="t-fut"></table></div>
+  <section class="p w6"><div class="h">Daily returns</div><div class="b"><div class="chart" id="ch-day"></div></div></section>
+  <section class="p w6"><div class="h">P&amp;L per closed trade <small>green = win · red = loss</small></div><div class="b"><div class="chart" id="ch-trade"></div></div></section>
 
-  <h2 id="h-orders">Orders for the next session</h2>
-  <div class="panel scroll"><table id="t-ord"></table></div>
+  <section class="p w6"><div class="h">Cumulative realized P&amp;L</div><div class="b"><div class="chart" id="ch-cum"></div></div></section>
+  <section class="p w6"><div class="h">P&amp;L by system</div><div class="b"><div class="chart" id="ch-sys"></div></div></section>
 
-  <h2>Recent executions</h2>
-  <div class="panel scroll"><table id="t-fills"></table></div>
-  <h2>Closed trades</h2>
-  <div class="panel scroll"><table id="t-trades"></table></div>
+  <section class="p w6"><div class="h">Exposure</div><div class="b"><div class="legend"><span><i style="background:var(--amber)"></i>gross (limit 1.5)</span><span><i style="background:var(--cyan)"></i>stock exposure</span></div><div class="chart" id="ch-exp"></div></div></section>
+  <section class="p w6"><div class="h">Market state &amp; stress</div><div class="b"><div class="legend"><span><i style="background:var(--yellow)"></i>state 0 calm – 5 wild</span><span><i style="background:var(--down)"></i>stress z</span></div><div class="chart" id="ch-state"></div></div></section>
 
-  <h2>Daily log (market state and exposure)</h2>
-  <div class="panel scroll"><table id="t-log"></table></div>
+  <section class="p w8"><div class="h">Trade blotter — closed trades <small id="blot-s"></small></div><div class="scroll"><table id="t-trades"></table></div></section>
+  <section class="p w4"><div class="h">Stats by system</div><div class="scroll"><table id="t-sys"></table></div></section>
 
-  <p class="note">Simulated account (fake money) run by <code>paper_sim.py</code> every weekday after the US close; this page reads the files it commits.
-    Full daily report: <a id="report" href="#">latest report</a>. Data updated: <span id="updated">—</span>.</p>
+  <section class="p w8"><div class="h">Open positions</div><div class="scroll"><table id="t-pos"></table></div></section>
+  <section class="p w4"><div class="h">Sleeve weights (latest)</div><div class="b"><div class="chart" id="ch-w"></div></div></section>
+
+  <section class="p"><div class="h"><span id="h-ord">Orders for next session</span><small id="ord-s"></small></div><div class="scroll"><table id="t-ord"></table></div></section>
+  <section class="p w6"><div class="h">Executions</div><div class="scroll"><table id="t-fills"></table></div></section>
+  <section class="p w6"><div class="h">Daily log</div><div class="scroll"><table id="t-log"></table></div></section>
+
+  <div class="foot">Simulated account run by paper_sim.py every weekday after the US close; this page reads the files it commits and refreshes every 5 minutes.
+    Trade P&amp;L is after slippage and the exit commission. Prices of foreign stocks are in local currency. <a id="report" href="#">Full daily report</a>.</div>
 </main>
 <script>
-const START = 100000;
-const fmtUSD = (x, d = 0) => isFinite(x) ? x.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: d, minimumFractionDigits: d}) : '—';
-const fmtPct = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(d) + '%' : '—';
+const START = 100000, REPO = 'https://github.com/beltranrodgab-gif/fractales-finanzas/blob/claude/gifted-galileo-tms08q/';
+const C = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const num = (s) => { const v = parseFloat(s); return isFinite(v) ? v : NaN; };
-const px = (v, r) => v === '' ? '' : /\.[A-Z]+$/.test(r.ticker || '') ? num(v).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' local' : fmtUSD(num(v), 2);
-const cls = (x) => x > 0 ? 'pos' : x < 0 ? 'neg' : '';
+const usd = (x, d = 2) => isFinite(x) ? (x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d}) : '—';
+const susd = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + usd(x, d) : '—';
+const pct = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(d) + '%' : '—';
+const cls = (x) => x > 0 ? 'up' : x < 0 ? 'down' : '';
 const $ = (id) => document.getElementById(id);
+const set = (id, text, c) => { const e = $(id); if (!e) return; e.textContent = text; if (c !== undefined) e.className = e.className.replace(/\b(up|down)\b/g, '').trim() + (c ? ' ' + c : ''); };
+const local = (t) => /\.[A-Z]+$/.test(t || '');
+const px = (v, r) => v === '' || v == null ? '' : local(r.ticker) ? num(v).toLocaleString('en-US', {maximumFractionDigits: 2}) : usd(num(v));
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
 function parseCSV(text) {
   const rows = []; let row = [], cell = '', q = false;
@@ -97,12 +126,9 @@ function parseCSV(text) {
   return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
 }
 async function load(path) {
-  try {
-    const r = await fetch(path + '?t=' + Date.now(), {cache: 'no-store'});
-    if (!r.ok) return [];
-    return parseCSV(await r.text());
-  } catch (e) { return []; }
+  try { const r = await fetch(path + '?t=' + Date.now(), {cache: 'no-store'}); return r.ok ? parseCSV(await r.text()) : []; } catch (e) { return []; }
 }
+
 function table(el, rows, cols, emptyMsg) {
   el.replaceChildren();
   if (!rows.length) { const td = document.createElement('td'); td.className = 'empty'; td.textContent = emptyMsg; el.appendChild(document.createElement('tr')).appendChild(td); return; }
@@ -115,86 +141,212 @@ function table(el, rows, cols, emptyMsg) {
       const td = row.appendChild(document.createElement('td'));
       const v = typeof key === 'function' ? key(r) : r[key];
       const out = f ? f(v, r) : v;
-      if (out && typeof out === 'object') { td.textContent = out.text; if (out.cls) td.className = out.cls; } else td.textContent = out ?? '';
+      if (out instanceof Node) td.appendChild(out);
+      else if (out && typeof out === 'object') { td.textContent = out.text; if (out.cls) td.className = out.cls; }
+      else td.textContent = out ?? '';
       if (n) td.classList.add('n');
     });
   });
 }
 
-function chart(eq) {
-  const box = $('chart'), svg = box.querySelector('svg'), tip = box.querySelector('.tip');
-  const W = box.clientWidth, H = box.clientHeight, m = {l: 64, r: 12, t: 10, b: 26};
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
-  if (eq.length < 2) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', W / 2); t.setAttribute('y', H / 2); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', 'currentColor'); t.textContent = 'Needs at least two days'; svg.appendChild(t); return; }
-  const xs = eq.map((d) => d.t), ys = eq.map((d) => d.v);
-  let lo = Math.min(...ys, START), hi = Math.max(...ys, START); const pad = (hi - lo) * 0.1 || hi * 0.01; lo -= pad; hi += pad;
-  const x = (t) => m.l + (t - xs[0]) / (xs[xs.length - 1] - xs[0] || 1) * (W - m.l - m.r);
-  const y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const NS = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
-  const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted'), line = getComputedStyle(document.documentElement).getPropertyValue('--line');
-  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: line}); const t = el('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: muted}); t.textContent = fmtUSD(v); }
-  el('line', {x1: m.l, x2: W - m.r, y1: y(START), y2: y(START), stroke: muted, 'stroke-dasharray': '4 4'});
-  const nT = Math.min(6, eq.length); for (let i = 0; i < nT; i++) { const d = eq[Math.round(i * (eq.length - 1) / Math.max(nT - 1, 1))]; const t = el('text', {x: x(d.t), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nT - 1 ? 'end' : 'middle', 'font-size': 12, fill: muted}); t.textContent = d.date; }
-  el('path', {d: eq.map((d, i) => (i ? 'L' : 'M') + x(d.t) + ',' + y(d.v)).join(''), fill: 'none', stroke: getComputedStyle(document.documentElement).getPropertyValue('--accent'), 'stroke-width': 2});
-  const dot = el('circle', {r: 4, fill: getComputedStyle(document.documentElement).getPropertyValue('--accent'), visibility: 'hidden'});
-  svg.onpointermove = (e) => {
-    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
-    let best = eq[0]; for (const d of eq) if (Math.abs(x(d.t) - px) < Math.abs(x(best.t) - px)) best = d;
-    dot.setAttribute('cx', x(best.t)); dot.setAttribute('cy', y(best.v)); dot.setAttribute('visibility', 'visible');
-    tip.style.display = 'block'; tip.textContent = `${best.date}: ${fmtUSD(best.v, 2)} (${fmtPct(best.v / START - 1)})`;
-    const tx = Math.min(Math.max(x(best.t) * r.width / W - tip.offsetWidth / 2, 0), r.width - tip.offsetWidth);
-    tip.style.left = tx + 'px'; tip.style.top = Math.max(y(best.v) * r.height / H - 36, 0) + 'px';
+/* ---------- tiny SVG chart kit ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function frame(box) {
+  box.replaceChildren();
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('role', 'img'); box.appendChild(svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+  const W = box.clientWidth, H = box.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const el = (n, a, parent = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+  return {svg, tip, W, H, el};
+}
+function noData(box, msg) {
+  const {el, W, H, svg} = frame(box); svg.setAttribute('aria-label', msg);
+  const t = el('text', {x: W / 2, y: H / 2, 'text-anchor': 'middle'}); t.textContent = msg; t.style.fill = C('--amber');
+}
+function axes(f, lo, hi, fmt, m) {
+  const y = (v) => m.t + (hi - v) / (hi - lo || 1) * (f.H - m.t - m.b);
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4;
+    f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(v), y2: y(v), stroke: '#1f1f1f'});
+    const t = f.el('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}); t.textContent = fmt(v);
+  }
+  return y;
+}
+function showTip(f, box, x, y, text) {
+  f.tip.style.display = 'block'; f.tip.textContent = text;
+  const r = f.svg.getBoundingClientRect(), sx = r.width / f.W;
+  f.tip.style.left = Math.min(Math.max(x * sx - f.tip.offsetWidth / 2, 0), r.width - f.tip.offsetWidth) + 'px';
+  f.tip.style.top = Math.max(y * sx - 34, 0) + 'px';
+}
+function xLabels(f, pts, x, m, key = 'label') {
+  const n = Math.min(Math.max(Math.floor((f.W - m.l - m.r) / 90), 2), pts.length);
+  for (let i = 0; i < n; i++) {
+    const d = pts[Math.round(i * (pts.length - 1) / Math.max(n - 1, 1))];
+    const t = f.el('text', {x: x(d), y: f.H - 6, 'text-anchor': n === 1 ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}); t.textContent = d[key];
+  }
+}
+/* line chart: series = [{pts:[{x:number,label,v}], color, step?, area?}] */
+function lineChart(box, series, {fmt = (v) => v.toFixed(2), ref, lo, hi, label, tipFmt} = {}) {
+  const all = series.flatMap((s) => s.pts).filter((p) => isFinite(p.v));
+  if (all.length < 2) return noData(box, all.length ? 'ONE DAY OF DATA — NEEDS TWO' : 'NO DATA YET');
+  const f = frame(box); f.svg.setAttribute('aria-label', label || 'chart');
+  const vs = all.map((p) => p.v).concat(ref !== undefined ? [ref] : []);
+  let L = lo ?? Math.min(...vs), Hh = hi ?? Math.max(...vs); const pad = (Hh - L) * 0.08 || Math.abs(Hh) * 0.01 || 1; if (lo === undefined) L -= pad; if (hi === undefined) Hh += pad;
+  const probe = f.el('text', {x: -999, y: -999}); probe.textContent = fmt(Hh).length > fmt(L).length ? fmt(Hh) : fmt(L);
+  const m = {l: Math.ceil(probe.getComputedTextLength()) + 12, r: 10, t: 8, b: 22}; probe.remove();
+  const xs = all.map((p) => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const x = (p) => m.l + (p.x - x0) / (x1 - x0 || 1) * (f.W - m.l - m.r);
+  const y = axes(f, L, Hh, fmt, m);
+  if (ref !== undefined) f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(ref), y2: y(ref), stroke: C('--dim'), 'stroke-dasharray': '4 4'});
+  series.forEach((s) => {
+    const P = s.pts.filter((p) => isFinite(p.v)); if (!P.length) return;
+    let d = ''; P.forEach((p, i) => { d += i ? (s.step ? `H${x(p)}V${y(p.v)}` : `L${x(p)},${y(p.v)}`) : `M${x(p)},${y(p.v)}`; });
+    if (s.area) f.el('path', {d: d + `L${x(P[P.length - 1])},${y(s.area)}L${x(P[0])},${y(s.area)}Z`, fill: s.color, opacity: 0.18});
+    f.el('path', {d, fill: 'none', stroke: s.color, 'stroke-width': 2});
+  });
+  xLabels(f, series[0].pts, x, m);
+  const dot = f.el('circle', {r: 4, fill: C('--yellow'), visibility: 'hidden'});
+  f.svg.onpointermove = (e) => {
+    const r = f.svg.getBoundingClientRect(), mx = (e.clientX - r.left) * f.W / r.width;
+    let best = series[0].pts[0]; for (const p of series[0].pts) if (Math.abs(x(p) - mx) < Math.abs(x(best) - mx)) best = p;
+    dot.setAttribute('cx', x(best)); dot.setAttribute('cy', y(best.v)); dot.setAttribute('visibility', 'visible');
+    showTip(f, box, x(best), y(best.v), tipFmt ? tipFmt(best) : `${best.label}  ${series.map((s) => fmt((s.pts.find((p) => p.x === best.x) || {}).v ?? NaN)).join(' / ')}`);
   };
-  svg.onpointerleave = () => { tip.style.display = 'none'; dot.setAttribute('visibility', 'hidden'); };
+  f.svg.onpointerleave = () => { f.tip.style.display = 'none'; dot.setAttribute('visibility', 'hidden'); };
+}
+/* bar chart: bars = [{label, v, color?, tip?}], horizontal for categories */
+function barChart(box, bars, {fmt = (v) => v.toFixed(2), label, horizontal = false, xlab = true} = {}) {
+  bars = bars.filter((b) => isFinite(b.v));
+  if (!bars.length) return noData(box, 'NO DATA YET');
+  const f = frame(box); f.svg.setAttribute('aria-label', label || 'bars');
+  const col = (b) => b.color || (b.v >= 0 ? C('--up') : C('--down'));
+  const lo = Math.min(0, ...bars.map((b) => b.v)), hi = Math.max(0, ...bars.map((b) => b.v));
+  if (horizontal) {
+    const probe = f.el('text', {x: -999, y: -999}); let lw = 0; bars.forEach((b) => { probe.textContent = b.label; lw = Math.max(lw, probe.getComputedTextLength()); }); probe.remove();
+    const vw = 70, m = {l: lw + 12, r: vw, t: 4, b: 4}, bh = (f.H - m.t - m.b) / bars.length;
+    const x = (v) => m.l + (v - lo) / (hi - lo || 1) * (f.W - m.l - m.r);
+    f.el('line', {x1: x(0), x2: x(0), y1: m.t, y2: f.H - m.b, stroke: C('--dim')});
+    bars.forEach((b, i) => {
+      const yy = m.t + i * bh, r = f.el('rect', {x: Math.min(x(0), x(b.v)), y: yy + bh * 0.18, width: Math.max(Math.abs(x(b.v) - x(0)), 1), height: bh * 0.64, fill: col(b)});
+      const t = f.el('text', {x: m.l - 6, y: yy + bh / 2 + 4, 'text-anchor': 'end'}); t.textContent = b.label;
+      const tv = f.el('text', {x: Math.max(x(b.v), x(0)) + 4, y: yy + bh / 2 + 4}); tv.textContent = fmt(b.v); tv.style.fill = col(b);
+      r.onpointermove = () => showTip(f, box, x(b.v), yy, b.tip || `${b.label}  ${fmt(b.v)}`); r.onpointerleave = () => (f.tip.style.display = 'none');
+    });
+    return;
+  }
+  const probe = f.el('text', {x: -999, y: -999}); probe.textContent = fmt(hi).length > fmt(lo).length ? fmt(hi) : fmt(lo);
+  const m = {l: Math.ceil(probe.getComputedTextLength()) + 12, r: 8, t: 8, b: xlab ? 22 : 8}; probe.remove();
+  const y = axes(f, lo, hi, fmt, m), bw = (f.W - m.l - m.r) / bars.length;
+  f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(0), y2: y(0), stroke: C('--dim')});
+  bars.forEach((b, i) => {
+    const xx = m.l + i * bw, r = f.el('rect', {x: xx + bw * 0.12, width: Math.max(bw * 0.76, 1), y: Math.min(y(0), y(b.v)), height: Math.max(Math.abs(y(b.v) - y(0)), 1), fill: col(b)});
+    r.onpointermove = () => showTip(f, box, xx + bw / 2, y(b.v), b.tip || `${b.label}  ${fmt(b.v)}`); r.onpointerleave = () => (f.tip.style.display = 'none');
+  });
+  if (xlab) xLabels(f, bars.map((b, i) => ({...b, i})), (d) => m.l + d.i * bw + bw / 2, m);
 }
 
-(async () => {
-  const [eqR, pos, fut, fills, trades, log] = await Promise.all([load('equity.csv'), load('positions.csv'), load('futures.csv'), load('logs/fills.csv'), load('logs/trades.csv'), load('logs/targets.csv')]);
-  const eq = eqR.map((r) => ({date: r.date, v: num(r.equity), t: Date.parse(r.date + 'T00:00:00Z')})).filter((d) => isFinite(d.v));
+/* ---------- page ---------- */
+let STATE = null;
+function tick() {
+  const d = new Date(), ny = d.toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour12: false});
+  $('clock').textContent = `NY ${ny} · UTC ${d.toISOString().slice(11, 19)} · ${d.toISOString().slice(0, 10)}`;
+}
+setInterval(tick, 1000); tick();
+
+function enrichTrades(trades, fills) {
+  return trades.map((t) => {
+    let pnl = num(t.pnl), sh = num(t.shares);
+    if (!isFinite(sh)) { const f = fills.find((f) => f.ticker === t.ticker && String(f.date) === String(t.entry_date) && /buy|short/.test(f.action)); sh = f ? num(f.shares) : NaN; }
+    if (!isFinite(pnl) && isFinite(sh) && !local(t.ticker)) pnl = (t.system === 'C' ? -1 : 1) * sh * (num(t.exit) - num(t.entry));
+    return {...t, pnl, sh, r: num(t.ret), hold: days(t.entry_date, t.exit_date)};
+  });
+}
+
+function render(S) {
+  const {eq, pos, fut, fills, trades, log, ord} = S;
   const last = eq[eq.length - 1], prev = eq[eq.length - 2], first = eq[0];
+  const start = first ? first.v : START;
+  let peak = -Infinity; const dd = eq.map((d) => { peak = Math.max(peak, d.v); return {...d, v: d.v / peak - 1}; });
+  const maxdd = dd.length ? Math.min(...dd.map((d) => d.v)) : NaN;
+  const dayR = eq.slice(1).map((d, i) => ({...d, v: d.v / eq[i].v - 1}));
+  const T = enrichTrades(trades, fills);
+  const W = T.filter((t) => t.r > 0), Lo = T.filter((t) => t.r <= 0);
+  const realized = T.reduce((a, t) => a + (isFinite(t.pnl) ? t.pnl : 0), 0);
+  const unr = (r) => (r.system === 'C' ? -1 : 1) * (num(r.last_px) - num(r.entry_price)) * num(r.shares) * (num(r.fx) || 1);
+  const unreal = pos.reduce((a, r) => a + (isFinite(unr(r)) ? unr(r) : 0), 0);
+  const avg = (a, k) => a.length ? a.reduce((s, t) => s + (isFinite(t[k]) ? t[k] : 0), 0) / a.length : NaN;
+
   if (last) {
-    const start = first ? first.v : START;
-    let peak = -Infinity, dd = 0; eq.forEach((d) => { peak = Math.max(peak, d.v); dd = Math.min(dd, d.v / peak - 1); });
-    const tot = last.v / start - 1, day = prev ? last.v / prev.v - 1 : NaN;
-    const days = Math.round((last.t - first.t) / 864e5);
-    $('c-eq').textContent = fmtUSD(last.v, 2); $('c-eq-s').textContent = `on ${last.date}`;
-    $('c-ret').textContent = fmtPct(tot); $('c-ret').className = 'v ' + cls(tot); $('c-ret-s').textContent = `${fmtUSD(last.v - start, 2)} since ${first.date} (${eq.length} sessions)`;
-    $('c-day').textContent = fmtPct(day); $('c-day').className = 'v ' + cls(day); $('c-day-s').textContent = prev ? `${fmtUSD(last.v - prev.v, 2)} vs ${prev.date}` : '';
-    $('c-dd').textContent = fmtPct(dd); $('c-dd').className = 'v ' + cls(dd);
-    $('summary').textContent = `The account is ${tot >= 0 ? 'up' : 'down'} ${fmtPct(Math.abs(tot)).replace('+', '')} since it opened on ${first.date} (${days} calendar days); last session ${last.date}.`;
-    $('updated').textContent = last.date;
-  } else $('summary').textContent = 'No account data found yet.';
-  chart(eq); addEventListener('resize', () => chart(eq));
-
-  const rets = trades.map((t) => num(t.ret)).filter(isFinite), wins = rets.filter((r) => r > 0).length;
-  $('c-tr').textContent = trades.length;
-  $('c-tr-s').textContent = rets.length ? `${Math.round(wins / rets.length * 100)}% winners · avg ${fmtPct(rets.reduce((a, b) => a + b, 0) / rets.length)}` : 'none closed yet';
-  const futHeld = fut.filter((f) => num(f.qty) !== 0);
-  $('c-op').textContent = pos.length; $('c-op-s').textContent = futHeld.length ? 'futures: ' + futHeld.map((f) => `${f.qty} ${f.contract}`).join(', ') : 'no futures held';
-
-  const pnl = (r) => { const px = num(r.last_px), en = num(r.entry_price), sh = num(r.shares), side = r.system === 'C' ? -1 : 1; return side * (px - en) * sh * (num(r.fx) || 1); };
-  table($('t-pos'), pos, [['ticker', 'Ticker'], ['system', 'System'], ['entry_date', 'Since'], ['entry_price', 'Entry', 1, px],
-    ['last_px', 'Last', 1, px], ['shares', 'Shares', 1, (v) => num(v).toLocaleString()], ['stop', 'Stop', 1, px],
-    [(r) => pnl(r), 'Profit / loss', 1, (v) => ({text: fmtUSD(v, 2), cls: cls(v)})], [(r) => (r.system === 'C' ? -1 : 1) * (num(r.last_px) / num(r.entry_price) - 1), 'Return', 1, (v) => ({text: fmtPct(v), cls: cls(v)})], ['sector', 'Sector']], 'No open stock positions.');
-  table($('t-fut'), futHeld, [['contract', 'Contract'], ['qty', 'Contracts', 1]], 'No futures held.');
+    set('k-eq', usd(last.v)); set('k-eq-s', `as of ${last.date}`);
+    set('k-pl', susd(last.v - start), cls(last.v - start)); set('k-pl-s', `${pct(last.v / start - 1)} since ${first.date}`);
+    set('k-day', prev ? susd(last.v - prev.v) : '—', prev ? cls(last.v - prev.v) : ''); set('k-day-s', prev ? `${pct(last.v / prev.v - 1)} vs ${prev.date}` : 'first day');
+    set('k-dd', pct(maxdd), cls(maxdd));
+    set('asof', `last session ${last.date} · ${eq.length} sessions`);
+  }
+  set('k-real', susd(realized), cls(realized)); set('k-real-s', `${T.length} closed trades`);
+  set('k-unr', susd(unreal), cls(unreal)); set('k-unr-s', `${pos.length} open positions`);
+  set('k-win', T.length ? (W.length / T.length * 100).toFixed(0) + '%' : '—'); set('k-win-s', `${W.length} wins · ${Lo.length} losses`);
+  set('k-wl', T.length ? `${pct(avg(W, 'r'), 1)} / ${pct(avg(Lo, 'r'), 1)}` : '—'); set('k-wl-s', T.length ? `${susd(avg(W, 'pnl'), 0)} / ${susd(avg(Lo, 'pnl'), 0)} per trade` : 'no closed trades yet');
 
   const lastLog = log[log.length - 1];
-  if (lastLog) {
-    $('h-orders').textContent = `Orders for ${lastLog.for_day}`;
-    $('report').href = `https://github.com/beltranrodgab-gif/fractales-finanzas/blob/claude/gifted-galileo-tms08q/out/report_${lastLog.for_day}.md`;
-    if (lastLog.kill) { $('kill').hidden = false; $('kill').className = 'kill on'; $('kill').textContent = 'Kill switch: ' + lastLog.kill; }
-    const ord = await load(`out/orders_${lastLog.for_day}.csv`);
-    table($('t-ord'), ord, [['system', 'System'], ['ticker', 'Ticker'], ['action', 'Action'], ['limit', 'Limit', 1, px],
-      ['shares', 'Shares', 1, (v) => v === '' ? '' : num(v).toLocaleString()], ['stop', 'Stop', 1, px], ['note', 'Why']], 'No orders for this session.');
-  } else table($('t-ord'), [], [], 'No orders yet.');
+  const tape = [];
+  if (last) tape.push(['EQUITY', usd(last.v)], ['TOTAL', pct(last.v / start - 1)]);
+  if (prev) tape.push(['DAY', pct(last.v / prev.v - 1)]);
+  if (lastLog) tape.push(['STATE', `${lastLog.state}/5`], ['STRESS Z', lastLog.stress_z], ['GROSS', lastLog.gross], ['ORDERS', `${lastLog.n_orders} for ${lastLog.for_day}`], ['KILL', lastLog.kill || 'CLEAR']);
+  tape.push(['WIN RATE', T.length ? (W.length / T.length * 100).toFixed(0) + '%' : '—'], ['OPEN', pos.length], ['REALIZED', susd(realized, 0)]);
+  const tp = $('tape'); tp.replaceChildren();
+  for (let k = 0; k < 2; k++) tape.forEach(([a, b]) => { const s = document.createElement('span'), bb = document.createElement('b'); bb.textContent = a; s.append(bb, String(b)); tp.appendChild(s); });
 
-  table($('t-fills'), fills.slice(-40).reverse(), [['date', 'Date'], ['system', 'System'], ['ticker', 'Ticker'], ['action', 'Action'], ['shares', 'Shares', 1, (v) => num(v).toLocaleString()],
-    ['price', 'Price', 1, px], ['cost', 'Costs', 1, (v) => fmtUSD(num(v), 2)], ['reason', 'Note']], 'No executions yet.');
-  table($('t-trades'), trades.slice(-40).reverse(), [['exit_date', 'Closed'], ['system', 'System'], ['ticker', 'Ticker'], ['entry_date', 'Opened'],
-    ['ret', 'Return', 1, (v) => ({text: fmtPct(num(v)), cls: cls(num(v))})]], 'No closed trades yet.');
-  table($('t-log'), log.slice(-20).reverse(), [['date', 'Date'], ['state', 'Market state (0 calm – 5 wild)', 1], ['stress_z', 'Stress z', 1], ['gross', 'Gross exposure', 1], ['beta', 'Stock exposure', 1],
-    ['equity', 'Equity', 1, (v) => fmtUSD(num(v), 2)], ['n_orders', 'Orders', 1], ['kill', 'Kill switch', 0, (v) => v || 'clear']], 'No log yet.');
-})();
+  if (lastLog && lastLog.kill) { $('kill').hidden = false; $('kill').textContent = 'KILL SWITCH: ' + lastLog.kill; }
+  if (lastLog) { $('report').href = `${REPO}out/report_${lastLog.for_day}.md`; set('h-ord', `Orders for ${lastLog.for_day}`); }
+
+  const P = (arr) => arr.map((d) => ({x: d.t, label: d.date, v: d.v}));
+  lineChart($('ch-eq'), [{pts: P(eq), color: C('--amber'), area: Math.min(...eq.map((d) => d.v), START)}], {fmt: (v) => usd(v, 0), ref: START, label: 'Equity curve', tipFmt: (p) => `${p.label}  ${usd(p.v)}  ${pct(p.v / START - 1)}`});
+  lineChart($('ch-dd'), [{pts: P(dd), color: C('--down'), area: 0}], {fmt: (v) => pct(v, 2), hi: 0, label: 'Drawdown'});
+  barChart($('ch-day'), dayR.map((d) => ({label: d.date, v: d.v, tip: `${d.date}  ${pct(d.v)}`})), {fmt: (v) => pct(v, 2), label: 'Daily returns'});
+  const Tp = T.filter((t) => isFinite(t.pnl) || isFinite(t.r));
+  const usePnl = Tp.some((t) => isFinite(t.pnl));
+  barChart($('ch-trade'), Tp.map((t) => ({label: t.exit_date, v: usePnl ? t.pnl : t.r, tip: `${t.ticker} (${t.system}) ${t.exit_date}  ${susd(t.pnl)}  ${pct(t.r)}`})), {fmt: usePnl ? (v) => usd(v, 0) : (v) => pct(v, 1), label: 'P&L per trade'});
+  let cum = 0; const cumPts = T.filter((t) => isFinite(t.pnl)).map((t, i) => ({x: i, label: t.exit_date, v: (cum += t.pnl)}));
+  lineChart($('ch-cum'), [{pts: cumPts, color: C('--cyan'), area: 0}], {fmt: (v) => usd(v, 0), ref: 0, label: 'Cumulative realized P&L', tipFmt: (p) => `trade ${p.x + 1} · ${p.label}  ${susd(p.v)}`});
+
+  const sys = {}; T.forEach((t) => { const s = sys[t.system] ||= {n: 0, w: 0, pnl: 0, r: 0, hold: 0}; s.n++; s.w += t.r > 0; s.pnl += isFinite(t.pnl) ? t.pnl : 0; s.r += isFinite(t.r) ? t.r : 0; s.hold += t.hold || 0; });
+  const sysRows = Object.entries(sys).map(([k, s]) => ({system: k, ...s}));
+  barChart($('ch-sys'), sysRows.map((s) => ({label: s.system, v: s.pnl, tip: `${s.system}: ${susd(s.pnl)} over ${s.n} trades`})), {fmt: (v) => usd(v, 0), horizontal: true, label: 'P&L by system'});
+  table($('t-sys'), sysRows, [['system', 'Sys'], ['n', 'Trades', 1], [(s) => s.w / s.n, 'Win %', 1, (v) => (v * 100).toFixed(0) + '%'], [(s) => s.r / s.n, 'Avg ret', 1, (v) => ({text: pct(v), cls: cls(v)})],
+    ['pnl', 'P&L', 1, (v) => ({text: susd(v), cls: cls(v)})], [(s) => s.hold / s.n, 'Avg days', 1, (v) => v.toFixed(1)]], 'No closed trades yet.');
+
+  const LP = (k) => log.map((r) => ({x: Date.parse(r.date + 'T00:00:00Z'), label: r.date, v: num(r[k])}));
+  lineChart($('ch-exp'), [{pts: LP('gross'), color: C('--amber'), step: true}, {pts: LP('beta'), color: C('--cyan'), step: true}], {fmt: (v) => v.toFixed(2), ref: 1.5, label: 'Exposure', tipFmt: (p) => { const r = log.find((l) => l.date === p.label); return `${p.label}  gross ${r.gross} · stocks ${r.beta}`; }});
+  lineChart($('ch-state'), [{pts: LP('state'), color: C('--yellow'), step: true}, {pts: LP('stress_z'), color: C('--down')}], {fmt: (v) => v.toFixed(1), lo: Math.min(-1, ...log.map((r) => num(r.stress_z)).filter(isFinite)), hi: 5, label: 'Market state', tipFmt: (p) => { const r = log.find((l) => l.date === p.label); return `${p.label}  state ${r.state} · stress z ${r.stress_z}`; }});
+  if (lastLog) barChart($('ch-w'), ['A', 'B', 'C', 'H', 'T', 'M', 'TOM', 'AI', 'FOMC'].map((k) => ({label: k, v: num(lastLog['w_' + k]), color: C('--amber')})), {fmt: (v) => v.toFixed(2), horizontal: true, label: 'Sleeve weights'});
+  else noData($('ch-w'), 'NO DATA YET');
+
+  const wl = (t) => { const s = document.createElement('span'); s.className = 'tag ' + (t.r > 0 ? 'w' : 'l'); s.textContent = t.r > 0 ? 'WIN' : 'LOSS'; return s; };
+  set('blot-s', T.length ? `${T.length} trades · realized ${susd(realized)}` : '');
+  table($('t-trades'), T.slice().reverse(), [[(t) => t, 'W/L', 0, (t) => wl(t)], ['exit_date', 'Closed'], ['ticker', 'Ticker'], ['system', 'Sys'], ['entry_date', 'Opened'], ['hold', 'Days', 1],
+    ['entry', 'Entry', 1, px], ['exit', 'Exit', 1, px], ['sh', 'Shares', 1, (v) => isFinite(v) ? v.toLocaleString() : '—'],
+    ['r', 'Return', 1, (v) => ({text: pct(v), cls: cls(v)})], ['pnl', 'P&L $', 1, (v) => ({text: susd(v), cls: cls(v)})], ['reason', 'Exit']], 'NO CLOSED TRADES YET — the first appear after orders fill and exit.');
+  table($('t-pos'), pos, [['ticker', 'Ticker'], ['system', 'Sys'], ['entry_date', 'Since'], [(r) => days(r.entry_date, last ? last.date : r.entry_date), 'Days', 1], ['entry_price', 'Entry', 1, px], ['last_px', 'Last', 1, px],
+    ['shares', 'Shares', 1, (v) => num(v).toLocaleString()], ['stop', 'Stop', 1, px], [(r) => unr(r), 'Unreal $', 1, (v) => ({text: susd(v), cls: cls(v)})],
+    [(r) => (r.system === 'C' ? -1 : 1) * (num(r.last_px) / num(r.entry_price) - 1), 'Return', 1, (v) => ({text: pct(v), cls: cls(v)})], ['sector', 'Sector']].concat([]),
+    fut.filter((f) => num(f.qty)).length ? 'No stock positions · futures: ' + fut.filter((f) => num(f.qty)).map((f) => `${f.qty} ${f.contract}`).join(', ') : 'NO OPEN POSITIONS');
+  set('ord-s', ord.length ? `${ord.length} orders` : '');
+  table($('t-ord'), ord, [['system', 'Sys'], ['ticker', 'Ticker'], ['action', 'Action'], ['limit', 'Limit', 1, px], ['shares', 'Shares', 1, (v) => v === '' ? '' : num(v).toLocaleString()], ['stop', 'Stop', 1, px], ['sector', 'Sector'], ['note', 'Why']], 'NO ORDERS');
+  table($('t-fills'), fills.slice(-60).reverse(), [['date', 'Date'], ['system', 'Sys'], ['ticker', 'Ticker'], ['action', 'Action'], ['shares', 'Shares', 1, (v) => num(v).toLocaleString()], ['price', 'Price', 1, px], ['cost', 'Cost', 1, (v) => usd(num(v))], ['reason', 'Note']], 'NO EXECUTIONS YET');
+  table($('t-log'), log.slice().reverse(), [['date', 'Date'], ['state', 'State', 1], ['stress_z', 'Stress z', 1], ['gross', 'Gross', 1], ['beta', 'Stocks', 1], ['equity', 'Equity', 1, (v) => usd(num(v))], ['n_orders', 'Orders', 1], ['kill', 'Kill', 0, (v) => v || 'clear']], 'NO LOG YET');
+}
+
+async function refresh() {
+  const [eqR, pos, fut, fills, trades, log] = await Promise.all([load('equity.csv'), load('positions.csv'), load('futures.csv'), load('logs/fills.csv'), load('logs/trades.csv'), load('logs/targets.csv')]);
+  const eq = eqR.map((r) => ({date: r.date, v: num(r.equity), t: Date.parse(r.date + 'T00:00:00Z')})).filter((d) => isFinite(d.v));
+  const lastLog = log[log.length - 1];
+  const ord = lastLog ? await load(`out/orders_${lastLog.for_day}.csv`) : [];
+  STATE = {eq, pos, fut, fills, trades, log, ord};
+  render(STATE);
+}
+refresh(); setInterval(refresh, 5 * 60 * 1000);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => STATE && render(STATE), 150); });
 </script>
 </body>
 </html>
