@@ -64,3 +64,28 @@ def with_changes(F, lag=20):
     return np.column_stack([F, D])
 
 ALL_NAMES = NAMES + [f"{n}_chg20" for n in NAMES]
+
+def fourier_lowpass(x, window=256, min_period=21):
+    """Causal Fourier low-pass (TRIALS.md row 65, as amended): at each day t, the past `window` values ending at t are
+    linearly detrended and MIRRORED (window + its reverse, so the FFT's wrap-around has no jump: without this the value
+    at t rings badly — Gibbs effect — and the filter adds more error than it removes), real-FFT'd, every cycle shorter
+    than `min_period` days is zeroed, inverse-FFT'd, the trend is added back, and ONLY the value at t is kept.
+    Nothing after t is used. NaN until a full window of finite values exists."""
+    x = np.asarray(x, float); T = len(x); out = np.full(T, np.nan)
+    if T < window:
+        return out
+    V = sliding_window_view(x, window)                       # V[j] ends at t = j + window − 1
+    ok = np.isfinite(V).all(1)
+    if not ok.any():
+        return out
+    W = V[ok]
+    u = np.arange(window) - (window - 1) / 2
+    a = W.mean(1); b = (W * u).sum(1) / (u ** 2).sum()           # linear trend a + b·u
+    D = W - a[:, None] - b[:, None] * u
+    M = np.concatenate([D, D[:, ::-1]], axis=1); n = M.shape[1]              # mirrored: continuous wrap-around
+    F = np.fft.rfft(M, axis=1)
+    k = np.arange(F.shape[1]); keep = (k == 0) | (n / np.maximum(k, 1) >= min_period)
+    F[:, ~keep] = 0
+    smooth = np.fft.irfft(F, n=n, axis=1)[:, window - 1] + a + b * u[-1]
+    out[np.arange(window - 1, T)[ok]] = smooth
+    return out

@@ -9,9 +9,9 @@ on:
     inputs:
       script:
         description: "trial script"
-        default: "fund_v23_fourier.py"
+        default: "fund_v24_regimes.py"
         type: choice
-        options: ["fund_v23_fourier.py", "fund_v21_sec.py"]
+        options: ["fund_v24_regimes.py", "fund_v23_fourier.py", "fund_v21_sec.py"]
   push:
     branches: ["claude/**"]
     paths: [".github/workflows/trial.yml"]
@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: trial-${{ github.ref_name }}-${{ inputs.script || 'fund_v23_fourier.py' }}
+  group: trial-${{ github.ref_name }}-${{ inputs.script || 'fund_v24_regimes.py' }}
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      SCRIPT: ${{ inputs.script || 'fund_v23_fourier.py' }}
+      SCRIPT: ${{ inputs.script || 'fund_v24_regimes.py' }}
     steps:
       - uses: actions/checkout@v4
 
