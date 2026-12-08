@@ -44,17 +44,24 @@ def ticker_list():
 
 def fetch(t):
     """DataFrame(adj, raw, dv) or None (no data / never tradable)."""
-    for attempt in range(6):
+    attempt = limited = 0
+    while attempt < 6:
+        attempt += 1
         try:
             r = S.get(PRICE_URL.format(t=t), params=dict(startDate=START, format="csv", columns="date,close,adjClose,volume"), timeout=60)
         except requests.RequestException:
-            time.sleep(5 * (attempt + 1)); continue
-        if r.status_code == 429:
-            time.sleep(60 * (attempt + 1)); continue
-        if r.status_code == 404 or not r.text.startswith("date"):
+            time.sleep(5 * attempt); continue
+        if r.status_code == 429 or "request allocation" in r.text[:300] or r.text.startswith("Error"):
+            print(f"  rate limit ({t}): waiting 5 min", flush=True); time.sleep(300); limited += 1
+            if limited > 30:
+                raise RuntimeError("Tiingo rate limit did not clear in 2.5 h")
+            attempt -= 1; continue
+        if r.status_code == 404:
             return None
         if r.status_code != 200:
-            time.sleep(5 * (attempt + 1)); continue
+            time.sleep(5 * attempt); continue
+        if not r.text.startswith("date"):
+            return None
         x = pd.read_csv(io.StringIO(r.text), parse_dates=["date"]).set_index("date")
         if len(x) < 300:
             return None
