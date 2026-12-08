@@ -1,0 +1,7 @@
+family,period,beats_engine_on_both_outcomes,regimes_as_stable,passes
+R raw,2003-2012,False,True,False
+R raw,2013-2026,False,True,False
+F Fourier-filtered,2003-2012,False,True,False
+F Fourier-filtered,2013-2026,False,True,False
+S raw + spectral,2003-2012,False,True,False
+S raw + spectral,2013-2026,False,True,False

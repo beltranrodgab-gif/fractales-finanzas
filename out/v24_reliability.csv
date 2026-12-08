@@ -1,0 +1,97 @@
+version,year,flip_rate,mean_duration,near_duplicates,empty_states
+engine (frozen 6-state),2003,0.6533864541832669,1.5272727272727273,1,0
+R raw | chosen K,2003,0.05976095617529881,15.75,0,0
+F Fourier-filtered | chosen K,2003,0.04780876494023904,19.384615384615383,0,0
+S raw + spectral | chosen K,2003,0.01195219123505976,63.0,0,0
+engine (frozen 6-state),2004,0.38645418326693226,2.5714285714285716,2,1
+R raw | chosen K,2004,0.00398406374501992,126.0,0,0
+F Fourier-filtered | chosen K,2004,0.01593625498007968,50.4,0,0
+S raw + spectral | chosen K,2004,0.027888446215139442,31.5,0,0
+engine (frozen 6-state),2005,1.0,1.0,1,0
+R raw | chosen K,2005,0.0,252.0,0,0
+F Fourier-filtered | chosen K,2005,0.0,252.0,0,0
+S raw + spectral | chosen K,2005,0.02390438247011952,36.0,0,0
+engine (frozen 6-state),2006,0.0,251.0,1,1
+R raw | chosen K,2006,0.0,251.0,0,0
+F Fourier-filtered | chosen K,2006,0.016,50.2,0,0
+S raw + spectral | chosen K,2006,0.02,41.833333333333336,0,0
+engine (frozen 6-state),2007,0.464,2.1452991452991452,1,0
+R raw | chosen K,2007,0.012,62.75,0,0
+F Fourier-filtered | chosen K,2007,0.012,62.75,0,0
+S raw + spectral | chosen K,2007,0.0,251.0,0,0
+engine (frozen 6-state),2008,0.027777777777777776,31.625,0,0
+R raw | chosen K,2008,0.0,253.0,0,0
+F Fourier-filtered | chosen K,2008,0.0,253.0,0,0
+S raw + spectral | chosen K,2008,0.0,253.0,0,0
+engine (frozen 6-state),2009,0.01593625498007968,50.4,0,0
+R raw | chosen K,2009,0.01195219123505976,63.0,0,0
+F Fourier-filtered | chosen K,2009,0.00398406374501992,126.0,0,0
+S raw + spectral | chosen K,2009,0.00398406374501992,126.0,0,0
+engine (frozen 6-state),2010,0.30278884462151395,3.272727272727273,1,0
+R raw | chosen K,2010,0.01593625498007968,50.4,0,0
+F Fourier-filtered | chosen K,2010,0.01593625498007968,50.4,0,0
+S raw + spectral | chosen K,2010,0.027888446215139442,31.5,0,0
+engine (frozen 6-state),2011,0.6613545816733067,1.5089820359281436,2,1
+R raw | chosen K,2011,0.00398406374501992,126.0,0,0
+F Fourier-filtered | chosen K,2011,0.01195219123505976,63.0,0,0
+S raw + spectral | chosen K,2011,0.0199203187250996,42.0,0,0
+engine (frozen 6-state),2012,0.024096385542168676,35.714285714285715,1,0
+R raw | chosen K,2012,0.020080321285140562,41.666666666666664,0,0
+F Fourier-filtered | chosen K,2012,0.028112449799196786,31.25,0,0
+S raw + spectral | chosen K,2012,0.012048192771084338,62.5,0,0
+engine (frozen 6-state),2013,0.9043824701195219,1.105263157894737,1,0
+R raw | chosen K,2013,0.0,252.0,0,0
+F Fourier-filtered | chosen K,2013,0.0,252.0,0,0
+S raw + spectral | chosen K,2013,0.00796812749003984,84.0,0,0
+engine (frozen 6-state),2014,0.05179282868525897,18.0,0,0
+R raw | chosen K,2014,0.01593625498007968,50.4,0,0
+F Fourier-filtered | chosen K,2014,0.01593625498007968,50.4,0,0
+S raw + spectral | chosen K,2014,0.01593625498007968,50.4,0,0
+engine (frozen 6-state),2015,0.30278884462151395,3.272727272727273,1,0
+R raw | chosen K,2015,0.01593625498007968,50.4,0,0
+F Fourier-filtered | chosen K,2015,0.00796812749003984,84.0,0,0
+S raw + spectral | chosen K,2015,0.01593625498007968,50.4,0,0
+engine (frozen 6-state),2016,0.08366533864541832,11.454545454545455,1,0
+R raw | chosen K,2016,0.03187250996015936,28.0,0,0
+F Fourier-filtered | chosen K,2016,0.03187250996015936,28.0,0,0
+S raw + spectral | chosen K,2016,0.03187250996015936,28.0,0,0
+engine (frozen 6-state),2017,0.0,251.0,1,0
+R raw | chosen K,2017,0.0,251.0,0,0
+F Fourier-filtered | chosen K,2017,0.0,251.0,0,0
+S raw + spectral | chosen K,2017,0.0,251.0,0,0
+engine (frozen 6-state),2018,0.356,2.7888888888888888,1,0
+R raw | chosen K,2018,0.036,25.1,0,0
+F Fourier-filtered | chosen K,2018,0.02,41.833333333333336,0,0
+S raw + spectral | chosen K,2018,0.02,41.833333333333336,0,0
+engine (frozen 6-state),2019,0.42231075697211157,2.3551401869158877,1,0
+R raw | chosen K,2019,0.05179282868525897,18.0,0,0
+F Fourier-filtered | chosen K,2019,0.035856573705179286,25.2,0,0
+S raw + spectral | chosen K,2019,0.00398406374501992,126.0,0,0
+engine (frozen 6-state),2020,0.07142857142857142,13.31578947368421,1,0
+R raw | chosen K,2020,0.003968253968253968,126.5,0,0
+F Fourier-filtered | chosen K,2020,0.003968253968253968,126.5,0,0
+S raw + spectral | chosen K,2020,0.023809523809523808,36.142857142857146,0,0
+engine (frozen 6-state),2021,0.32270916334661354,3.073170731707317,1,0
+R raw | chosen K,2021,0.0199203187250996,42.0,0,0
+F Fourier-filtered | chosen K,2021,0.027888446215139442,31.5,0,0
+S raw + spectral | chosen K,2021,0.00398406374501992,126.0,0,0
+engine (frozen 6-state),2022,0.064,14.764705882352942,1,0
+R raw | chosen K,2022,0.012,62.75,0,0
+F Fourier-filtered | chosen K,2022,0.012,62.75,0,0
+S raw + spectral | chosen K,2022,0.008,83.66666666666667,0,0
+engine (frozen 6-state),2023,0.357429718875502,2.7777777777777777,1,0
+R raw | chosen K,2023,0.012048192771084338,62.5,0,0
+F Fourier-filtered | chosen K,2023,0.012048192771084338,62.5,0,0
+S raw + spectral | chosen K,2023,0.028112449799196786,31.25,0,0
+engine (frozen 6-state),2024,0.3107569721115538,3.189873417721519,4,1
+R raw | chosen K,2024,0.00796812749003984,84.0,0,0
+F Fourier-filtered | chosen K,2024,0.00796812749003984,84.0,0,0
+S raw + spectral | chosen K,2024,0.00796812749003984,84.0,0,0
+engine (frozen 6-state),2025,0.060240963855421686,15.625,1,0
+R raw | chosen K,2025,0.008032128514056224,83.33333333333333,0,0
+F Fourier-filtered | chosen K,2025,0.008032128514056224,83.33333333333333,0,0
+S raw + spectral | chosen K,2025,0.008032128514056224,83.33333333333333,0,0
+engine (frozen 6-state),2026,0.01282051282051282,58.75,1,0
+R raw | chosen K,2026,0.01282051282051282,58.75,0,0
+F Fourier-filtered | chosen K,2026,0.01282051282051282,58.75,0,0
+S raw + spectral | chosen K,2026,0.01282051282051282,58.75,0,0
