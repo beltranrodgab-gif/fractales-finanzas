@@ -36,6 +36,29 @@ def load_tiingo(cache="data_cache/tiingo", start="1998-01-01"):
     C = A.reindex(dates).astype("float64"); C = C.where(C > 0)
     return C, DV.reindex(dates)[C.columns].astype("float64"), P.reindex(dates)[C.columns].astype("float64"), spy.reindex(dates).astype("float64")
 
+def clean_tiingo(C, DV, P, log=print):
+    """TRIALS.md row 68 cleaning rules (fixed before the run). Returns cleaned (C, DV, P)."""
+    keep = [t for t in C.columns if not (str(t).startswith("Z") and str(t).endswith("ZZT"))]      # (1) test symbols
+    log(f"clean (1): dropped {C.shape[1] - len(keep)} exchange test symbols")
+    C, DV, P = C[keep], DV[keep], P[keep]
+    bad = (P <= 0.01) | (P > 10_000) | (C <= 0)                                                   # (2) impossible prices
+    bad = bad & C.notna()
+    log(f"clean (2): {int(bad.values.sum()):,} impossible prices")
+    L, ln3, ln10 = np.log(C.where(~bad)), np.log(3), np.log(10)
+    for i in (1, 2):                                                                               # (3) spike-and-revert, twice
+        r = L.diff(); nxt = r.shift(-1)
+        sp = ((r > ln3) & (nxt < -ln3)) | ((r < -ln3) & (nxt > ln3))
+        log(f"clean (3) pass {i}: {int(sp.values.sum()):,} spike-and-revert days")
+        bad |= sp; L = L.where(~sp)
+    big = L.diff().abs() > ln10                                                                    # (4) remaining huge jumps
+    log(f"clean (4): {int(big.values.sum()):,} remaining one-day moves beyond x10 / /10 made gaps")
+    bad |= big
+    C, P = C.where(~bad), P.where(~bad)                                                            # (5)
+    blind = bad.astype(np.int8).rolling(20, min_periods=1).max().astype(bool)
+    DV = DV.where(~blind)
+    log(f"clean (5): {int(bad.values.sum()):,} bad prices removed; dollar volume unknown on {int(blind.values.sum()):,} stock-days")
+    return C, DV, P
+
 def universe(C, DV, cfg, P=None):
     """Point-in-time tradable mask: price, 20-day average dollar volume, enough history (all known at day t).
     P: prices for the $ filter (row 67: unadjusted closes); default C (split-adjusted — lets reverse-split stocks in)."""

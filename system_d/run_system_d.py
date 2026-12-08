@@ -8,7 +8,7 @@
 import argparse, io, contextlib, time, warnings, gc
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
-from .data import load_config, load_prices, load_tiingo, shuffle_time, shift_circular
+from .data import load_config, load_prices, load_tiingo, clean_tiingo, shuffle_time, shift_circular
 from .pipeline import run
 from .validate import report, overfit_flag, beats_control
 
@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
     ap.add_argument("--neutral", action="store_true"); ap.add_argument("--awareness", action="store_true")
     ap.add_argument("--source", choices=["yahoo", "tiingo"], default="yahoo")      # tiingo: TRIALS.md row 67
+    ap.add_argument("--clean", action="store_true")                                  # tiingo + row 68 cleaning rules
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
@@ -32,13 +33,15 @@ def main():
     P = SPYC = None
     if a.source == "tiingo":
         C, DV, P, SPYC = load_tiingo(start=cfg["data"]["start"]); row = 67
+        if a.clean:
+            C, DV, P = clean_tiingo(C, DV, P, log); row = 68
     else:
         C, DV = load_prices(start=cfg["data"]["start"])
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
         P = None if P is None else P[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
-    tag = ("_tiingo" if a.source == "tiingo" else "") + ("_pca" if a.pca else "") + ("_neutral" if a.neutral else "") + ("_aw" if a.awareness else "") + ("_quick" if a.quick else "")
+    tag = ("_tiingo" if a.source == "tiingo" else "") + ("_clean" if a.clean else "") + ("_pca" if a.pca else "") + ("_neutral" if a.neutral else "") + ("_aw" if a.awareness else "") + ("_quick" if a.quick else "")
     aw = None
     if a.awareness:
         from .neutral import load_awareness
@@ -96,7 +99,7 @@ def main():
     for k, v in flags.items():
         print(f"{k}: {'EDGE ON RANDOMIZED DATA → OVERFIT / LEAK FLAG' if v else 'no edge (good)' if v is not None else 'not run'}")
     beat = {}
-    if row in (62, 67) and not a.no_controls:
+    if row in (62, 67, 68) and not a.no_controls:
         rr = REP[REP.run == "real | chosen"]
         for lab in ["control: shuffled in time", "control: shifted between stocks"]:
             b = beats_control(trades_by["real"], rr, trades_by[lab], REP[REP.run == f"{lab} | chosen"], periods, vc["bootstrap"], vc["seed"])
@@ -122,10 +125,10 @@ def main():
         f = FD.set_index(["version", "period"])
         ok_fund = all(f.loc[("Frozen fund + 0.5 × D", p), c] > f.loc[("Frozen fund", p), c]
                       for p in ["2000-2012", "2013-2026"] for c in ["ret", "sharpe"])
-    if row in (62, 67):
+    if row in (62, 67, 68):
         ok_ctrl = bool(beat) and all(b.passed.all() for b in beat.values())
         adopt = ok_ev and ok_sh and ok_ctrl and (bool(ok_fund) if row == 62 else True)
-        print(f"\nAdopt rule (row {row}{', diagnostic: no fund test' if row == 67 else ''}): {'PASS' if adopt else 'reject'}  "
+        print(f"\nAdopt rule (row {row}{', diagnostic: no fund test' if row in (67, 68) else ''}): {'PASS' if adopt else 'reject'}  "
               f"[EV CI {ok_ev}, Sharpe {ok_sh}, beats both controls {ok_ctrl}, fund {ok_fund}]")
     else:
         adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
