@@ -215,7 +215,11 @@ def neutral_book(C, DV, cfg, say, dates, years, rt, ri, ryear, X0, MK, PAT, FWD,
             score[te] = m.predict(X[te])[0]
         say(f"model h={h} done")
     dv = DV.values[rt, ri]
-    ok = np.isfinite(score) & (dv >= NEU.get("min_dollar_volume", 20e6)) & (rt + 1 + h < T)
+    ok = np.isfinite(score) & (dv >= NEU.get("min_dollar_volume", 20e6)) & (dv < NEU.get("max_dollar_volume", np.inf)) & (rt + 1 + h < T)
+    every = NEU.get("rebalance", 1)                       # rows 75–76: a new book only every `every` days
+    if every > 1:
+        days = np.unique(rt[ok]); keep_days = days[::every]
+        ok &= np.isin(rt, keep_days)
     df = pd.DataFrame({"t": rt[ok], "i": ri[ok], "s": score[ok], "fwd": FWD[h][ok], "cost": cost_rt[ok]})
     Rd = np.nan_to_num(np.expm1(np.log(C.values[1:] / C.values[:-1])), nan=0.0, posinf=0.0, neginf=0.0)
     Rd = np.vstack([np.zeros((1, N)), Rd]).astype(np.float32)

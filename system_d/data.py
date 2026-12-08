@@ -21,8 +21,9 @@ def load_prices(cache="data_cache", start="1998-01-01", ever_tradable=None):
     for f in sorted(glob.glob(f"{cache}/fund2_*.pkl")):
         _, cl, dv = pd.read_pickle(f)
         if ever_tradable is not None:
-            mp, md = ever_tradable
-            keep = [t for t in cl if ((cl[t][start:] > mp) & (dv[t].reindex(cl[t].index)[start:] > md)).any()]
+            mp, md, mx = (tuple(ever_tradable) + (np.inf,))[:3]
+            keep = [t for t in cl if ((cl[t][start:] > mp) & (dv[t].reindex(cl[t].index)[start:] > md)
+                                      & (dv[t].reindex(cl[t].index)[start:] < mx)).any()]
             cl = {t: cl[t] for t in keep}; dv = {t: dv[t] for t in keep}
         closes.update(cl); dvols.update(dv)
     _, spy, _ = pd.read_pickle(sorted(glob.glob(f"{cache}/market_*.pkl"))[-1])
