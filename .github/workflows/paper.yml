@@ -4,11 +4,11 @@
 name: Paper trading (daily)
 
 on:
-  schedule:
-    - cron: "30 22 * * 1-5"      # 22:30 UTC = 23:30 CET / 17:30 New York — after the close, Mon–Fri
+  # MOVED to the private repo: schedule:
+  # MOVED to the private repo: - cron: "30 22 * * 1-5"      # 22:30 UTC = 23:30 CET / 17:30 New York — after the close, Mon–Fri
   workflow_dispatch: {}          # "Run workflow" button in the Actions tab
-  push:                          # also runs once when this file changes (to test it)
-    paths: [".github/workflows/paper.yml"]
+  # MOVED to the private repo: push:                          # also runs once when this file changes (to test it)
+  # MOVED to the private repo: paths: [".github/workflows/paper.yml"]
 
 permissions:
   contents: write

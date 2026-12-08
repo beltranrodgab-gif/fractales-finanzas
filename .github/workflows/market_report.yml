@@ -3,9 +3,9 @@
 name: Market report (every 15 min in session)
 
 on:
-  schedule:
-    - cron: "*/15 13-20 * * 1-5"  # every 15 minutes through the US session (13:00–20:45 UTC covers winter and summer time)
-    - cron: "17 21 * * 1-5"      # after the close (21:17 UTC): the day's closing report
+  # MOVED to the private repo: schedule:
+  # MOVED to the private repo: - cron: "*/15 13-20 * * 1-5"  # every 15 minutes through the US session (13:00–20:45 UTC covers winter and summer time)
+  # MOVED to the private repo: - cron: "17 21 * * 1-5"      # after the close (21:17 UTC): the day's closing report
   workflow_dispatch: {}
 
 permissions:
