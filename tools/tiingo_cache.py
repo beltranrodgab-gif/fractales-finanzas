@@ -51,7 +51,7 @@ def fetch(t):
             r = S.get(PRICE_URL.format(t=t), params=dict(startDate=START, format="csv", columns="date,close,adjClose,volume"), timeout=60)
         except requests.RequestException:
             time.sleep(5 * attempt); continue
-        if r.status_code == 429 or "request allocation" in r.text[:300] or r.text.startswith("Error"):
+        if r.status_code == 429 or "request allocation" in r.text[:300]:
             print(f"  rate limit ({t}): waiting 5 min", flush=True); time.sleep(300); limited += 1
             if limited > 30:
                 raise RuntimeError("Tiingo rate limit did not clear in 2.5 h")

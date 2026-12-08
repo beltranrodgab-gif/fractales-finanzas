@@ -3,89 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRACTALES PAPER &lt;GO&gt;</title>
-<style>
-  :root {
-    --bg:#000; --panel:#0a0a0a; --line:#2a2a2a; --head:#1a3d8f; --headfg:#ffd400;
-    --fg:#ffffff; --amber:#ffa500; --dim:#c8c8c8; --up:#00e25b; --down:#ff3b3b; --cyan:#3fd0ff; --yellow:#ffd400;
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:600 13px/1.35 Consolas,"IBM Plex Mono",Menlo,"DejaVu Sans Mono",monospace; }
-  .top { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:center; background:var(--amber); color:#000; padding:5px 10px; font-weight:800; }
-  .top .brand { font-size:15px; letter-spacing:1px; }
-  .top .go { background:#000; color:var(--amber); padding:0 6px; }
-  .top .live { background:#000; padding:0 6px; color:var(--up); }
-  .top .live.stale { color:var(--down); }
-  .top .clock { margin-left:auto; }
-  .tape { white-space:nowrap; overflow:hidden; border-bottom:1px solid var(--line); background:#050505; }
-  .tape div { display:inline-block; padding:5px 0; animation:scroll 60s linear infinite; }
-  .tape span { margin-right:34px; } .tape b { color:var(--amber); margin-right:6px; }
-  @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .tape div { animation:none; } }
-  main { padding:8px; display:grid; gap:8px; grid-template-columns:repeat(12, 1fr); }
-  .p { background:var(--panel); border:1px solid var(--line); grid-column:span 12; min-width:0; }
-  @media (min-width:900px) { .w3 { grid-column:span 3; } .w4 { grid-column:span 4; } .w5 { grid-column:span 5; } .w6 { grid-column:span 6; } .w7 { grid-column:span 7; } .w8 { grid-column:span 8; } .w9 { grid-column:span 9; } }
-  .h { background:var(--head); color:var(--headfg); padding:3px 8px; font-weight:800; display:flex; justify-content:space-between; gap:8px; text-transform:uppercase; letter-spacing:.5px; }
-  .h small { color:#fff; font-weight:600; text-transform:none; letter-spacing:0; }
-  .b { padding:6px 8px; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:1px; background:var(--line); }
-  .kpi { background:var(--panel); padding:8px 10px; }
-  .kpi .k { color:var(--amber); font-size:11px; text-transform:uppercase; }
-  .kpi .v { font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .kpi .s { color:var(--dim); font-size:11px; }
-  .up { color:var(--up) !important; } .down { color:var(--down) !important; } .am { color:var(--amber); } .cy { color:var(--cyan); }
-  .chart { position:relative; height:210px; } .chart.tall { height:260px; } .chart.short { height:170px; }
-  .chart svg { width:100%; height:100%; display:block; }
-  .chart text { font:600 11px Consolas,Menlo,monospace; fill:var(--dim); }
-  .tip { position:absolute; pointer-events:none; background:#000; border:1px solid var(--amber); color:var(--fg); padding:3px 7px; font-size:12px; display:none; white-space:nowrap; z-index:2; }
-  .scroll { overflow:auto; max-height:420px; }
-  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
-  th, td { padding:3px 8px; white-space:nowrap; text-align:left; border-bottom:1px solid #161616; }
-  th { color:var(--amber); font-weight:800; position:sticky; top:0; background:#111; text-transform:uppercase; font-size:11px; z-index:1; }
-  td.n, th.n { text-align:right; }
-  tr.win td { background:rgba(0,226,91,.13); } tr.loss td { background:rgba(255,59,59,.15); }
-  tr:hover td { background:#13202f; }
-  .empty { color:var(--dim); padding:10px 8px; }
-  .tag { padding:0 5px; font-weight:800; }
-  .tag.w { background:var(--up); color:#000; } .tag.l { background:var(--down); color:#000; } .tag.n { background:#444; color:#fff; }
-  .kill { grid-column:span 12; background:var(--down); color:#000; padding:6px 10px; font-weight:800; }
-  .foot { grid-column:span 12; color:var(--dim); font-size:11px; padding:4px 2px 20px; }
-  a { color:var(--cyan); }
-  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--dim); padding:0 0 4px; }
-  .legend i { display:inline-block; width:10px; height:3px; vertical-align:middle; margin-right:5px; }
-  .report .hl { font-size:15px; font-weight:800; color:var(--yellow); margin:2px 0 8px; }
-  .report ul { margin:0 0 8px; padding-left:18px; } .report li { margin:3px 0; }
-  .report .lbl { color:var(--amber); font-size:11px; text-transform:uppercase; margin-top:6px; }
-  .heat { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:3px; padding:6px; }
-  .heat div { padding:7px 6px; color:#000; font-weight:800; min-height:50px; }
-  .heat small { display:block; font-weight:700; font-size:11px; }
-  .gauge { display:flex; gap:3px; margin:6px 0; } .gauge div { flex:1; text-align:center; padding:6px 0; background:#1a1a1a; color:#777; font-weight:800; }
-  .gauge div.on.s0 { background:var(--up); color:#000; } .gauge div.on.s1 { background:var(--amber); color:#000; } .gauge div.on.s2 { background:var(--down); color:#000; }
-  .kv { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; } .kv span:nth-child(odd) { color:var(--amber); }
-  .feed { max-height:300px; overflow:auto; } .feed div { padding:5px 8px; border-bottom:1px solid #161616; } .feed time { color:var(--amber); margin-right:8px; }
-  .feed .close { border-left:3px solid var(--yellow); }
-  @keyframes fu { from { background:rgba(0,226,91,.65); } to { background:transparent; } }
-  @keyframes fd { from { background:rgba(255,59,59,.65); } to { background:transparent; } }
-  @media (prefers-reduced-motion: no-preference) { .flash-up { animation:fu 2.5s ease-out; } .flash-down { animation:fd 2.5s ease-out; } }
-</style>
+<title>OBSIDIAN FUND · Paper trading · Rodriguez Capital</title>
+<link rel="stylesheet" href="terminal.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
-<div class="top"><span class="brand">FRACTALES</span><span class="go">PAPER &lt;GO&gt;</span><span class="live" id="live">● CONNECTING</span><span>SIMULATED ACCOUNT · FAKE MONEY</span><span class="clock" id="clock">—</span></div>
+<header class="brandbar"><img src="logo.svg" alt="" class="logo"><div><div class="fund">OBSIDIAN FUND</div><div class="by">PAPER TRADING · BY RODRIGUEZ CAPITAL</div></div>
+  <div class="eq">z = e<sup>−(x²+y²)/2</sup> / 2π</div></header>
+<div class="top"><span class="go">PAPER &lt;GO&gt;</span><span class="live" id="live">● CONNECTING</span><span>SIMULATED ACCOUNT · FAKE MONEY</span><span class="clock" id="clock">—</span></div>
+<nav class="fkeys"><a href="index.html" class="on"><span>F1</span>LIVE</a><a href="index.html#markets"><span>MKT</span>MARKETS</a><a href="index.html#orders"><span>ORD</span>ORDERS</a><a href="history.html" class=""><span>F2</span>HISTORY</a><a href="history.html#trades"><span>F3</span>BT TRADES</a><a href="history.html#years"><span>F4</span>YEARS</a>
+  <form id="cmd"><input aria-label="Command" placeholder="TYPE: LIVE · HIST · TRADES" autocomplete="off"><button>&lt;GO&gt;</button></form></nav>
 <div class="tape"><div id="tape">LOADING…</div></div>
+<nav class="tabs" id="tabs" aria-label="Sections"><button data-t="overview">1) OVERVIEW</button><button data-t="positions">2) POSITIONS</button><button data-t="markets">3) MARKETS</button><button data-t="performance">4) PERFORMANCE</button><button data-t="trades">5) TRADES</button><button data-t="orders">6) ORDERS</button><button data-t="risk">7) RISK</button><button data-t="reports">8) REPORTS</button><button data-t="all">9) ALL</button></nav>
 <main>
   <div class="kill" id="kill" hidden></div>
 
-  <section class="p w7 report"><div class="h">Live report — market &amp; strategy <small id="rep-time">—</small></div>
+  <section class="p w7 report" data-tab="overview markets reports all"><div class="h">Live report — market &amp; strategy <small id="rep-time">—</small></div>
     <div class="b"><div class="hl" id="rep-hl">Waiting for the first report…</div>
       <div class="lbl">Market conditions</div><ul id="rep-mkt"></ul>
       <div class="lbl">Your strategy</div><ul id="rep-str"></ul>
       <div class="note" style="color:var(--dim);font-size:11px">Updated every 15 minutes in the US session (GitHub may run a few minutes late) and once after the close. Descriptions, not forecasts.</div></div></section>
-  <section class="p w5"><div class="h">Market condition <small id="cond-s">volatility now, not a forecast</small></div>
+  <section class="p w5" data-tab="overview markets all"><div class="h">Market condition <small id="cond-s">volatility now, not a forecast</small></div>
     <div class="b"><div class="gauge"><div class="s0" id="g0">CALM</div><div class="s1" id="g1">NORMAL</div><div class="s2" id="g2">WILD</div></div>
       <div class="kv" id="cond-kv"></div></div>
     <div class="h">S&amp;P 500 intraday <small id="spy-s"></small></div><div class="b"><div class="chart short" id="ch-spy"></div></div></section>
 
-  <section class="p"><div class="h">Account summary <small id="asof">—</small></div>
+  <section class="p" data-tab="overview performance trades all"><div class="h">Account summary <small id="asof">—</small></div>
     <div class="kpis">
       <div class="kpi"><div class="k">Equity (live est.)</div><div class="v" id="k-eq">—</div><div class="s" id="k-eq-s"></div></div>
       <div class="kpi"><div class="k">Today P&amp;L</div><div class="v" id="k-today">—</div><div class="s" id="k-today-s"></div></div>
@@ -108,224 +51,48 @@
     </div>
   </section>
 
-  <section class="p w8"><div class="h">Open positions — live <small id="pos-s"></small></div><div class="scroll"><table id="t-pos"></table></div></section>
-  <section class="p w4"><div class="h">Futures — live</div><div class="scroll"><table id="t-fut"></table></div>
+  <section class="p w8" data-tab="overview positions all"><div class="h">Open positions — live <small id="pos-s"></small></div><div class="scroll"><table id="t-pos"></table></div></section>
+  <section class="p w4" data-tab="overview positions all"><div class="h">Futures — live</div><div class="scroll"><table id="t-fut"></table></div>
     <div class="h">Position P&amp;L</div><div class="b"><div class="chart short" id="ch-pos"></div></div></section>
 
-  <section class="p w7"><div class="h">Market watch <small id="mw-s"></small></div><div class="scroll"><table id="t-watch"></table></div></section>
-  <section class="p w5"><div class="h">Sector heat map — today</div><div class="heat" id="heat"></div></section>
+  <section class="p w7" data-tab="markets all" ><div class="h">Market watch <small id="mw-s"></small></div><div class="scroll"><table id="t-watch"></table></div></section>
+  <section class="p w5" data-tab="markets all"><div class="h">Sector heat map — today</div><div class="heat" id="heat"></div></section>
 
-  <section class="p w8"><div class="h">Equity curve <small>dashed = $100,000 start</small></div><div class="b"><div class="chart tall" id="ch-eq"></div></div></section>
-  <section class="p w4"><div class="h">Drawdown from peak</div><div class="b"><div class="chart tall" id="ch-dd"></div></div></section>
+  <section class="p w8" data-tab="performance all"><div class="h">Equity curve <small>dashed = $100,000 start</small></div><div class="b"><div class="chart tall" id="ch-eq"></div></div></section>
+  <section class="p w4" data-tab="performance risk all"><div class="h">Drawdown from peak</div><div class="b"><div class="chart tall" id="ch-dd"></div></div></section>
 
-  <section class="p w6"><div class="h">Daily returns</div><div class="b"><div class="chart" id="ch-day"></div></div></section>
-  <section class="p w6"><div class="h">P&amp;L per closed trade <small>green = win · red = loss</small></div><div class="b"><div class="chart" id="ch-trade"></div></div></section>
+  <section class="p w6" data-tab="performance all"><div class="h">Daily returns</div><div class="b"><div class="chart" id="ch-day"></div></div></section>
+  <section class="p w6" data-tab="trades performance all"><div class="h">P&amp;L per closed trade <small>green = win · red = loss</small></div><div class="b"><div class="chart" id="ch-trade"></div></div></section>
 
-  <section class="p w6"><div class="h">Cumulative realized P&amp;L</div><div class="b"><div class="chart" id="ch-cum"></div></div></section>
-  <section class="p w6"><div class="h">Return distribution of closed trades</div><div class="b"><div class="chart" id="ch-hist"></div></div></section>
+  <section class="p w6" data-tab="trades performance all"><div class="h">Cumulative realized P&amp;L</div><div class="b"><div class="chart" id="ch-cum"></div></div></section>
+  <section class="p w6" data-tab="trades all"><div class="h">Return distribution of closed trades</div><div class="b"><div class="chart" id="ch-hist"></div></div></section>
 
-  <section class="p w4"><div class="h">P&amp;L by system</div><div class="b"><div class="chart" id="ch-sys"></div></div></section>
-  <section class="p w4"><div class="h">Exposure</div><div class="b"><div class="legend"><span><i style="background:var(--amber)"></i>gross (limit 1.5)</span><span><i style="background:var(--cyan)"></i>stocks</span></div><div class="chart" id="ch-exp"></div></div></section>
-  <section class="p w4"><div class="h">Market state &amp; stress (engine)</div><div class="b"><div class="legend"><span><i style="background:var(--yellow)"></i>state 0–5</span><span><i style="background:var(--down)"></i>stress z</span></div><div class="chart" id="ch-state"></div></div></section>
+  <section class="p w4" data-tab="trades performance all"><div class="h">P&amp;L by system</div><div class="b"><div class="chart" id="ch-sys"></div></div></section>
+  <section class="p w4" data-tab="risk all"><div class="h">Exposure</div><div class="b"><div class="legend"><span><i style="background:var(--amber)"></i>gross (limit 1.5)</span><span><i style="background:var(--cyan)"></i>stocks</span></div><div class="chart" id="ch-exp"></div></div></section>
+  <section class="p w4" data-tab="risk markets all"><div class="h">Market state &amp; stress (engine)</div><div class="b"><div class="legend"><span><i style="background:var(--yellow)"></i>state 0–5</span><span><i style="background:var(--down)"></i>stress z</span></div><div class="chart" id="ch-state"></div></div></section>
 
-  <section class="p w8"><div class="h">Trade blotter — closed trades <small id="blot-s"></small></div><div class="scroll"><table id="t-trades"></table></div></section>
-  <section class="p w4"><div class="h">Stats by system</div><div class="scroll"><table id="t-sys"></table></div>
-    <div class="h">Sleeve weights (latest)</div><div class="b"><div class="chart short" id="ch-w"></div></div></section>
+  <section class="p w8" data-tab="trades all"><div class="h">Trade blotter — closed trades <small id="blot-s"></small></div><div class="scroll"><table id="t-trades"></table></div></section>
+  <section class="p w4" data-tab="trades all"><div class="h">Stats by system</div><div class="scroll"><table id="t-sys"></table></div>
+    </section>
+  <section class="p w4" data-tab="risk performance all"><div class="h">Sleeve weights (latest)</div><div class="b"><div class="chart" id="ch-w"></div></div></section>
 
-  <section class="p"><div class="h"><span id="h-ord">Orders for next session</span><small id="ord-s"></small></div><div class="scroll"><table id="t-ord"></table></div></section>
+  <section class="p" data-tab="orders overview all" ><div class="h"><span id="h-ord">Orders for next session</span><small id="ord-s"></small></div><div class="scroll"><table id="t-ord"></table></div></section>
 
-  <section class="p w6"><div class="h">Report feed <small>yellow edge = closing report</small></div><div class="feed" id="feed"></div></section>
-  <section class="p w6"><div class="h">Intraday account estimate (from reports)</div><div class="b"><div class="chart" id="ch-rep"></div></div></section>
+  <section class="p w6" data-tab="reports all"><div class="h">Report feed <small>yellow edge = closing report</small></div><div class="feed" id="feed"></div></section>
+  <section class="p w6" data-tab="reports performance all"><div class="h">Intraday account estimate (from reports)</div><div class="b"><div class="chart" id="ch-rep"></div></div></section>
 
-  <section class="p w6"><div class="h">Executions</div><div class="scroll"><table id="t-fills"></table></div></section>
-  <section class="p w6"><div class="h">Daily log</div><div class="scroll"><table id="t-log"></table></div></section>
+  <section class="p w6" data-tab="trades orders all"><div class="h">Executions</div><div class="scroll"><table id="t-fills"></table></div></section>
+  <section class="p w6" data-tab="risk all"><div class="h">Daily log</div><div class="scroll"><table id="t-log"></table></div></section>
 
   <div class="foot">Simulated account run by paper_sim.py every weekday after the US close; the live report (tools/market_report.py) adds prices every 15 minutes in the session.
     This page reloads its data every 60 seconds; rows turn green or red by themselves as positions win or lose, and changed numbers flash.
     Trade P&amp;L is after slippage and the exit commission. Foreign stock prices are in local currency. <a id="report" href="#">Full daily report</a>.</div>
 </main>
+<script src="terminal.js"></script>
 <script>
-const START = 100000, BRANCH = 'claude/gifted-galileo-tms08q';
-const RAW = `https://raw.githubusercontent.com/beltranrodgab-gif/fractales-finanzas/${BRANCH}/`;
-const REPO = `https://github.com/beltranrodgab-gif/fractales-finanzas/blob/${BRANCH}/`;
-const C = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const num = (s) => { const v = typeof s === 'number' ? s : parseFloat(s); return isFinite(v) ? v : NaN; };
-const usd = (x, d = 2) => isFinite(x) ? (x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d}) : '—';
-const susd = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + usd(x, d) : '—';
-const pct = (x, d = 2) => isFinite(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(d) + '%' : '—';
-const cls = (x) => x > 0 ? 'up' : x < 0 ? 'down' : '';
-const $ = (id) => document.getElementById(id);
-const local = (t) => /\.[A-Z]+$/.test(t || '');
-const px = (v, r) => v === '' || v == null || !isFinite(num(v)) ? '' : local(r.ticker) ? num(v).toLocaleString('en-US', {maximumFractionDigits: 2}) : usd(num(v));
-const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-
-/* values that change between refreshes flash green (up) or red (down) */
-const PREV = new Map();
-function flash(el, key, value) {
-  if (!el || !isFinite(value)) return;
-  const old = PREV.get(key); PREV.set(key, value);
-  if (old === undefined || old === value) return;
-  el.classList.remove('flash-up', 'flash-down'); void el.offsetWidth;
-  el.classList.add(value > old ? 'flash-up' : 'flash-down');
-}
-function set(id, text, value, colorBy) {
-  const e = $(id); if (!e) return;
-  e.textContent = text;
-  if (colorBy !== undefined) { e.classList.remove('up', 'down'); const c = cls(colorBy); if (c) e.classList.add(c); }
-  if (value !== undefined) flash(e, id, value);
-}
-
-function parseCSV(text) {
-  const rows = []; let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
-    else if (c === '"') q = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
-    else cell += c;
-  }
-  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-  if (!rows.length) return [];
-  const head = rows[0];
-  return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-}
-async function getText(path) {   // freshest copy first (GitHub's file server), then the website's own copy
-  for (const base of [RAW, '']) {
-    try { const r = await fetch(base + path + (base ? '' : '?t=' + Date.now()), {cache: 'no-store'}); if (r.ok) return await r.text(); } catch (e) {}
-  }
-  return null;
-}
-const load = async (p) => { const t = await getText(p); return t ? parseCSV(t) : []; };
-const loadJSON = async (p) => { const t = await getText(p); try { return t ? JSON.parse(t) : null; } catch (e) { return null; } };
-
-function table(el, rows, cols, emptyMsg, rowClass) {
-  el.replaceChildren();
-  if (!rows.length) { const td = document.createElement('td'); td.className = 'empty'; td.textContent = emptyMsg; el.appendChild(document.createElement('tr')).appendChild(td); return; }
-  const tr = el.appendChild(document.createElement('thead')).appendChild(document.createElement('tr'));
-  cols.forEach(([, label, n]) => { const th = document.createElement('th'); th.textContent = label; if (n) th.className = 'n'; tr.appendChild(th); });
-  const tb = el.appendChild(document.createElement('tbody'));
-  rows.forEach((r, ri) => {
-    const row = tb.appendChild(document.createElement('tr'));
-    if (rowClass) { const c = rowClass(r); if (c) row.className = c; }
-    cols.forEach(([key, label, n, f, flashKey]) => {
-      const td = row.appendChild(document.createElement('td'));
-      const v = typeof key === 'function' ? key(r) : r[key];
-      const out = f ? f(v, r) : v;
-      if (out instanceof Node) td.appendChild(out);
-      else if (out && typeof out === 'object') { td.textContent = out.text; if (out.cls) td.className = out.cls; }
-      else td.textContent = out ?? '';
-      if (n) td.classList.add('n');
-      if (flashKey) flash(td, el.id + '|' + flashKey(r) + '|' + label, num(v));
-    });
-  });
-}
-
-/* ---------- tiny SVG chart kit ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-function frame(box) {
-  box.replaceChildren();
-  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('role', 'img'); box.appendChild(svg);
-  const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
-  const W = box.clientWidth, H = box.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
-  return {svg, tip, W, H, el};
-}
-function noData(box, msg) {
-  const {el, W, H, svg} = frame(box); svg.setAttribute('aria-label', msg);
-  const t = el('text', {x: W / 2, y: H / 2, 'text-anchor': 'middle'}); t.textContent = msg; t.style.fill = C('--amber');
-}
-function axes(f, lo, hi, fmt, m) {
-  const y = (v) => m.t + (hi - v) / (hi - lo || 1) * (f.H - m.t - m.b);
-  for (let i = 0; i <= 4; i++) {
-    const v = lo + (hi - lo) * i / 4;
-    f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(v), y2: y(v), stroke: '#1f1f1f'});
-    const t = f.el('text', {x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end'}); t.textContent = fmt(v);
-  }
-  return y;
-}
-function showTip(f, x, y, text) {
-  f.tip.style.display = 'block'; f.tip.textContent = text;
-  const r = f.svg.getBoundingClientRect(), sx = r.width / f.W;
-  f.tip.style.left = Math.min(Math.max(x * sx - f.tip.offsetWidth / 2, 0), r.width - f.tip.offsetWidth) + 'px';
-  f.tip.style.top = Math.max(y * sx - 34, 0) + 'px';
-}
-function xLabels(f, pts, x, m) {
-  const n = Math.min(Math.max(Math.floor((f.W - m.l - m.r) / 95), 2), pts.length);
-  for (let i = 0; i < n; i++) {
-    const d = pts[Math.round(i * (pts.length - 1) / Math.max(n - 1, 1))];
-    const t = f.el('text', {x: x(d), y: f.H - 6, 'text-anchor': n === 1 ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}); t.textContent = d.label;
-  }
-}
-function margin(f, labels) {
-  const probe = f.el('text', {x: -999, y: -999}); let w = 0;
-  labels.forEach((s) => { probe.textContent = s; w = Math.max(w, probe.getComputedTextLength()); }); probe.remove(); return Math.ceil(w) + 12;
-}
-function lineChart(box, series, {fmt = (v) => v.toFixed(2), ref, lo, hi, label, tipFmt} = {}) {
-  const all = series.flatMap((s) => s.pts).filter((p) => isFinite(p.v));
-  if (all.length < 2) return noData(box, all.length ? 'ONE POINT SO FAR — NEEDS TWO' : 'NO DATA YET');
-  const f = frame(box); f.svg.setAttribute('aria-label', label || 'chart');
-  const vs = all.map((p) => p.v).concat(ref !== undefined ? [ref] : []);
-  let L = lo ?? Math.min(...vs), Hh = hi ?? Math.max(...vs); const pad = (Hh - L) * 0.08 || Math.abs(Hh) * 0.01 || 1; if (lo === undefined) L -= pad; if (hi === undefined) Hh += pad;
-  const m = {l: margin(f, [fmt(L), fmt(Hh)]), r: 10, t: 8, b: 22};
-  const xs = all.map((p) => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const x = (p) => m.l + (p.x - x0) / (x1 - x0 || 1) * (f.W - m.l - m.r);
-  const y = axes(f, L, Hh, fmt, m);
-  if (ref !== undefined) f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(ref), y2: y(ref), stroke: C('--dim'), 'stroke-dasharray': '4 4'});
-  series.forEach((s) => {
-    const P = s.pts.filter((p) => isFinite(p.v)); if (!P.length) return;
-    let d = ''; P.forEach((p, i) => { d += i ? (s.step ? `H${x(p)}V${y(p.v)}` : `L${x(p)},${y(p.v)}`) : `M${x(p)},${y(p.v)}`; });
-    if (s.area !== undefined) f.el('path', {d: d + `L${x(P[P.length - 1])},${y(s.area)}L${x(P[0])},${y(s.area)}Z`, fill: s.color, opacity: 0.18});
-    f.el('path', {d, fill: 'none', stroke: s.color, 'stroke-width': 2});
-  });
-  xLabels(f, series[0].pts, x, m);
-  const dot = f.el('circle', {r: 4, fill: C('--yellow'), visibility: 'hidden'});
-  f.svg.onpointermove = (e) => {
-    const r = f.svg.getBoundingClientRect(), mx = (e.clientX - r.left) * f.W / r.width;
-    let best = series[0].pts[0]; for (const p of series[0].pts) if (Math.abs(x(p) - mx) < Math.abs(x(best) - mx)) best = p;
-    dot.setAttribute('cx', x(best)); dot.setAttribute('cy', y(best.v)); dot.setAttribute('visibility', 'visible');
-    showTip(f, x(best), y(best.v), tipFmt ? tipFmt(best) : `${best.label}  ${fmt(best.v)}`);
-  };
-  f.svg.onpointerleave = () => { f.tip.style.display = 'none'; dot.setAttribute('visibility', 'hidden'); };
-}
-function barChart(box, bars, {fmt = (v) => v.toFixed(2), label, horizontal = false, xlab = true} = {}) {
-  bars = bars.filter((b) => isFinite(b.v));
-  if (!bars.length) return noData(box, 'NO DATA YET');
-  const f = frame(box); f.svg.setAttribute('aria-label', label || 'bars');
-  const col = (b) => b.color || (b.v >= 0 ? C('--up') : C('--down'));
-  const lo = Math.min(0, ...bars.map((b) => b.v)), hi = Math.max(0, ...bars.map((b) => b.v));
-  if (horizontal) {
-    const m = {l: margin(f, bars.map((b) => b.label)), r: 74, t: 4, b: 4}, bh = (f.H - m.t - m.b) / bars.length;
-    const x = (v) => m.l + (v - lo) / (hi - lo || 1) * (f.W - m.l - m.r);
-    f.el('line', {x1: x(0), x2: x(0), y1: m.t, y2: f.H - m.b, stroke: C('--dim')});
-    bars.forEach((b, i) => {
-      const yy = m.t + i * bh, r = f.el('rect', {x: Math.min(x(0), x(b.v)), y: yy + bh * 0.18, width: Math.max(Math.abs(x(b.v) - x(0)), 1), height: bh * 0.64, fill: col(b)});
-      const t = f.el('text', {x: m.l - 6, y: yy + bh / 2 + 4, 'text-anchor': 'end'}); t.textContent = b.label;
-      const tv = f.el('text', {x: Math.max(x(b.v), x(0)) + 4, y: yy + bh / 2 + 4}); tv.textContent = fmt(b.v); tv.style.fill = col(b);
-      r.onpointermove = () => showTip(f, x(b.v), yy, b.tip || `${b.label}  ${fmt(b.v)}`); r.onpointerleave = () => (f.tip.style.display = 'none');
-    });
-    return;
-  }
-  const m = {l: margin(f, [fmt(lo), fmt(hi)]), r: 8, t: 8, b: xlab ? 22 : 8};
-  const y = axes(f, lo, hi, fmt, m), bw = (f.W - m.l - m.r) / bars.length;
-  f.el('line', {x1: m.l, x2: f.W - m.r, y1: y(0), y2: y(0), stroke: C('--dim')});
-  bars.forEach((b, i) => {
-    const xx = m.l + i * bw, r = f.el('rect', {x: xx + bw * 0.12, width: Math.max(bw * 0.76, 1), y: Math.min(y(0), y(b.v)), height: Math.max(Math.abs(y(b.v) - y(0)), 1), fill: col(b)});
-    r.onpointermove = () => showTip(f, xx + bw / 2, y(b.v), b.tip || `${b.label}  ${fmt(b.v)}`); r.onpointerleave = () => (f.tip.style.display = 'none');
-  });
-  if (xlab) xLabels(f, bars.map((b, i) => ({...b, i})), (d) => m.l + d.i * bw + bw / 2, m);
-}
-
-/* ---------- page ---------- */
+/* ---------- live page ---------- */
 let STATE = null, LAST_OK = 0;
-function tick() {
-  const d = new Date(), ny = d.toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour12: false});
-  $('clock').textContent = `NY ${ny} · UTC ${d.toISOString().slice(11, 19)} · ${d.toISOString().slice(0, 10)}`;
-  const age = LAST_OK ? Math.round((Date.now() - LAST_OK) / 1000) : null;
-  $('live').textContent = age === null ? '● CONNECTING' : `● LIVE · data checked ${age}s ago`;
-  $('live').classList.toggle('stale', age === null || age > 180);
-}
-setInterval(tick, 1000); tick();
+startClock(() => LAST_OK ? Math.round((Date.now() - LAST_OK) / 1000) : null);
 
 function enrichTrades(trades, fills) {
   return trades.map((t) => {
@@ -517,6 +284,7 @@ async function refresh() {
   STATE = {eq, pos, fut, fills, trades, log, ord, rep, reps};
   render(STATE);
 }
+setupTabs(() => STATE && render(STATE));
 refresh(); setInterval(refresh, 60 * 1000);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => STATE && render(STATE), 150); });
 </script>
