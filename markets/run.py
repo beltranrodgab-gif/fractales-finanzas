@@ -570,19 +570,30 @@ def global_local(B, U, FX):
 ASIA = ("jp", "au", "hk", "sg", "kr")
 
 
-def asia_after_us(B, U, FX):
-    """Row 99: Asian stocks the morning after a big US fall — buy the open, sell the same day's close."""
+def asia_after_us(B, U, FX, regions=None, weight=0.5, hedge=False, name="asia_after_us", clean=False):
+    """Row 99: Asian stocks the morning after a big US fall — buy the open, sell the same day's close.
+    Rows 103–105 reuse it: weight (fund weight), hedge (each trade minus its market's equal-weight open-to-close
+    return of all liquid stocks that day, + 0.02% per side for the index hedge), regions (Europe for row 105)."""
+    regions = ASIA if regions is None else regions
     import yfinance as yf
     with quiet():
         spy = yf.download("SPY", start="1998-01-01", auto_adjust=True, progress=False)["Close"].squeeze()
     spy.index = pd.to_datetime(spy.index).tz_localize(None)
     us_r = spy.pct_change()
     info = usd_frame(B, U, FX)
+    mkt = {}
+    if hedge:                                   # each market's equal-weight open-to-close of its liquid stocks
+        for t, d in B.items():
+            r_, dv, px = info[t]
+            if r_ in regions:
+                liq = ((dv > 5e6) & (px > 2)).shift(1).fillna(False)
+                mkt.setdefault(r_, {})[t] = (d.Close / d.Open - 1).where(liq)
+        mkt = {r_: (lambda M: M.mean(axis=1).where(M.notna().sum(axis=1) >= 10))(pd.DataFrame(dct)) for r_, dct in mkt.items()}
     trades, ctrl = [], []
     rng = np.random.default_rng(99)
     for t, d in B.items():
         r_, dv, px = info[t]
-        if r_ not in ASIA:
+        if r_ not in regions:
             continue
         # last US session strictly before each local day
         k = np.searchsorted(us_r.index.values, d.index.values, side="left") - 1
@@ -592,9 +603,15 @@ def asia_after_us(B, U, FX):
         liquid = ((dv > 5e6) & (px > 2)).shift(1).fillna(False)
         gap = o / c.shift(1) - 1
         trig = (prev_us <= -0.02) & up & liquid & (gap <= -0.01)
+        if clean:                               # rows 103–105: the open must be a real print inside the day's range
+            trig = trig & (o >= d.Low) & (o <= d.High) & (d.Volume > 0) & (d.High > d.Low)
         cost = pd.Series(local_cost(r_, dv.shift(1).fillna(0).values), index=d.index)
         oc = c / o - 1
+        if hedge:
+            oc = (oc - mkt[r_].reindex(d.index)) - 0.0004
         calm_ok = np.flatnonzero((up & liquid & (prev_us > -0.02)).values)
+        if hedge:
+            trig = trig & oc.notna(); calm_ok = np.array([i for i in calm_ok if np.isfinite(oc.values[i])], int)
         for day in d.index[trig.values]:
             r = float(oc[day] - 2 * cost[day])
             trades.append(dict(ticker=t, region=r_, signal=day, gap=float(gap[day]), ret=r, filled=True, cost=float(cost[day])))
@@ -611,9 +628,35 @@ def asia_after_us(B, U, FX):
     np.add.at(pnl, idx[keep], (S.w * S.ret).values[keep]); np.add.at(occ, idx[keep], S.w.values[keep])
     unit = pd.Series(pnl, index=DATES) - pd.Series(occ, index=DATES).clip(upper=1) * RF
     S["rsi"] = np.nan; S["hold"] = 1
-    log(f"asia: {S.signal.nunique()} trigger days, {len(S):,} trades")
+    log(f"{name}: {S.signal.nunique()} trigger days, {len(S):,} trades")
     det = S.groupby("region").ret.agg(["count", "mean"]).reset_index()
-    return report("asia_after_us", S, ctrl, unit, FUND + 0.5 * unit, STOCK_PERIODS, S, extra=det)
+    return report(name, S, ctrl, unit, FUND + weight * unit, STOCK_PERIODS, S, extra=det)
+
+
+EUROPE = ("gb", "de", "fr", "nl", "es", "it", "ch", "se", "dk", "no", "fi", "be")
+
+
+def global_data():
+    U = global_universe()
+    if len(U) < 1000:
+        raise SystemExit(f"global universe too small ({len(U)}): the Yahoo screener failed — no result")
+    f = f"{CACHE}/global_bars.pkl"
+    B = pd.read_pickle(f) if os.path.exists(f) else ydl(sorted(set(U.ticker)))
+    pd.to_pickle(B, f)
+    FX = fx_usd(sorted(U.currency.dropna().unique()))
+    cur = U.set_index("ticker").currency.to_dict()
+    B = {t: d for t, d in B.items() if isinstance(cur.get(t), str) and not isinstance(FX.get(cur.get(t)), str)}
+    return B, U, FX
+
+
+def stage_asia2():
+    """Rows 103–105: follow-ups to row 99."""
+    B, U, FX = global_data()
+    log(f"asia2: {len(B):,} stocks with data")
+    r103 = asia_after_us(B, U, FX, weight=0.25, name="asia_half", clean=True)
+    r104 = asia_after_us(B, U, FX, weight=0.5, hedge=True, name="asia_hedged", clean=True)
+    r105 = asia_after_us(B, U, FX, regions=EUROPE, weight=0.5, name="europe_after_us", clean=True)
+    return r103, r104, r105
 
 
 # ====================================================================================================== 93 SMALL US
@@ -705,5 +748,5 @@ def stage_futures():
 
 
 if __name__ == "__main__":
-    {"crypto": stage_crypto, "crypto4h": stage_crypto4h, "global": stage_global, "small": stage_small,
+    {"crypto": stage_crypto, "crypto4h": stage_crypto4h, "global": stage_global, "small": stage_small, "asia2": stage_asia2,
      "futures": stage_futures}[sys.argv[1]]()
