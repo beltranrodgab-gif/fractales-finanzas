@@ -1,0 +1,111 @@
+[     0s] stocks 6,861, 1998-01-02 → 2019-12-31
+[     7s] contexts: 12 (market, Basic Materials, Communication Services, Consumer Cyclical, Consumer Defensive, Energy, Financial Services, Healthcare, Industrials, Real Estate, Technology, Utilities)
+[    15s] T=-25%: market on 1665 days, any context on 4012 days, eligible stock-days 1,719,873
+[    22s] T=-30%: market on 1423 days, any context on 3622 days, eligible stock-days 1,423,055
+[    22s] simulating 48 candidate sets × 48 = 2304 combinations on 4 cores
+[    49s] done: 2304 combinations
+[    50s] LOCO 1998-99: picked T=-0.3 trigger=volturn mode=both r200=True size=all calm=calm hold=60 slots=20 stop=0.0 → test Sharpe nan, total +0.0%
+[    50s] LOCO 2000-03: picked T=-0.3 trigger=none mode=dip r200=False size=all calm=all hold=120 slots=40 stop=0.0 → test Sharpe 0.51, total +55.4%
+[    50s] LOCO 2004-06: picked T=-0.3 trigger=volturn mode=both r200=True size=all calm=all hold=60 slots=40 stop=0.0 → test Sharpe -0.20, total -9.5%
+[    51s] LOCO 2007-09: picked T=-0.3 trigger=none mode=beaten r200=False size=all calm=calm hold=20 slots=40 stop=-0.3 → test Sharpe 0.31, total +18.0%
+[    51s] LOCO 2010-13: picked T=-0.3 trigger=volturn mode=both r200=True size=all calm=calm hold=recover slots=40 stop=-0.3 → test Sharpe -0.21, total -4.6%
+[    52s] LOCO 2014-16: picked T=-0.3 trigger=volturn mode=beaten r200=False size=all calm=calm hold=60 slots=40 stop=0.0 → test Sharpe -0.49, total -2.3%
+[    52s] LOCO 2017-19: picked T=-0.3 trigger=volturn mode=beaten r200=False size=all calm=calm hold=60 slots=40 stop=0.0 → test Sharpe -0.42, total -3.7%
+==== Capitulation tuning (row 106) — DESIGN period ≤ 2019 only; holdout 2020+ untouched
+combinations: 2304; passing constraints (worst drop ≥ -25%, ≥ 70% clusters profitable): 338
+Sharpe across all combinations: median 0.35, 90th pct 0.52, max 0.73
+chosen (plateau): T=-0.3 trigger=volturn mode=beaten r200=False size=all calm=calm hold=60 slots=40 stop=0.0
+   in-sample Sharpe 0.68, plateau 0.58, total +143.6%, worst drop -22.4%, clusters profitable 71%, trades 1124, avg trade +5.22%, win 63%
+OUT-OF-FOLD (leave-one-cluster-out, the honest number): Sharpe 0.17, total +53.3%, worst drop -50.4%, days 3741
+SPY on the same capitulation days (T −30%, any context on): Sharpe 0.36
+
+-- what each choice does (median Sharpe over all combinations with that value; passing share)
+T:
+       median_sharpe   best  pass_share  avg_trade  maxdd
+T                                                        
+-0.25          0.338  0.713       0.100      0.040 -0.377
+-0.3           0.373  0.733       0.194      0.047 -0.340
+trigger:
+         median_sharpe   best  pass_share  avg_trade  maxdd
+trigger                                                    
+none             0.342  0.718       0.134      0.044 -0.382
+volturn          0.379  0.733       0.184      0.043 -0.314
+washout          0.340  0.713       0.122      0.043 -0.387
+mode:
+        median_sharpe   best  pass_share  avg_trade  maxdd
+mode                                                      
+beaten          0.305  0.733       0.181      0.041 -0.454
+both            0.400  0.673       0.165      0.056 -0.379
+dip             0.342  0.718       0.094      0.034 -0.331
+r200:
+       median_sharpe   best  pass_share  avg_trade  maxdd
+r200                                                     
+False          0.379  0.733       0.062      0.049 -0.408
+True           0.323  0.629       0.232      0.040 -0.315
+size:
+      median_sharpe   best  pass_share  avg_trade  maxdd
+size                                                    
+all           0.390  0.733       0.164      0.046 -0.350
+big           0.321  0.617       0.129      0.042 -0.362
+calm:
+      median_sharpe   best  pass_share  avg_trade  maxdd
+calm                                                    
+all           0.301  0.624       0.028      0.042 -0.476
+calm          0.399  0.733       0.266      0.044 -0.286
+hold:
+         median_sharpe   best  pass_share  avg_trade  maxdd
+hold                                                       
+120              0.370  0.718       0.193      0.066 -0.358
+20               0.363  0.733       0.118      0.014 -0.335
+60               0.378  0.681       0.170      0.036 -0.341
+recover          0.304  0.582       0.106      0.070 -0.389
+slots:
+       median_sharpe   best  pass_share  avg_trade  maxdd
+slots                                                    
+20             0.342  0.733       0.128      0.040 -0.377
+40             0.363  0.713       0.166      0.045 -0.339
+stop:
+      median_sharpe   best  pass_share  avg_trade  maxdd
+stop                                                    
+-0.3          0.347  0.733       0.141      0.041 -0.365
+0.0           0.358  0.718       0.153      0.046 -0.350
+
+-- leave-one-cluster-out
+cluster                                                                                        choice  train_sharpe  train_plateau  test_days  test_sharpe  test_total  test_maxdd
+1998-99       T=-0.3 trigger=volturn mode=both r200=True size=all calm=calm hold=60 slots=20 stop=0.0         0.633          0.551         43          NaN       0.000       0.000
+2000-03          T=-0.3 trigger=none mode=dip r200=False size=all calm=all hold=120 slots=40 stop=0.0         0.621          0.511        956        0.507       0.554      -0.403
+2004-06        T=-0.3 trigger=volturn mode=both r200=True size=all calm=all hold=60 slots=40 stop=0.0         0.753          0.613        755       -0.197      -0.095      -0.296
+2007-09      T=-0.3 trigger=none mode=beaten r200=False size=all calm=calm hold=20 slots=40 stop=-0.3         0.872          0.726        432        0.312       0.180      -0.652
+2010-13 T=-0.3 trigger=volturn mode=both r200=True size=all calm=calm hold=recover slots=40 stop=-0.3         0.717          0.584        280       -0.212      -0.046      -0.215
+2014-16    T=-0.3 trigger=volturn mode=beaten r200=False size=all calm=calm hold=60 slots=40 stop=0.0         0.744          0.635        521       -0.486      -0.023      -0.055
+2017-19    T=-0.3 trigger=volturn mode=beaten r200=False size=all calm=calm hold=60 slots=40 stop=0.0         0.781          0.677        754       -0.425      -0.037      -0.068
+
+-- top 15 by plateau (passing)
+    T trigger   mode  r200 size calm hold  slots  stop  sharpe  plateau  total  maxdd  prof_share  trades  avg_trade
+-0.30 volturn beaten False  all calm   60     40   0.0   0.681    0.582  1.436 -0.224       0.714    1124      0.052
+-0.25 volturn beaten False  all calm   60     40   0.0   0.624    0.562  1.531 -0.243       0.714    1337      0.046
+-0.30 volturn   both  True  all calm   60     20   0.0   0.629    0.555  0.599 -0.097       0.714     212      0.056
+-0.30    none    dip False  all calm   60     40   0.0   0.592    0.549  1.812 -0.219       0.857    2256      0.037
+-0.30 volturn    dip False  all calm   60     40   0.0   0.548    0.547  1.448 -0.207       0.714    2256      0.035
+-0.30 volturn   both  True  all calm   60     20  -0.3   0.602    0.545  0.570 -0.102       0.714     212      0.053
+-0.30 volturn   both  True  all calm   60     40   0.0   0.616    0.543  0.500 -0.094       0.714     336      0.059
+-0.30    none    dip False  all calm  120     40   0.0   0.605    0.541  2.139 -0.209       0.714    1271      0.077
+-0.30 volturn   both False  big calm   60     40   0.0   0.616    0.541  0.878 -0.226       0.714     702      0.050
+-0.30 washout    dip False  all calm   60     40   0.0   0.576    0.538  1.734 -0.226       0.857    2256      0.037
+-0.30    none    dip False  all calm  120     20   0.0   0.718    0.535  2.831 -0.175       0.857     680      0.093
+-0.30 washout    dip False  all calm  120     40   0.0   0.597    0.533  2.078 -0.214       0.714    1271      0.077
+-0.30    none    dip False  all calm   60     20   0.0   0.596    0.530  1.995 -0.212       0.714    1251      0.036
+-0.30 volturn   both  True  all calm   60     40  -0.3   0.601    0.529  0.486 -0.096       0.714     336      0.058
+-0.30 washout    dip False  all calm  120     20   0.0   0.713    0.528  2.760 -0.179       0.857     680      0.093
+
+-- chosen combination, per cluster
+  1998-99: active days 99, Sharpe 1.02, total +1.4%, worst drop -2.4%
+  2000-03: active days 931, Sharpe 1.21, total +51.6%, worst drop -14.8%
+  2004-06: active days 755, Sharpe 0.90, total +23.6%, worst drop -10.4%
+  2007-09: active days 472, Sharpe 0.78, total +44.2%, worst drop -38.7%
+  2010-13: active days 393, Sharpe 1.17, total +28.7%, worst drop -15.5%
+  2014-16: active days 521, Sharpe -0.49, total -2.3%, worst drop -5.5%
+  2017-19: active days 754, Sharpe -0.42, total -3.7%, worst drop -6.8%
+
+random-entry control (any eligible liquid stock, same trigger/hold/slots/stop; 20 draws): Sharpe median 0.38, 90th pct 0.42  vs chosen 0.68
+[    62s] written out/regimes_cap_grid.csv, out/regimes_cap_loco.csv, out/regimes_cap_summary.txt, regimes/capitulation/chosen.json

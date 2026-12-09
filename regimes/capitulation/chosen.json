@@ -1,0 +1,11 @@
+{
+ "T": -0.3,
+ "trigger": "volturn",
+ "mode": "beaten",
+ "r200": false,
+ "size": "all",
+ "calm": "calm",
+ "hold": 60,
+ "slots": 40,
+ "stop": 0.0
+}

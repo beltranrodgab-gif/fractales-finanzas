@@ -14,7 +14,7 @@ Method for every regime:
 
 | Regime | Status | Files |
 |---|---|---|
-| Capitulation | step 2: tuning (TRIALS row 106) | `capitulation/tune.py`, `capitulation/chosen.json` |
+| Capitulation | step 2: row 106 REJECTED (out-of-fold Sharpe 0.17); next: market-wide only + other countries' crises | `capitulation/tune.py`, `capitulation/chosen.json` |
 | Others (healthy uptrend, correction, breakdown, grinding bear, crash) | not started | |
 
 Data: Tiingo daily closes for all US stocks, delisted included (local cache, never committed). Results go to
