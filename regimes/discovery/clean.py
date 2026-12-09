@@ -15,6 +15,10 @@ R2 Bad prints (spike and revert): a daily move > 10% (prices) that reverses ≥ 
    Market-wide stock aggregates (stocks:*, breadth, dispersion) skip R2 (they are built from cleaned stocks). For level series (rates, spreads): a daily change
    > 8 robust SDs that reverts ≥ 80% next day. Uses the next day only to identify an error in HISTORY; live, the
    same day is checked against the second source instead.
+   AMENDMENT E (2026-12-09, after the global quality report, before any discovery result): volatility indexes (VIX,
+   VIX3M, VVIX, SKEW, MOVE, local VIX), interest rates and credit spreads skip R2 — they jump and fall back by nature
+   (v1 removed 45 real VIX days). R1 bounds widened: rates −10…1000% (Turkey > 60% in the 1990s/2001), volatility
+   indexes 1…500; oil may be negative (−$37, 20 Apr 2020).
 R3 Cross-source check: where two sources measure the same thing (S&P 500 index vs SPY vs the S&P fund; dollar index
    vs dollar ETF; gold ETF vs gold futures; oil FRED vs oil futures), a day on which a source's return differs from
    the median of the others by > 3 percentage points is removed from that source — only when ≥ 3 sources exist;
@@ -39,7 +43,9 @@ CROSS = {   # same thing, different sources (columns of the panel)
     "Oil": ["macro:DCOILWTICO", "macro:CL=F"],
 }
 GRADE_C_PREFIX = ("world:", "industry:fsvlx")      # non-US stock aggregates (survivors) and a fund whose mandate changed
-LEVEL_BOUNDS = {"vol_index": (5, 200), "rate": (-5, 60), "breadth": (0, 1)}
+LEVEL_BOUNDS = {"vol_index": (1, 500), "rate": (-10, 1000), "breadth": (0, 1)}   # amendment E: EM rates, VVIX
+CAN_BE_NEGATIVE = ("DCOILWTICO", "CL=F")          # oil really traded at −$37 on 20 Apr 2020
+NO_SPIKE_RULE = ("vol_index", "^VIX", "^VIX3M", "^VVIX", "^SKEW", "^MOVE", "rate", "DFF", "DGS", "10Y", "T10YIE", "BAML")
 
 
 def robust_sd(x, window=504):
@@ -49,9 +55,9 @@ def robust_sd(x, window=504):
 
 def impossible(s, name, kind):
     bad = pd.Series(False, index=s.index)
-    if kind == "price":
+    if kind == "price" and not name.endswith(CAN_BE_NEGATIVE):
         bad |= s <= 0
-    if "vol_index" in name or name.endswith(("VIX", "VIX3M", "VVIX")):
+    if "vol_index" in name or name.endswith(("VIX", "VIX3M", "VVIX", "^SKEW", "^MOVE")):
         lo, hi = LEVEL_BOUNDS["vol_index"]; bad |= (s < lo) | (s > hi)
     if "rate" in name or name.startswith("macro:DGS") or name == "macro:DFF":
         lo, hi = LEVEL_BOUNDS["rate"]; bad |= (s < lo) | (s > hi)
@@ -138,7 +144,8 @@ def clean_panel(P, kinds, related=None):
     for c in P:
         s = P[c]; k = kinds.get(c, "price"); n0 = int(s.notna().sum())
         b1 = impossible(s, c, k).fillna(False).astype(bool); s = s.mask(b1)
-        if c.startswith("stocks:") or c.split(":")[-1] in ("breadth_50d", "breadth_200d", "new_high_minus_low", "dispersion", "n_stocks"):
+        if (c.startswith("stocks:") or c.split(":")[-1] in ("breadth_50d", "breadth_200d", "new_high_minus_low", "dispersion", "n_stocks")
+                or any(t in c for t in NO_SPIKE_RULE)):
             b2 = pd.Series(False, index=s.index)
         else:
             b2 = spikes(s.dropna(), k, confirm.get(c)).reindex(s.index).fillna(False).astype(bool)

@@ -408,12 +408,17 @@ def quality(s, kind):
     return row
 
 
+ETF_AS_INDEX = set()
+
+
 def stage_report():
     rows, panel = [], {}
     def add(name, s, source, kind, lag=0):
-        s = s.sort_index(); s = s[~s.index.duplicated()]
+        s = s.dropna(); s.index = pd.to_datetime(s.index).tz_localize(None).normalize() if getattr(s.index, "tz", None) else pd.to_datetime(s.index).normalize()
+        s = s.sort_index(); s = s[~s.index.duplicated(keep="last")]
         if lag:
-            s = s.shift(lag, freq="B")
+            s = s.shift(lag, freq="B")                       # a weekend value shifts onto Monday: keep the latest
+            s = s[~s.index.duplicated(keep="last")]
         panel[name] = s
         rows.append(dict(series=name, source=source, kind=kind, publication_lag_days=lag, **quality(s, kind)))
     if os.path.exists(f"{CACHE}/tiingo.pkl"):
@@ -465,10 +470,26 @@ def stage_report():
         A = pd.read_pickle(f"{CACHE}/stocks.pkl")
         for c in A:
             add(f"stocks:{c}", A[c], "Tiingo all US stocks (aggregate)", "level")
-    Q = pd.DataFrame(rows)
-    Q.to_csv("out/regimes_data_quality.csv", index=False)
     P = pd.DataFrame(panel).sort_index()
     P = P[P.index >= "1980-01-01"]
+    # Amendment E: where the Yahoo index is missing or < 15 years, the Tiingo country ETF (USD) becomes the market's
+    # index if it is longer (grade B). China: the cross-check ETF (FXI) holds Hong Kong-listed shares, not A-shares,
+    # so China is excluded from the cross-check.
+    for mk, etf in COUNTRY_ETF.items():
+        ic, ec = f"world:{mk}:index", f"country_etf:{etf}"
+        if ec not in P:
+            continue
+        yi = P[ic].dropna() if ic in P else pd.Series(dtype=float)
+        ye = P[ec].dropna()
+        span = lambda x: (x.index[-1] - x.index[0]).days / 365.25 if len(x) > 1 else 0
+        if span(yi) < 15 and span(ye) > span(yi):
+            P[ic] = P[ec]
+            rows.append(dict(series=ic, source=f"Tiingo {etf.upper()} (country ETF in USD, replaces a short/missing Yahoo index)",
+                             kind="price", publication_lag_days=0, **quality(P[ic], "price")))
+            log(f"{mk}: index from {etf.upper()} ({span(ye):.0f} years) instead of Yahoo ({span(yi):.0f} years)")
+            ETF_AS_INDEX.add(mk)
+    Q = pd.DataFrame(rows).drop_duplicates("series", keep="last")
+    Q.to_csv("out/regimes_data_quality.csv", index=False)
     pd.to_pickle(P, f"{CACHE}/panel_raw.pkl")
     from regimes.discovery.clean import clean_panel
     related = {}
@@ -486,7 +507,7 @@ def stage_report():
     xc = []
     for mk, etf in COUNTRY_ETF.items():
         ic, fc, ec = f"world:{mk}:index", f"world:{mk}:fx_usd", f"country_etf:{etf}"
-        if ic not in P or ec not in P:
+        if ic not in P or ec not in P or mk == "China" or mk in ETF_AS_INDEX:
             continue
         usd = P[ic] * (P[fc] if fc in P else 1.0)
         a = usd.pct_change(5, fill_method=None); b = P[ec].pct_change(5, fill_method=None)
