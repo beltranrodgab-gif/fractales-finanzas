@@ -1,0 +1,491 @@
+"""TRIALS.md rows 92–95 (rules fixed before results): MORE MARKETS for the System A dip rule.
+
+  python -m markets.run crypto     # 94: Tiingo crypto (dead coins included), adapted rules       — runs anywhere Tiingo works
+  python -m markets.run global     # 92: every liquid stock in 18 markets abroad (Yahoo)          — GitHub Actions
+  python -m markets.run small      # 93: US stocks with $2–10M a day (Tiingo, delisted included)  — GitHub Actions
+  python -m markets.run futures    # 95: futures + currencies, long AND short, vol-sized (Yahoo)  — GitHub Actions
+Each stage writes out/mk_<name>_*.csv (results only; prices stay in data_cache/, never committed).
+
+Common to all four (see TRIALS.md for the full rules):
+  * trades come from the FROZEN simulator (fund_engine.simulate: limit close − 0.5×ATR(10) next day, filled only 0.1%
+    through, stop 3×ATR, exit at the next open when RSI(2) crosses back or after 10 days, costs on both sides);
+  * a sleeve account (slots × weight, lowest RSI first — highest for shorts) turns trades into a daily return; each
+    trade's daily P&L lands on the same or next US trading day of the frozen fund (history/daily.csv);
+  * the fund test uses the frozen fund's own daily return: new = fund + w × (sleeve − cash), or for row 92 the abroad
+    sleeve is SWAPPED (fund − its AI contribution + its AI weight × the wide sleeve);
+  * random-entry control: every filled trade is re-drawn 20 times on random days of the same instrument where the trend
+    filter held, same holding length and costs — the dip rule must beat it (rules out pure drift / survivor drift).
+"""
+import os, sys, io, re, time, zlib, contextlib
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np, pandas as pd, requests
+
+CACHE = "data_cache/mk"; os.makedirs(CACHE, exist_ok=True); os.makedirs("out", exist_ok=True)
+T0 = time.time()
+def log(m): print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
+
+# frozen simulator + RSI, straight from fund_engine.py (no market download)
+_src = open("fund_engine.py").read()
+SIM = {"np": np, "pd": pd, "FILL_PEN": 0.001, "C_DV": 50e6, "C_BORROW": 0.05, "A_VARIANTS": False}
+exec(_src[_src.index("def rsi("):_src.index("def stock_pass(")], SIM)
+simulate, rsi = SIM["simulate"], SIM["rsi"]
+
+H = pd.read_csv("history/daily.csv", parse_dates=["date"], index_col="date")
+DATES, FUND, RF = H.index, H.ret, H.rf
+STOCK_PERIODS = [("2000-2012", "2000-01-01", "2012-12-31"), ("2013-now", "2013-01-01", "2100-01-01")]
+CRYPTO_PERIODS = [("2014-2020", "2014-01-01", "2020-12-31"), ("2021-now", "2021-01-01", "2100-01-01")]
+N_CTRL = 20
+
+
+def quiet():
+    s = contextlib.ExitStack()
+    s.enter_context(contextlib.redirect_stdout(io.StringIO())); s.enter_context(contextlib.redirect_stderr(io.StringIO()))
+    return s
+
+
+def atr10(h, l, c):
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    return tr.rolling(10).mean()
+
+
+def hurst100(c):
+    lp = np.log(c); lr = lp.diff()
+    return (0.5 * np.log(lp.diff(10).rolling(100).var() / (10 * lr.rolling(100).var())) / np.log(10) + 0.5).clip(0, 1)
+
+
+def run_sim(tag, t, df, mask, cost, side, size=None, group=None):
+    """Frozen simulator on one instrument; adds size multiplier (vol scaling) and group (country) to each trade."""
+    a = atr10(df.High, df.Low, df.Close); r2 = rsi(df.Close)
+    cost = np.broadcast_to(np.asarray(cost, float), (len(df),)) if np.ndim(cost) == 0 else np.asarray(cost, float)
+    ex = 65 if side == 1 else 35
+    rows = simulate(tag, t, df.index, df.Open.values, df.High.values, df.Low.values, df.Close.values, a.values, r2.values,
+                    np.asarray(mask, bool), cost, side, False, ex)
+    pos = {d: i for i, d in enumerate(df.index)}
+    out = []
+    for r in rows:
+        i = pos[pd.Timestamp(r[2])]
+        out.append(dict(sys=tag, ticker=t, signal=pd.Timestamp(r[2]), rsi=r[3], filled=bool(r[4]), entry=r[5], exit=r[6],
+                        ret=r[7], path=r[8], side=side, size=1.0 if size is None else float(size[i]),
+                        group=group, cost=float(cost[i]), hold=0 if r[8] is None else len(r[8][0])))
+    return out
+
+
+def control(df, trades, trend_ok, side, seed):
+    """Random-entry control for one instrument: same count, holding length and cost; random days where trend held."""
+    if not len(trades):
+        return []
+    rng = np.random.default_rng(seed)
+    O, C = df.Open.values, df.Close.values; n = len(df)
+    ok = np.flatnonzero(np.asarray(trend_ok, bool)[: n - 12])
+    if not len(ok):
+        return []
+    out = []
+    for tr in trades:
+        hd = max(1, tr["hold"]); vals = []
+        for _ in range(N_CTRL):
+            i = ok[rng.integers(len(ok))]; e = i + 1; x = min(n - 1, e + hd - 1)
+            vals.append(side * (C[x] / O[e] - 1) - 2 * tr["cost"])
+        out.append(dict(ticker=tr["ticker"], signal=tr["signal"], ctrl=float(np.mean(vals))))
+    return out
+
+
+def sleeve(S, slots, w, ascending=True, group_cap=None, scale=1.0):
+    """Daily P&L and occupancy of a slot account. An order takes a slot for its signal day whether it fills or not
+    (as the frozen A sleeve); filled trades hold their slot until their exit day."""
+    s = S.sort_values(["signal", "rsi"], ascending=[True, ascending]).reset_index(drop=True)
+    pnl = np.zeros(len(DATES)); occ = np.zeros(len(DATES)); taken = []
+    open_x = []                                           # (exit, group)
+    dv = DATES.values
+    for d, day in s.groupby("signal", sort=True):
+        open_x = [x for x in open_x if x[0] > d]
+        free = slots - len(open_x)
+        cnt = {}
+        for g, _ in open_x:
+            cnt[g] = cnt.get(g, 0) + 1
+        for r in day.itertuples():
+            if free <= 0:
+                break
+            if group_cap is not None and cnt.get(r.group, 0) >= group_cap:
+                continue
+            free -= 1
+            if r.filled:
+                open_x.append((r.exit, r.group)); cnt[r.group] = cnt.get(r.group, 0) + 1
+                days, p = r.path
+                wt = w * r.size * scale
+                idx = np.searchsorted(dv, days.values.astype("datetime64[ns]")); keep = idx < len(dv)
+                np.add.at(pnl, idx[keep], wt * p[keep]); occ[np.unique(idx[keep])] += wt   # held once per US day
+                taken.append(r.Index)
+    occ_s = pd.Series(occ, index=DATES)
+    return pd.Series(pnl, index=DATES), occ_s, s.loc[taken]
+
+
+def stats(r, a, b, rf=RF):
+    x = r[(r.index >= a) & (r.index <= b)].dropna()
+    if len(x) < 50:
+        return dict(ret=np.nan, sharpe=np.nan, worst_drop=np.nan)
+    ex = x - rf.reindex(x.index).fillna(0); eq = (1 + x).cumprod()
+    return dict(ret=eq.iloc[-1] ** (252 / len(x)) - 1, sharpe=ex.mean() / ex.std() * np.sqrt(252) if ex.std() > 0 else np.nan,
+                worst_drop=(eq / eq.cummax() - 1).min())
+
+
+def report(name, S, C, unit, new_fund, periods, taken, extra=None):
+    """Writes out/mk_<name>_*.csv and prints the verdict (rules in TRIALS.md)."""
+    S = S.copy(); f = S[S.filled]
+    if len(C):
+        Cm = pd.DataFrame(C).groupby(["ticker", "signal"]).ctrl.mean()
+        f = f.join(Cm, on=["ticker", "signal"])
+    else:
+        f["ctrl"] = np.nan
+    trows, frows, ok_all = [], [], True
+    for p, a, b in periods:
+        s = S[(S.signal >= a) & (S.signal <= b)]; ff = f[(f.signal >= a) & (f.signal <= b)]
+        tk = taken[(taken.signal >= a) & (taken.signal <= b)]
+        yrs = max(1e-9, (min(pd.Timestamp(b), DATES[-1]) - max(pd.Timestamp(a), DATES[0])).days / 365.25)
+        edge = ff.ret.mean() - ff.ctrl.mean()
+        trows.append(dict(trial=name, period=p, instruments=s.ticker.nunique(), signals=len(s), fill_rate=s.filled.mean(),
+                          filled=len(ff), sleeve_trades=len(tk), sleeve_trades_per_year=len(tk) / yrs,
+                          avg_trade=ff.ret.mean(), win_rate=(ff.ret > 0).mean(), control_avg=ff.ctrl.mean(),
+                          edge_vs_control=edge, sleeve_avg_trade=tk.ret.mean(), sleeve_win=(tk.ret > 0).mean()))
+        base, new, sl = stats(FUND, a, b), stats(new_fund, a, b), stats(unit + RF, a, b)
+        corr = unit[(unit.index >= a) & (unit.index <= b)].corr(FUND[(FUND.index >= a) & (FUND.index <= b)])
+        frows += [dict(trial=name, period=p, series="frozen fund", **base), dict(trial=name, period=p, series="fund with change", **new),
+                  dict(trial=name, period=p, series="sleeve alone", corr_with_fund=corr, **sl)]
+        okp = (new["ret"] > base["ret"]) and (new["sharpe"] > base["sharpe"]) and (new["worst_drop"] >= base["worst_drop"]) \
+            and (edge > 0)
+        ok_all &= bool(okp)
+    T, F = pd.DataFrame(trows), pd.DataFrame(frows)
+    T.to_csv(f"out/mk_{name}_trades.csv", index=False); F.to_csv(f"out/mk_{name}_fund.csv", index=False)
+    pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
+    print(T.round(4).to_string(index=False)); print(); print(F.round(4).to_string(index=False))
+    if extra is not None:
+        extra.to_csv(f"out/mk_{name}_detail.csv", index=False); print(); print(extra.round(4).to_string(index=False))
+    v = f"{name}: {'PASS → shadow book candidate' if ok_all else 'REJECTED'}"
+    print("\n" + v)
+    with open(f"out/mk_{name}_verdict.txt", "w") as fh:
+        fh.write(v + "\n")
+    return ok_all
+
+
+# ====================================================================================================== 94 CRYPTO
+TIINGO = requests.Session()
+if os.environ.get("TIINGO_API_KEY"):
+    TIINGO.headers["Authorization"] = f"Token {os.environ['TIINGO_API_KEY']}"
+STABLE = set("usdt usdc dai busd tusd usdp pax gusd husd fdusd pyusd usdd frax lusd susd ust ustc usde usds eurt eurs eurc "
+             "xaut paxg wbtc weth steth wsteth cbeth reth wbeth eur gbp jpy aud cad chf try brl rub cnh krw mxn".split())
+
+
+def tget(url, params):
+    for k in range(5):
+        try:
+            r = TIINGO.get(url, params=params, timeout=60)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 429:
+                time.sleep(60 * (k + 1)); continue
+            if r.status_code in (400, 404):
+                return None
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(3 * (k + 1))
+    return None
+
+
+def crypto_bars(t):
+    f = f"{CACHE}/crypto_{t}.pkl"
+    if os.path.exists(f):
+        return pd.read_pickle(f)
+    rows, start = [], "2013-01-01"
+    while True:
+        js = tget("https://api.tiingo.com/tiingo/crypto/prices", dict(tickers=t, startDate=start, resampleFreq="1day"))
+        if not js or not js[0].get("priceData"):
+            break
+        p = js[0]["priceData"]; rows += p
+        if len(p) < 4990:
+            break
+        start = (pd.Timestamp(p[-1]["date"]).tz_localize(None) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    if not rows:
+        df = pd.DataFrame()
+    else:
+        df = pd.DataFrame(rows); df.index = pd.to_datetime(df.date).dt.tz_localize(None).dt.normalize()
+        df = df[~df.index.duplicated()].rename(columns=dict(open="Open", high="High", low="Low", close="Close"))
+        df = df[["Open", "High", "Low", "Close", "volumeNotional"]].astype(float)
+    pd.to_pickle(df, f)
+    return df
+
+
+def clean_crypto(df):
+    d = df[(df.Close > 0) & (df.Open > 0) & (df.Low > 0) & (df.High >= df.Low)].copy()
+    d["High"] = d[["High", "Open", "Close"]].max(axis=1); d["Low"] = d[["Low", "Open", "Close"]].min(axis=1)
+    L = np.log(d.Close); ln3 = np.log(3)
+    for _ in range(2):
+        r = L.diff(); nx = r.shift(-1)
+        sp = ((r > ln3) & (nx < -ln3)) | ((r < -ln3) & (nx > ln3))
+        d = d[~sp]; L = np.log(d.Close)
+    return d                                                 # gaps stay gaps (no fill)
+
+
+def stage_crypto():
+    meta = tget("https://api.tiingo.com/tiingo/crypto", {}) or []
+    pairs = []
+    for m in meta:
+        b, q = (m.get("baseCurrency") or "").lower(), (m.get("quoteCurrency") or "").lower()
+        if q != "usd" or b in STABLE or not re.fullmatch(r"[a-z0-9]+", b):
+            continue
+        if len(b) > 4 and re.search(r"(up|down|bull|bear|[235]l|[235]s)$", b):
+            continue
+        pairs.append(m["ticker"])
+    pairs = sorted(set(pairs)); log(f"crypto: {len(pairs)} USD pairs (stablecoins, fiat, wrapped and leveraged tokens out)")
+    bars = {}
+    with ThreadPoolExecutor(8) as ex:
+        raw = list(ex.map(crypto_bars, pairs))
+    for k, (t, df) in enumerate(zip(pairs, raw)):
+        if len(df) > 260:
+            d = clean_crypto(df)
+            if len(d) > 260:
+                bars[t] = d
+        if k % 100 == 0:
+            log(f"crypto bars: {k}/{len(pairs)}, {len(bars)} usable")
+    btc = bars["btcusd"].Close
+    btc_up = btc > btc.rolling(200).mean()
+    # eligibility: ≥ 250 days of history, 30-day average $ volume ≥ $1M, top 30 of eligible coins by that volume
+    vol = pd.DataFrame({t: d.volumeNotional.rolling(30, min_periods=20).mean().where(np.arange(len(d)) >= 250)
+                        for t, d in bars.items()})
+    vol = vol.where(vol >= 1e6)
+    top = vol.rank(axis=1, ascending=False) <= 30
+    log(f"crypto: eligible coins per day — median {int(top.sum(axis=1)[top.index >= '2017'].median())}, "
+        f"{int(top.any().sum())} different coins ever eligible")
+    sig, ctrl = [], []
+    for t, d in bars.items():
+        if not top[t].any():
+            continue
+        c = d.Close; el = top[t].reindex(d.index).fillna(False).values
+        gate = btc_up.reindex(d.index).fillna(False).values
+        trend = (c > c.rolling(200).mean()).values
+        r2 = rsi(c).values
+        sz = np.minimum(1.0, 0.02 / c.pct_change().rolling(20).std().values)
+        mask = el & gate & trend & (r2 < 15)
+        rows = run_sim("crypto", t, d, mask, 0.0025, 1, size=np.nan_to_num(sz, nan=0.0), group=t)
+        sig += rows; ctrl += control(d, [r for r in rows if r["filled"]], el & gate & trend, 1, zlib.crc32(t.encode()))
+    S = pd.DataFrame(sig)
+    pnl, occ, taken = sleeve(S, 10, 0.10)
+    unit = pnl - occ * RF
+    new = FUND + 0.5 * unit
+    log(f"crypto: {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
+    yrs = S[S.filled].groupby(S.signal.dt.year).ret.agg(["count", "mean"]).reset_index().rename(columns={"signal": "year"})
+    return report("crypto", S, ctrl, unit, new, CRYPTO_PERIODS, taken, extra=yrs)
+
+
+# ====================================================================================================== Yahoo helpers
+def vix_y():
+    import yfinance as yf
+    with quiet():
+        v = yf.download("^VIX", start="1990-01-01", auto_adjust=False, progress=False)["Close"].squeeze()
+    v.index = pd.to_datetime(v.index).tz_localize(None)
+    return v.shift(1)                       # yesterday's close, known before today's open
+
+
+def ydl(tickers, start="1998-01-01"):
+    import yfinance as yf
+    out = {}
+    for i in range(0, len(tickers), 100):
+        part = tickers[i:i + 100]
+        with quiet():
+            raw = yf.download(part, start=start, auto_adjust=True, progress=False, group_by="ticker", threads=True)
+        for t in part:
+            try:
+                df = raw[t].dropna() if len(part) > 1 else raw.dropna()
+            except KeyError:
+                continue
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.get_level_values(-1)
+            df.index = pd.to_datetime(df.index).tz_localize(None)
+            df = df[(df.Open > 0) & (df.High >= df.Low) & (df.Close > 0)]
+            if len(df) > 300:
+                out[t] = df
+        log(f"  yahoo {min(i + 100, len(tickers))}/{len(tickers)}: {len(out)} usable")
+    return out
+
+
+# ====================================================================================================== 92 GLOBAL
+REGIONS = {"ca": ".TO", "gb": ".L", "de": ".DE", "fr": ".PA", "nl": ".AS", "es": ".MC", "it": ".MI", "ch": ".SW", "se": ".ST",
+           "dk": ".CO", "no": ".OL", "fi": ".HE", "be": ".BR", "jp": ".T", "au": ".AX", "hk": ".HK", "sg": ".SI", "kr": ".KS"}
+PER_REGION = 500
+
+
+def global_universe():
+    f = f"{CACHE}/global_universe.csv"
+    if os.path.exists(f):
+        return pd.read_csv(f)
+    import yfinance as yf
+    from yfinance import EquityQuery
+    rows = []
+    for reg, suf in REGIONS.items():
+        got, off = [], 0
+        while len(got) < PER_REGION and off < 3000:
+            try:
+                res = yf.screen(EquityQuery("eq", ["region", reg]), offset=off, size=250, sortField="intradaymarketcap", sortAsc=False)
+            except Exception as e:                               # noqa: BLE001
+                log(f"  screener {reg} offset {off}: {e}"); break
+            q = res.get("quotes", []) if isinstance(res, dict) else []
+            if not q:
+                break
+            got += [dict(ticker=x["symbol"], region=reg, currency=x.get("currency", "")) for x in q
+                    if x.get("symbol", "").endswith(suf) and x.get("quoteType", "EQUITY") == "EQUITY"]
+            off += 250
+        got = got[:PER_REGION]; rows += got
+        log(f"  universe {reg}: {len(got)} stocks")
+    U = pd.DataFrame(rows).drop_duplicates("ticker")
+    gsrc = open("system_a_global_test.py").read(); G = {}
+    exec(gsrc[gsrc.index("MARKETS = {"):gsrc.index("# %% Data")], G)
+    old = [f"{t}{s}" for s, (_, _, names) in G["MARKETS"].items() for t in names.split()]
+    U["in_ai"] = U.ticker.isin(old)
+    U.to_csv(f, index=False)
+    return U
+
+
+def fx_usd(currencies):
+    """Daily USD value of 1 unit of each currency (GBp/ZAc = 1/100 of the unit)."""
+    out = {}
+    import yfinance as yf
+    for c in set(currencies):
+        cu = c.upper(); div = 1.0
+        if c in ("GBp", "GBX"):
+            cu, div = "GBP", 100.0
+        if cu == "USD":
+            out[c] = None; continue
+        with quiet():
+            s = yf.download(f"{cu}USD=X", start="1998-01-01", progress=False, auto_adjust=False)["Close"].squeeze()
+        s.index = pd.to_datetime(s.index).tz_localize(None)
+        out[c] = s / div if len(s) else None
+    return out
+
+
+def stage_global():
+    U = global_universe()
+    if len(U) < 1000:
+        raise SystemExit(f"global universe too small ({len(U)}): the Yahoo screener failed — no result")
+    VX = vix_y()
+    f = f"{CACHE}/global_bars.pkl"
+    B = pd.read_pickle(f) if os.path.exists(f) else ydl(sorted(set(U.ticker)))
+    pd.to_pickle(B, f)
+    FX = fx_usd(sorted(U.currency.dropna().unique()))
+    cur = U.set_index("ticker").currency.to_dict(); reg = U.set_index("ticker").region.to_dict(); in_ai = U.set_index("ticker").in_ai.to_dict()
+    sig, ctrl, old_sig = [], [], []
+    for t, d in B.items():
+        c = d.Close
+        fx = FX.get(cur.get(t))
+        usd = 1.0 if fx is None else fx.reindex(d.index, method="ffill")
+        dv_usd = (d.Close * d.Volume * usd).rolling(20).mean()     # adjusted close × volume ≈ $ volume (splits move both)
+        vx = VX.reindex(d.index, method="ffill")
+        trend = (c > c.rolling(200).mean()); r2 = rsi(c)
+        liquid = (dv_usd > 5e6) & ((c * usd) > 2)
+        cost = np.where(dv_usd.values >= 20e6, 0.0015, 0.0025)
+        mask = (trend & liquid & (vx > 20) & (r2 < 15)).values
+        rows = run_sim("global", t, d, mask, cost, 1, group=reg.get(t))
+        sig += rows; ctrl += control(d, [r for r in rows if r["filled"]], (trend & liquid).values, 1, zlib.crc32(t.encode()))
+        if in_ai.get(t):                    # replica of the frozen AI rule on the old names (sanity check only)
+            m_old = (trend & (vx > 20) & (r2 < 15)).values
+            old_sig += run_sim("AI replica", t, d, m_old, 0.001, 1, group=reg.get(t))
+    S = pd.DataFrame(sig)
+    pnl, occ, taken = sleeve(S[S.signal >= "1999-06-01"], 20, 0.05, group_cap=4)
+    unit = pnl - occ * RF
+    new = FUND - H.c_AI + H.w_AI * unit                            # swap: same engine weight, wider universe
+    extra = []
+    if old_sig:
+        O = pd.DataFrame(old_sig); p2, o2, _ = sleeve(O[O.signal >= "1999-06-01"], 10, 0.10)
+        rep = p2 - o2 * RF; ai_unit = (H.c_AI / H.w_AI.replace(0, np.nan)).fillna(0)
+        extra.append(dict(check="AI replica vs engine AI unit (daily correlation)", value=rep.corr(ai_unit),
+                          old_names_found=O.ticker.nunique()))
+    by = S[S.filled].groupby("group").ret.agg(["count", "mean"]).reset_index()
+    for r in by.itertuples():
+        extra.append(dict(check=f"filled trades {r.group}", value=r.mean, old_names_found=r.count))
+    log(f"global: {len(B):,} stocks with data, {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
+    return report("global", S, ctrl, unit, new, STOCK_PERIODS, taken, extra=pd.DataFrame(extra))
+
+
+# ====================================================================================================== 93 SMALL US
+def stage_small():
+    from fundamentals.experiment import tiingo, clean_bars
+    tickers = [t.strip() for t in open("markets/us_tickers.txt") if t.strip()]
+    VX = vix_y()
+    def one(t):
+        df = tiingo(t)
+        if df is None or len(df) <= 300:
+            return None
+        d, raw = clean_bars(df)
+        if len(d) <= 300:
+            return None
+        c = d.Close; dv = (raw * d.Volume).rolling(20).mean()       # unadjusted close × volume
+        band = (dv > 2e6) & (dv <= 10e6) & (raw > 5)
+        if not band.any():
+            return [], []
+        vx = VX.reindex(d.index, method="ffill")
+        trend = c > c.rolling(200).mean(); r2 = rsi(c); hu = hurst100(c)
+        mask = (band & trend & (vx > 20) & (r2 < 15) & (hu < 0.5)).values
+        rows = run_sim("small", t, d, mask, 0.0025, 1, group=None)
+        return rows, control(d, [r for r in rows if r["filled"]], (band & trend).values, 1, zlib.crc32(t.encode()))
+    sig, ctrl, miss = [], [], 0
+    with ThreadPoolExecutor(8) as ex:
+        for k, res in enumerate(ex.map(one, tickers)):
+            if res is None:
+                miss += 1
+            else:
+                sig += res[0]; ctrl += res[1]
+            if k % 1000 == 0:
+                log(f"small: {k:,}/{len(tickers):,}, {len(sig):,} signals, {miss} without data")
+    S = pd.DataFrame(sig)
+    pnl, occ, taken = sleeve(S, 20, 0.05)
+    unit = pnl - occ * RF
+    new = FUND + 0.5 * unit
+    log(f"small: {S.ticker.nunique():,} stocks traded, {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
+    return report("small", S, ctrl, unit, new, STOCK_PERIODS, taken)
+
+
+# ====================================================================================================== 95 FUTURES/FX
+FUT = ["ES=F", "NQ=F", "RTY=F", "YM=F", "^N225", "^FTSE", "^GDAXI", "^HSI", "^AXJO", "^GSPTSE", "^STOXX50E",
+       "ZB=F", "ZN=F", "ZF=F", "ZT=F", "GC=F", "SI=F", "HG=F", "PL=F", "CL=F", "HO=F", "RB=F", "NG=F",
+       "ZC=F", "ZW=F", "ZS=F", "KC=F", "SB=F", "CT=F", "LE=F", "HE=F",
+       "6E=F", "6J=F", "6B=F", "6A=F", "6C=F", "6S=F", "EURUSD=X", "USDJPY=X", "GBPUSD=X", "AUDUSD=X", "USDCAD=X",
+       "USDCHF=X", "NZDUSD=X", "USDMXN=X", "USDSEK=X", "USDNOK=X"]
+
+
+def deroll(d):
+    """Damp roll jumps / bad prints as row 34: a daily close move beyond 4× the trailing 60-day σ is clipped to that size
+    by rescaling every earlier bar (back-adjustment), so no trade ever gains or loses on a contract switch."""
+    r = d.Close.pct_change(); cap = 4 * r.rolling(60, min_periods=20).std().shift(1)
+    rc = r.clip(-cap, cap).fillna(r)
+    fac = ((1 + rc) / (1 + r)).fillna(1.0)
+    adj = fac[::-1].cumprod()[::-1].shift(-1).fillna(1.0)          # factor applied to all bars BEFORE each jump
+    out = d.copy()
+    for col in ("Open", "High", "Low", "Close"):
+        out[col] = d[col] * adj
+    return out, int((rc != r).sum())
+
+
+def stage_futures():
+    B = ydl(FUT, start="1998-01-01")
+    sig, ctrl, jumps = [], [], {}
+    for t, d0 in B.items():
+        d, jumps[t] = deroll(d0)
+        c = d.Close; r2 = rsi(c); sma = c.rolling(200).mean()
+        sz = np.minimum(3.0, 0.01 / c.pct_change().rolling(20).std()).fillna(0).values
+        up, dn = (c > sma), (c < sma)
+        for side, trend, cond in ((1, up, r2 < 15), (-1, dn, r2 > 85)):
+            mask = (trend & cond).values
+            rows = run_sim("futures", t, d, mask, 0.0003, side, size=sz, group=t)
+            sig += rows; ctrl += control(d, [r for r in rows if r["filled"]], trend.values, side, zlib.crc32(t.encode()) + side + 1)
+    S = pd.DataFrame(sig)
+    # longs: lowest RSI first; shorts: highest RSI first → rank by distance from the extreme
+    S["rsi_rank"] = np.where(S.side == 1, S.rsi, 100 - S.rsi)
+    S2 = S.assign(rsi=S.rsi_rank)
+    pnl, occ, taken = sleeve(S2, 10, 0.10)
+    unit = pnl - 0.0025 / 252 * occ          # futures: margin only, no cash used; the engine's futures drag on notional
+    new = FUND + 0.5 * unit
+    extra = S[S.filled].groupby(["ticker", "side"]).ret.agg(["count", "mean"]).reset_index()
+    extra["roll_jumps_damped"] = extra.ticker.map(jumps)
+    log(f"futures: {len(B)} markets, {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
+    return report("futures", S, ctrl, unit, new, STOCK_PERIODS, taken, extra=extra)
+
+
+if __name__ == "__main__":
+    {"crypto": stage_crypto, "global": stage_global, "small": stage_small, "futures": stage_futures}[sys.argv[1]]()
