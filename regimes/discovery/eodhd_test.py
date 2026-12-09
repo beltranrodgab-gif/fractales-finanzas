@@ -17,8 +17,10 @@ KEY = os.environ.get("EODHD_API_KEY", "")
 SAMPLE = int(os.environ.get("EODHD_SAMPLE", "0"))
 MAX_CALLS = int(os.environ.get("EODHD_MAX_CALLS", "20"))
 UA = {"User-Agent": "Mozilla/5.0 (research terminal)"}
-WANT = {"UK": ["United Kingdom"], "Germany": ["Germany"], "France": ["France"], "Japan": ["Japan"],
-        "Hong Kong": ["Hong Kong"], "Australia": ["Australia"], "Canada": ["Canada"], "Korea": ["Korea"], "India": ["India"]}
+WANT = {"UK": ["United Kingdom", "UK"], "Germany": ["Germany"], "France": ["France"], "Japan": ["Japan"],
+        "Hong Kong": ["Hong Kong", "HK"], "Australia": ["Australia"], "Canada": ["Canada"], "Korea": ["Korea"],
+        "India": ["India"]}
+ONLY = [m for m in os.environ.get("EODHD_MARKETS", "").split(",") if m]
 PREFERRED = {"Germany": "XETRA", "UK": "LSE", "France": "PA", "Canada": "TO", "Australia": "AU", "Hong Kong": "HK",
              "Korea": "KO", "India": "NSE"}
 calls = 0
@@ -39,15 +41,19 @@ def api(path, **params):
 def main():
     if not KEY:
         raise SystemExit("EODHD_API_KEY is not set")
-    try:
+    if not ONLY:
+      try:
         u = api("user")
         print(f"plan: {u.get('subscriptionType')} | daily limit {u.get('dailyRateLimit')} | used today {u.get('apiRequests')}")
-    except Exception as e:
+      except Exception as e:
         print(f"user endpoint: {str(e)[:80]}")
     ex = pd.DataFrame(api("exchanges-list"))
+    ex.to_csv("out/eodhd_test_exchanges.csv", index=False)
     codes = {}
     for mk, names in WANT.items():
-        cand = ex[ex.Country.isin(names)]
+        if ONLY and mk not in ONLY:
+            continue
+        cand = ex[ex.Country.isin(names) | ex.Name.str.contains("|".join(names), case=False, na=False)]
         code = PREFERRED.get(mk) if PREFERRED.get(mk) in set(cand.Code) else (cand.Code.iloc[0] if len(cand) else None)
         codes[mk] = code
         if code is None:
@@ -82,7 +88,10 @@ def main():
 
 def report():
     R = pd.DataFrame(rows)
-    R.to_csv("out/eodhd_test_detail.csv", index=False)
+    f = "out/eodhd_test_detail.csv"
+    if ONLY and os.path.exists(f):
+        old = pd.read_csv(f); R = pd.concat([old[~old.market.isin(ONLY)], R], ignore_index=True)
+    R.to_csv(f, index=False)
     print(R.to_string(index=False))
     print(f"\nAPI calls used: {calls}")
 
