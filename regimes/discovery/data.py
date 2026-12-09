@@ -334,7 +334,7 @@ def stage_china():
     """China A-shares from Tiingo (Shanghai + Shenzhen, delisted included); sector labels from Yahoo where known."""
     import zipfile
     zf = io.BytesIO(_get("https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"))
-    T = pd.read_csv(zf); T = T[T.exchange.isin(["SHE", "SHG"]) & (T.assetType == "Stock") & T.endDate.notna()]
+    T = pd.read_csv(zf, compression="zip"); T = T[T.exchange.isin(["SHE", "SHG"]) & (T.assetType == "Stock") & T.endDate.notna()]
     T = T[pd.to_datetime(T.endDate) >= "2000-06-01"]
     log(f"China: {len(T):,} A-share tickers in Tiingo ({(pd.to_datetime(T.endDate) < '2026-06-01').sum()} no longer trading)")
     key = os.environ.get("TIINGO_API_KEY", ""); hdr = dict(UA, **({"Authorization": f"Token {key}"} if key else {}))
