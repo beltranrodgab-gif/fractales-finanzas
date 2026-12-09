@@ -96,7 +96,7 @@ def settle():
               for d in sessions}
     tick = set(pos.ticker) | {t for o in orders.values() for t, sy in zip(o.ticker, o.system) if sy != "futures"}
     fxs = {fx_symbol(t)[0] for t in tick} - {None}
-    syms = sorted(tick | fxs | {v[0] for v in FUT.values()} | set(UCITS_PROXY) | {"^IRX", "SPY"})
+    syms = sorted(tick | fxs | {v[0] for v in FUT.values()} | set(UCITS_PROXY) | set(PD.ETF_FOR.values()) | {"^IRX", "SPY"})
     mk = PD.dl(syms, start=(last_date - pd.Timedelta(days=90)).date().isoformat())   # 90 days: RSI history for catch-up exits
 
     def bar(t, d):
@@ -210,6 +210,9 @@ def settle():
         short_mv = float(sum(float(p.shares) * float(p.last_px) * float(p.fx) for _, p in pos.iterrows() if side_of(p.system) == -1))
         cash = equity - long_mv
         interest = cash * (max(rf - 0.005 / 252, 0) if cash > 0 else rf + 0.015 / 252) - short_mv * BORROW / 252
+        # ETF mode: SPY/QQQ/GLD/IEF stand in for futures, which earn the excess return → pay the T-bill rate on them
+        etf_fin = sum(float(r.notional) for r in uc_held.itertuples() if r.market in set(PD.ETF_FOR.values()))
+        interest -= etf_fin * rf
         day_pnl = pnl + interest - costs
         equity += day_pnl
         # ---- save

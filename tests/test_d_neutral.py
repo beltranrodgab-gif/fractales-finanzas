@@ -76,7 +76,7 @@ def test_beats_control_needs_both_ci_and_sharpe():
 
 def test_feature_matrix_matches_full_arrays():
     """The memory-light builder (row 67) gives exactly the old full-array result."""
-    from system_d.pipeline import feature_matrix
+    from system_d.pipeline_v62 import feature_matrix
     rng = np.random.default_rng(0); T, N = 40, 7
     base = {k: rng.normal(size=(T, N)) for k in ["ret1z", "ret5z", "ret20z", "dist20z", "trend_sig", "revert_sig",
                                                    "leadlag", "mkt_corr", "logvol", "hurst"]}

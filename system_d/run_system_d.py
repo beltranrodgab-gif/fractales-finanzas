@@ -1,70 +1,63 @@
-"""Run System D: real data, the two shuffled-data controls, and the fund test (TRIALS.md rows 58, 59, 62).
+"""Run System D: real data, the two shuffled-data controls, and the fund test (TRIALS.md row 58).
 
   PYTHONPATH=. python -m system_d.run_system_d            # everything (~1–2 h)
   PYTHONPATH=. python -m system_d.run_system_d --no-fund  # skip the frozen-fund comparison
   PYTHONPATH=. python -m system_d.run_system_d --quick    # 400 stocks, smoke test
-  PYTHONPATH=. python -m system_d.run_system_d --neutral --awareness   # row 62: D-neutral + awareness
 """
 import argparse, io, contextlib, time, warnings, gc
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
-from .data import load_config, load_prices, load_tiingo, clean_tiingo, shuffle_time, shift_circular
+from .data import load_config, load_prices, shuffle_time, shift_circular
 from .pipeline import run
-from .validate import report, overfit_flag, beats_control
+from .validate import report, overfit_flag
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fund", action="store_true"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-controls", action="store_true"); ap.add_argument("--pca", action="store_true")
-    ap.add_argument("--neutral", action="store_true"); ap.add_argument("--awareness", action="store_true")
-    ap.add_argument("--source", choices=["yahoo", "tiingo"], default="yahoo")      # tiingo: TRIALS.md row 67
-    ap.add_argument("--clean", action="store_true")                                  # tiingo + row 68 cleaning rules
+    ap.add_argument("--cache", default="data_cache", help="price cache (e.g. data_cache/tiingo_fund2 for TRIALS row 63)")
+    ap.add_argument("--neutral", action="store_true", help="TRIALS row 67: market-neutral book")
+    ap.add_argument("--single", default=None, choices=["hurst", "leadlag", "markov", "pattern"], help="rows 68–71: one technique")
+    ap.add_argument("--horizon", type=int, default=5); ap.add_argument("--rebalance", type=int, default=1)
+    ap.add_argument("--slice", type=float, default=0.15, help="weight per side of each new book")
+    ap.add_argument("--min-dv", type=float, default=20e6); ap.add_argument("--max-dv", type=float, default=float("inf"))
+    ap.add_argument("--small-costs", action="store_true", help="row 76: half-spread 0.25% + slippage 0.10% per side")
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--start", default=None, help="first data day (default: config); row 63 uses 2009-01-01 to fit in memory")
     a = ap.parse_args()
     T0 = time.time(); log = lambda m: print(f"[{time.time() - T0:6.0f}s] {m}", flush=True)
     cfg = load_config()
+    if a.neutral or a.single:
+        cfg["neutral"] = dict(enabled=True, single=a.single, horizon=a.horizon, rebalance=a.rebalance, slice_weight=a.slice,
+                              min_dollar_volume=a.min_dv, max_dollar_volume=a.max_dv)
+        if a.min_dv < cfg["data"]["min_dollar_volume"]:
+            cfg["data"]["min_dollar_volume"] = a.min_dv          # row 76: universe filter lowered with the candidate range
+    if a.small_costs:
+        cfg["costs"]["half_spread_small"] = 0.0025; cfg["costs"]["half_spread_big"] = 0.0025; cfg["costs"]["slippage"] = 0.0010
+    if a.start:
+        cfg["data"]["start"] = a.start
+        cfg["model"]["first_test_year"] = max(cfg["model"]["first_test_year"], int(a.start[:4]))   # no test years before the data
     if a.pca:
         cfg["pca"]["enabled"] = True
-    if a.neutral:
-        cfg["neutral"]["enabled"] = True; cfg["trading"]["max_net"] = cfg["neutral"]["max_net"]
-    if a.awareness:
-        cfg["awareness"]["enabled"] = True
-    row = 62 if (a.neutral or a.awareness) else 59 if a.pca else 58
     vc = cfg["validation"]; periods = [tuple(p) for p in vc["periods"]]
-    P = SPYC = None
-    if a.source == "tiingo":
-        C, DV, P, SPYC = load_tiingo(start=cfg["data"]["start"]); row = 67
-        if a.clean:
-            C, DV, P = clean_tiingo(C, DV, P, log); row = 68
-    else:
-        C, DV = load_prices(start=cfg["data"]["start"])
+    d = cfg["data"]                 # large survivorship-free set: drop stocks that never pass the universe filter (never tradable)
+    C, DV = load_prices(cache=a.cache, start=d["start"],
+                        ever_tradable=None if a.cache == "data_cache" else (d["min_price"], d["min_dollar_volume"],
+                                                                            a.max_dv if (a.neutral or a.single) else float("inf")))
     if a.quick:
         top = DV.mean().sort_values(ascending=False).index[:400]; C, DV = C[top], DV[top]
-        P = None if P is None else P[top]
     log(f"{C.shape[1]:,} stocks × {C.shape[0]:,} days")
-    tag = ("_tiingo" if a.source == "tiingo" else "") + ("_clean" if a.clean else "") + ("_pca" if a.pca else "") + ("_neutral" if a.neutral else "") + ("_aw" if a.awareness else "") + ("_quick" if a.quick else "")
-    aw = None
-    if a.awareness:
-        from .neutral import load_awareness
-        saved = "out/system_d_awareness_neutral_aw.csv"
-        if a.source == "tiingo":                              # row 67: reuse row 62's past-only awareness (needs Yahoo/FRED)
-            aw = pd.read_csv(saved, index_col=0, parse_dates=True).reindex(C.index)
-            aw["protect"] = aw["protect"].fillna(False).astype(bool)
-        else:
-            _, spy, _ = pd.read_pickle(sorted(__import__("glob").glob("data_cache/market_*.pkl"))[-1])
-            aw = load_awareness(C.index, spy.Close.squeeze())
-        aw.to_csv(f"out/system_d_awareness{tag}.csv")
-        log(f"awareness loaded: composite z available on {aw.comp.notna().mean():.0%} of days, protection {aw.protect.mean():.1%}")
+    tag = ("_pca" if a.pca else "") + ("_quick" if a.quick else "") + ("_" + a.cache.rstrip("/").split("/")[-1] if a.cache != "data_cache" else "") + ("_neutral" if a.neutral or a.single else "") + (f"_{a.single}" if a.single else "") + (f"_{a.tag}" if a.tag else "")
     pd.set_option("display.width", 230)
 
     runs = [("real", C)]
     if not a.no_controls:
         runs += [("control: shuffled in time", None), ("control: shifted between stocks", None)]
-    reports, real_out, trades_by = [], None, {}
+    reports, real_out = [], None
     for label, data in runs:
         if data is None:
             data = shuffle_time(C, vc["seed"]) if "time" in label else shift_circular(C, vc["seed"])
-        out = run(data, DV, cfg, log, label, aw=aw, P=P)
-        trades_by[label] = out["results"]["chosen"][0]
+        out = run(data, DV, cfg, log, label)
         for name, (tr, pnl) in out["results"].items():
             reports.append(report(tr, pnl, periods, vc["bootstrap"], vc["seed"], f"{label} | {name}"))
         if label == "real":
@@ -98,16 +91,8 @@ def main():
     print(f"\nEV lower bound > 0 in both periods: {ok_ev}; Sharpe > 0.5 in both: {ok_sh}")
     for k, v in flags.items():
         print(f"{k}: {'EDGE ON RANDOMIZED DATA → OVERFIT / LEAK FLAG' if v else 'no edge (good)' if v is not None else 'not run'}")
-    beat = {}
-    if row in (62, 67, 68) and not a.no_controls:
-        rr = REP[REP.run == "real | chosen"]
-        for lab in ["control: shuffled in time", "control: shifted between stocks"]:
-            b = beats_control(trades_by["real"], rr, trades_by[lab], REP[REP.run == f"{lab} | chosen"], periods, vc["bootstrap"], vc["seed"])
-            b.insert(0, "control", lab); beat[lab] = b
-        BC = pd.concat(beat.values(), ignore_index=True); BC.to_csv(f"out/system_d_real_minus_control{tag}.csv", index=False)
-        print("\n=== Real minus control (row 62 rule c) ==="); print(BC.round(5).to_string(index=False))
     ok_fund = None
-    if not a.no_fund and not a.quick and a.source == "yahoo":
+    if not a.no_fund and not a.quick:
         NS = {}
         with contextlib.redirect_stdout(io.StringIO()):
             exec(open("fund_v6.py").read().split("VERS = {")[0], NS)
@@ -125,15 +110,18 @@ def main():
         f = FD.set_index(["version", "period"])
         ok_fund = all(f.loc[("Frozen fund + 0.5 × D", p), c] > f.loc[("Frozen fund", p), c]
                       for p in ["2000-2012", "2013-2026"] for c in ["ret", "sharpe"])
-    if row in (62, 67, 68):
-        ok_ctrl = bool(beat) and all(b.passed.all() for b in beat.values())
-        adopt = ok_ev and ok_sh and ok_ctrl and (bool(ok_fund) if row == 62 else True)
-        print(f"\nAdopt rule (row {row}{', diagnostic: no fund test' if row in (67, 68) else ''}): {'PASS' if adopt else 'reject'}  "
-              f"[EV CI {ok_ev}, Sharpe {ok_sh}, beats both controls {ok_ctrl}, fund {ok_fund}]")
-    else:
-        adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
-        print(f"\nAdopt rule (row {row}): {'PASS' if adopt else 'reject'}  "
-              f"[EV CI {ok_ev}, Sharpe {ok_sh}, controls clean {not any(v for v in flags.values() if v)}, fund {ok_fund}]")
+    if a.neutral or a.single:              # rows 67–71: judged on 2013–now only
+        r13 = REP[(REP.run == "real | chosen") & (REP.period == "2013-2026")].iloc[0]
+        cl = []
+        for lab in ["control: shuffled in time", "control: shifted between stocks"]:
+            c = REP[(REP.run == f"{lab} | chosen") & (REP.period == "2013-2026")]
+            cl.append(bool(len(c)) and bool(c.sharpe.iloc[0] < 0.3) and bool(c.ev_ci_low.iloc[0] <= 0))
+        ok = (r13.ev_ci_low > 0) and (r13.sharpe > 0.5) and all(cl)
+        print(f"\nRow {a.tag or ('67' if not a.single else '68–71 (' + a.single + ')')} verdict (2013–now): EV CI low {r13.ev_ci_low:+.3%} > 0: {r13.ev_ci_low > 0}; "
+              f"Sharpe {r13.sharpe:.2f} > 0.5: {r13.sharpe > 0.5}; controls clean: {cl} → {'PASS (shadow book)' if ok else 'reject'}")
+    adopt = ok_ev and ok_sh and not any(v for v in flags.values() if v is not None) and bool(ok_fund)
+    print(f"\nAdopt rule (row {59 if a.pca else 58}): {'PASS' if adopt else 'reject'}  "
+          f"[EV CI {ok_ev}, Sharpe {ok_sh}, controls clean {not any(v for v in flags.values() if v)}, fund {ok_fund}]")
     log("done")
 
 if __name__ == "__main__":

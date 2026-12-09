@@ -25,6 +25,11 @@ for d in (OUT, f"{OUT}/charts", LOGS, CACHE):
 NYSE = xc.get_calendar("XNYS")
 A_SLOTS, A_W, C_SLOTS, C_W, AI_SLOTS, AI_W, SECTOR_MAX = 20, 0.05, 10, 0.04, 10, 0.10, 5
 FUNDS = ["SPY", "QQQ", "VGTSX", "VEIEX", "VGSIX", "VUSTX", "VFITX"]; FUTS = ["GC=F", "^SPGSCI", "DX-Y.NYB"]
+# Below this equity, whole micro-futures contracts round most targets to 0, so the four futures targets are held as
+# exact-dollar ETF positions instead (same weights; paper_sim charges the T-bill rate on them so they earn what futures
+# would). Rule change log: PAPER_TRADING.md "ETF mode" (2026-12-07).
+ETF_MODE_BELOW = 250_000
+ETF_FOR = {"MES": "SPY", "MNQ": "QQQ", "MGC": "GLD", "ZN": "IEF"}
 M_INSTR = {"SPY": "MES", "QQQ": "MNQ", "GC=F": "MGC", "VUSTX": "ZN", "VFITX": "ZN",
            "VGTSX": "UCITS world ex-US (e.g. MSCI World ex-USA)", "VEIEX": "UCITS emerging markets",
            "VGSIX": "UCITS developed REITs", "^SPGSCI": "UCITS broad commodities", "DX-Y.NYB": "USD index future / FX"}
@@ -285,6 +290,13 @@ def main():
            "ZN": 0.5 * W["T"] + W.M * (Wm_tomorrow["VUSTX"] + Wm_tomorrow["VFITX"])}
     have = dict(zip(futures.contract, futures.qty.astype(int))) if len(futures) else {}
     fut_rows = []
+    etf_mode = equity < ETF_MODE_BELOW
+    if etf_mode:                       # hold the targets as ETF dollars; close any contracts still held
+        etf_rows = [dict(market=ETF_FOR[c], instrument=f"{ETF_FOR[c]} (instead of {c})", target_weight=round(w, 3),
+                         notional=round(w * equity)) for c, w in tgt.items()]
+        tgt = {c: 0.0 for c in tgt}
+        notes.append(f"ETF mode (equity < {ETF_MODE_BELOW:,}): futures targets held as exact-dollar ETF positions "
+                     + ", ".join(f"{r['market']} {r['notional']:+,}" for r in etf_rows))
     for c, w in tgt.items():
         spec = FC.CONTRACTS[c]; px = float(close(spec["px"]).iloc[-1])
         n = FC.contracts(w * equity, px, spec["mult"]); cur = int(have.get(c, 0))
@@ -294,11 +306,13 @@ def main():
             orders.append(dict(system="futures", ticker=c, action=("BUY" if n > cur else "SELL") + " at open",
                                shares=abs(n - cur), note=f"target {n} ({w:+.1%} of equity)"))
     small = [r["contract"] for r in fut_rows if r["contracts_target"] == 0 and abs(r["notional"]) > 0.25 * r["one_contract"]]
-    if small:
+    if small and not etf_mode:
         notes.append(f"account too small for whole contracts of {', '.join(small)}: target rounds to 0 "
                      "(the backtest assumes exact sizes; this gap is tracked in the paper-vs-backtest log)")
     ucits = [dict(market=k, instrument=M_INSTR[k], target_weight=round(W.M * Wm_tomorrow[k], 3),
                   notional=round(W.M * Wm_tomorrow[k] * equity)) for k in ["VGTSX", "VEIEX", "VGSIX", "^SPGSCI", "DX-Y.NYB"]]
+    if etf_mode:
+        ucits += etf_rows
 
     # ------------------------------------------------ outputs
     O = pd.DataFrame(orders)
