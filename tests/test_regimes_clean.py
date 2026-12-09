@@ -71,3 +71,14 @@ def test_local_crisis_confirmed_by_same_market():
     C, usable, L = clean_panel(P, {c: "price" for c in P},
                                {"country_etf:tur": ["world:Turkey:index"], "world:Turkey:index": ["country_etf:tur"]})
     assert C.iloc[600, :2].notna().all()
+
+
+def test_foreign_listing_filter_s7():
+    from regimes.discovery.data import _home_mask
+    rng = np.random.default_rng(1); idx = pd.bdate_range("2015-01-01", periods=600)
+    us = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, .01, 600))), idx)
+    lo = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, .01, 600))), idx)
+    C = pd.DataFrame({"local": lo * np.exp(np.cumsum(rng.normal(0, .01, 600))),
+                      "receipt_of_us_firm": us * np.exp(np.cumsum(rng.normal(0, .005, 600)))}, index=idx)
+    m = _home_mask(C, lo, us).iloc[300:].mean()
+    assert m["local"] > 0.95 and m["receipt_of_us_firm"] < 0.05
