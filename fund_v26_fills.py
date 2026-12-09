@@ -20,7 +20,11 @@ def run(name):
         os.environ["A_ENTRY"] = name
     NS = {}
     with contextlib.redirect_stdout(io.StringIO()) if name != "frozen" else contextlib.nullcontext():
-        exec(open("fund_v6.py").read().split("VERS = {")[0], NS)
+        src = open("fund_v6.py").read().split("VERS = {")[0]
+        # skip the W4–W7 block: it only builds unused A variants from data_cache/v6sig_*.pkl (not on Actions);
+        # the frozen "sector cap" account does not use them, so the frozen rules are unchanged
+        a, b = src.index("# W4–W7"), src.index('BOUNDS["CS"]')
+        exec(src[:a] + src[b:], NS)
     ret, W2, worst, X = NS["run6"](a_key="sector cap", fomc=True, return_parts=True)
     SIG = NS["V2"]["SIG"]
     a = SIG[SIG.sys == "A full"].drop(columns="path")
