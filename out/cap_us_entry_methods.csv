@@ -1,0 +1,481 @@
+index,episode,horizon_days,method,return_on_capital,worst_drop,share_invested
+US market (SPY),US market (SPY) 2001,252,lump at -30%,-0.14639332551359985,-0.3168618891489694,1.0
+US market (SPY),US market (SPY) 2001,252,price ladder -30/-40/-50/-60%,-0.03651291549969926,-0.0820070293291919,0.5
+US market (SPY),US market (SPY) 2001,252,time ladder 4 x 21 days,-0.19561284450520589,-0.3168618891489694,1.0
+US market (SPY),US market (SPY) 2001,252,first exhaustion signal,-0.030787965688887198,,1.0
+US market (SPY),US market (SPY) 2001,504,lump at -30%,0.021822832755105992,-0.3296780219616554,1.0
+US market (SPY),US market (SPY) 2001,504,price ladder -30/-40/-50/-60%,0.05482425311922512,-0.09523062636469248,0.5
+US market (SPY),US market (SPY) 2001,504,time ladder 4 x 21 days,-0.03709613991237859,-0.3296780219616554,1.0
+US market (SPY),US market (SPY) 2001,504,first exhaustion signal,0.16020998434203193,,1.0
+US market (SPY),US market (SPY) 2002,252,lump at -30%,-0.04755973358400212,-0.25452786895737667,1.0
+US market (SPY),US market (SPY) 2002,252,price ladder -30/-40/-50/-60%,0.020153427027025828,-0.09499904684386917,0.5
+US market (SPY),US market (SPY) 2002,252,time ladder 4 x 21 days,0.04760260655651649,-0.19494510892367733,1.0
+US market (SPY),US market (SPY) 2002,252,first exhaustion signal,0.09306581576964845,,1.0
+US market (SPY),US market (SPY) 2002,504,lump at -30%,0.11978397015259645,-0.25452786895737667,1.0
+US market (SPY),US market (SPY) 2002,504,price ladder -30/-40/-50/-60%,0.11154435626349368,-0.09499904684386917,0.5
+US market (SPY),US market (SPY) 2002,504,time ladder 4 x 21 days,0.23166632835291523,-0.19494510892367733,1.0
+US market (SPY),US market (SPY) 2002,504,first exhaustion signal,0.2851174209869214,,1.0
+US market (SPY),US market (SPY) 2008,252,lump at -30%,0.033858177955153224,-0.34429378771968233,1.0
+US market (SPY),US market (SPY) 2008,252,price ladder -30/-40/-50/-60%,0.16561445149324072,-0.20652854228032513,0.75
+US market (SPY),US market (SPY) 2008,252,time ladder 4 x 21 days,0.13256216786618324,-0.2713170173574092,1.0
+US market (SPY),US market (SPY) 2008,252,first exhaustion signal,0.26154308151308214,,1.0
+US market (SPY),US market (SPY) 2008,504,lump at -30%,0.15939404646439925,-0.34429378771968233,1.0
+US market (SPY),US market (SPY) 2008,504,price ladder -30/-40/-50/-60%,0.2767926167761843,-0.20652854228032513,0.75
+US market (SPY),US market (SPY) 2008,504,time ladder 4 x 21 days,0.2700831339091323,-0.2713170173574092,1.0
+US market (SPY),US market (SPY) 2008,504,first exhaustion signal,0.4147255099896938,,1.0
+US market (SPY),US market (SPY) 2010,252,lump at -30%,0.3099698180054844,-0.06897312422513824,1.0
+US market (SPY),US market (SPY) 2010,252,price ladder -30/-40/-50/-60%,0.0774924545013711,-0.02137901796410102,0.25
+US market (SPY),US market (SPY) 2010,252,time ladder 4 x 21 days,0.2388006655808077,-0.06897312422513824,1.0
+US market (SPY),US market (SPY) 2010,252,first exhaustion signal,0.0,0.0,0.0
+US market (SPY),US market (SPY) 2010,504,lump at -30%,0.37953521893219033,-0.1860940534661245,1.0
+US market (SPY),US market (SPY) 2010,504,price ladder -30/-40/-50/-60%,0.09488380473304758,-0.05768200522682165,0.25
+US market (SPY),US market (SPY) 2010,504,time ladder 4 x 21 days,0.3045866583455954,-0.1860940534661245,1.0
+US market (SPY),US market (SPY) 2010,504,first exhaustion signal,0.1674917639733522,,1.0
+US market (SPY),US market (SPY) 2020,252,lump at -30%,0.7435488178307423,-0.09436186469564078,1.0
+US market (SPY),US market (SPY) 2020,252,price ladder -30/-40/-50/-60%,0.18588720445768558,-0.032421527995497024,0.25
+US market (SPY),US market (SPY) 2020,252,time ladder 4 x 21 days,0.4587288467523347,-0.09436186469564078,1.0
+US market (SPY),US market (SPY) 2020,252,first exhaustion signal,0.4057013314690394,,1.0
+US market (SPY),US market (SPY) 2020,504,lump at -30%,0.9997465584310703,-0.1286554631801976,1.0
+US market (SPY),US market (SPY) 2020,504,price ladder -30/-40/-50/-60%,0.24993663960776757,-0.05360998957837382,0.25
+US market (SPY),US market (SPY) 2020,504,time ladder 4 x 21 days,0.6730750301597155,-0.1286554631801976,1.0
+US market (SPY),US market (SPY) 2020,504,first exhaustion signal,0.6122556311813412,,1.0
+US Basic Materials,US Basic Materials 2003,252,lump at -30%,0.2840857047069534,-0.09242259640639239,1.0
+US Basic Materials,US Basic Materials 2003,252,price ladder -30/-40/-50/-60%,0.07102142617673834,-0.02784523085878099,0.25
+US Basic Materials,US Basic Materials 2003,252,time ladder 4 x 21 days,0.2597822277385866,-0.09242259640639239,1.0
+US Basic Materials,US Basic Materials 2003,252,first exhaustion signal,0.2840857047069534,-0.09242259640639239,1.0
+US Basic Materials,US Basic Materials 2003,504,lump at -30%,0.5322235319125355,-0.18231286146892078,1.0
+US Basic Materials,US Basic Materials 2003,504,price ladder -30/-40/-50/-60%,0.13305588297813387,-0.05634709739537869,0.25
+US Basic Materials,US Basic Materials 2003,504,time ladder 4 x 21 days,0.5032236301289359,-0.18231286146892078,1.0
+US Basic Materials,US Basic Materials 2003,504,first exhaustion signal,0.5322235319125355,-0.18231286146892078,1.0
+US Basic Materials,US Basic Materials 2008,252,lump at -30%,0.2634624064535842,-0.48602214425859813,1.0
+US Basic Materials,US Basic Materials 2008,252,price ladder -30/-40/-50/-60%,0.6938113641751222,-0.3062548854351621,1.0
+US Basic Materials,US Basic Materials 2008,252,time ladder 4 x 21 days,0.6525723318796324,-0.39696425294644655,1.0
+US Basic Materials,US Basic Materials 2008,252,first exhaustion signal,0.7993388807650206,,1.0
+US Basic Materials,US Basic Materials 2008,504,lump at -30%,0.5868789532175356,-0.48602214425859813,1.0
+US Basic Materials,US Basic Materials 2008,504,price ladder -30/-40/-50/-60%,1.1273870839376876,-0.3062548854351621,1.0
+US Basic Materials,US Basic Materials 2008,504,time ladder 4 x 21 days,1.0755918329935312,-0.39696425294644655,1.0
+US Basic Materials,US Basic Materials 2008,504,first exhaustion signal,1.2599271533584044,,1.0
+US Basic Materials,US Basic Materials 2011,252,lump at -30%,0.30231136354641563,-0.17441903269324366,1.0
+US Basic Materials,US Basic Materials 2011,252,price ladder -30/-40/-50/-60%,0.07557784088660391,-0.053434659116777694,0.25
+US Basic Materials,US Basic Materials 2011,252,time ladder 4 x 21 days,0.16513107162887586,-0.17441903269324366,1.0
+US Basic Materials,US Basic Materials 2011,252,first exhaustion signal,0.30231136354641563,-0.17441903269324366,1.0
+US Basic Materials,US Basic Materials 2011,504,lump at -30%,0.2311611965030167,-0.19252026313926274,1.0
+US Basic Materials,US Basic Materials 2011,504,price ladder -30/-40/-50/-60%,0.057790299125754174,-0.06084569878257384,0.25
+US Basic Materials,US Basic Materials 2011,504,time ladder 4 x 21 days,0.1014755797900424,-0.19252026313926274,1.0
+US Basic Materials,US Basic Materials 2011,504,first exhaustion signal,0.2311611965030167,-0.19252026313926274,1.0
+US Basic Materials,US Basic Materials 2015,252,lump at -30%,0.24793129951864756,-0.22412727520833886,1.0
+US Basic Materials,US Basic Materials 2015,252,price ladder -30/-40/-50/-60%,0.17714427651631404,-0.1155176285589633,0.5
+US Basic Materials,US Basic Materials 2015,252,time ladder 4 x 21 days,0.2909485683153239,-0.1984612407636902,1.0
+US Basic Materials,US Basic Materials 2015,252,first exhaustion signal,0.3326375861937976,,1.0
+US Basic Materials,US Basic Materials 2015,504,lump at -30%,0.4092549050998926,-0.22412727520833886,1.0
+US Basic Materials,US Basic Materials 2015,504,price ladder -30/-40/-50/-60%,0.2646806306637348,-0.1155176285589633,0.5
+US Basic Materials,US Basic Materials 2015,504,time ladder 4 x 21 days,0.4578331377951539,-0.1984612407636902,1.0
+US Basic Materials,US Basic Materials 2015,504,first exhaustion signal,0.5049114128225511,,1.0
+US Basic Materials,US Basic Materials 2020,252,lump at -30%,0.8429872007954344,-0.25688636509066765,1.0
+US Basic Materials,US Basic Materials 2020,252,price ladder -30/-40/-50/-60%,0.4919250883112021,-0.07879238116303511,0.5
+US Basic Materials,US Basic Materials 2020,252,time ladder 4 x 21 days,0.7313461933995988,-0.25688636509066765,1.0
+US Basic Materials,US Basic Materials 2020,252,first exhaustion signal,0.8936862889560899,,1.0
+US Basic Materials,US Basic Materials 2020,504,lump at -30%,1.00816757825703,-0.25688636509066765,1.0
+US Basic Materials,US Basic Materials 2020,504,price ladder -30/-40/-50/-60%,0.5808278004028296,-0.10580300120277852,0.5
+US Basic Materials,US Basic Materials 2020,504,time ladder 4 x 21 days,0.8865205850714517,-0.25688636509066765,1.0
+US Basic Materials,US Basic Materials 2020,504,first exhaustion signal,1.0634106450821719,,1.0
+US Basic Materials,US Basic Materials 2022,252,lump at -30%,0.16921570817331855,-0.1630591473775096,1.0
+US Basic Materials,US Basic Materials 2022,252,price ladder -30/-40/-50/-60%,0.04230392704332964,-0.050938862508955185,0.25
+US Basic Materials,US Basic Materials 2022,252,time ladder 4 x 21 days,0.03530022148238032,-0.1630591473775096,1.0
+US Basic Materials,US Basic Materials 2022,252,first exhaustion signal,0.05782297686413074,,1.0
+US Basic Materials,US Basic Materials 2022,504,lump at -30%,0.45688617533329534,-0.18655490129580377,1.0
+US Basic Materials,US Basic Materials 2022,504,price ladder -30/-40/-50/-60%,0.11422154383332384,-0.05827881857788597,0.25
+US Basic Materials,US Basic Materials 2022,504,time ladder 4 x 21 days,0.2900225077831351,-0.18655490129580377,1.0
+US Basic Materials,US Basic Materials 2022,504,first exhaustion signal,0.3180866970654961,,1.0
+US Communication Services,US Communication Services 2002,252,lump at -30%,0.12352021452588957,-0.15653873477871372,1.0
+US Communication Services,US Communication Services 2002,252,price ladder -30/-40/-50/-60%,0.030880053631472393,-0.04126615973122094,0.25
+US Communication Services,US Communication Services 2002,252,time ladder 4 x 21 days,0.12352021452588957,-0.15653873477871372,1.0
+US Communication Services,US Communication Services 2002,252,first exhaustion signal,0.12352021452588957,,1.0
+US Communication Services,US Communication Services 2002,504,lump at -30%,0.1502610787803249,-0.15653873477871372,1.0
+US Communication Services,US Communication Services 2002,504,price ladder -30/-40/-50/-60%,0.03756526969508123,-0.04138945955654838,0.25
+US Communication Services,US Communication Services 2002,504,time ladder 4 x 21 days,0.1502610787803249,-0.15653873477871372,1.0
+US Communication Services,US Communication Services 2002,504,first exhaustion signal,0.1502610787803249,,1.0
+US Communication Services,US Communication Services 2008,252,lump at -30%,-0.03292574551596772,-0.3906782177073278,1.0
+US Communication Services,US Communication Services 2008,252,price ladder -30/-40/-50/-60%,0.11929179436116044,-0.2042649133363058,0.75
+US Communication Services,US Communication Services 2008,252,time ladder 4 x 21 days,0.17973054964978985,-0.3303165830882674,1.0
+US Communication Services,US Communication Services 2008,252,first exhaustion signal,0.2720265603117582,,1.0
+US Communication Services,US Communication Services 2008,504,lump at -30%,0.20493398785765748,-0.3906782177073278,1.0
+US Communication Services,US Communication Services 2008,504,price ladder -30/-40/-50/-60%,0.33310114092570586,-0.2042649133363058,0.75
+US Communication Services,US Communication Services 2008,504,time ladder 4 x 21 days,0.4698948185167495,-0.3303165830882674,1.0
+US Communication Services,US Communication Services 2008,504,first exhaustion signal,0.5848917793753685,,1.0
+US Communication Services,US Communication Services 2020,252,lump at -30%,1.2056052857350608,-0.1593568314446927,1.0
+US Communication Services,US Communication Services 2020,252,price ladder -30/-40/-50/-60%,0.3014013214337652,-0.04229316866934629,0.25
+US Communication Services,US Communication Services 2020,252,time ladder 4 x 21 days,0.9280539939360075,-0.1593568314446927,1.0
+US Communication Services,US Communication Services 2020,252,first exhaustion signal,0.9517066765933038,,1.0
+US Communication Services,US Communication Services 2020,504,lump at -30%,0.6326687698561102,-0.2939439651556609,1.0
+US Communication Services,US Communication Services 2020,504,price ladder -30/-40/-50/-60%,0.15816719246402755,-0.1277468234800333,0.25
+US Communication Services,US Communication Services 2020,504,time ladder 4 x 21 days,0.42721526959279643,-0.2939439651556609,1.0
+US Communication Services,US Communication Services 2020,504,first exhaustion signal,0.4447238403908642,,1.0
+US Communication Services,US Communication Services 2022,252,lump at -30%,-0.21491431598651545,-0.3760596851231839,1.0
+US Communication Services,US Communication Services 2022,252,price ladder -30/-40/-50/-60%,-0.05353764064419497,-0.16315911074020906,0.75
+US Communication Services,US Communication Services 2022,252,time ladder 4 x 21 days,-0.1559913118117109,-0.25038050424297664,1.0
+US Communication Services,US Communication Services 2022,252,first exhaustion signal,-0.26984199121513086,,1.0
+US Communication Services,US Communication Services 2022,504,lump at -30%,-0.15576033687579383,-0.3760596851231839,1.0
+US Communication Services,US Communication Services 2022,504,price ladder -30/-40/-50/-60%,-0.0010611776342930312,-0.16315911074020906,0.75
+US Communication Services,US Communication Services 2022,504,time ladder 4 x 21 days,-0.09239765149284551,-0.25038050424297664,1.0
+US Communication Services,US Communication Services 2022,504,first exhaustion signal,-0.21482665661065425,,1.0
+US Communication Services,US Communication Services 2026,252,lump at -30%,0.050755309792194225,-0.09116302756808425,1.0
+US Communication Services,US Communication Services 2026,252,price ladder -30/-40/-50/-60%,0.012688827448048556,-0.02391959803949517,0.25
+US Communication Services,US Communication Services 2026,252,time ladder 4 x 21 days,0.015375513661739504,-0.07338461410118258,1.0
+US Communication Services,US Communication Services 2026,252,first exhaustion signal,0.0,0.0,0.0
+US Communication Services,US Communication Services 2026,504,lump at -30%,0.050755309792194225,-0.09116302756808425,1.0
+US Communication Services,US Communication Services 2026,504,price ladder -30/-40/-50/-60%,0.012688827448048556,-0.02391959803949517,0.25
+US Communication Services,US Communication Services 2026,504,time ladder 4 x 21 days,0.015375513661739504,-0.07338461410118258,1.0
+US Communication Services,US Communication Services 2026,504,first exhaustion signal,0.0,0.0,0.0
+US Consumer Cyclical,US Consumer Cyclical 1998,252,lump at -30%,0.7006364971337007,-0.1507313933929204,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,252,price ladder -30/-40/-50/-60%,0.17515912428342517,-0.059060255866380085,0.25
+US Consumer Cyclical,US Consumer Cyclical 1998,252,time ladder 4 x 21 days,0.28783818545223383,-0.1507313933929204,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,252,first exhaustion signal,0.7006364971337007,-0.1507313933929204,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,504,lump at -30%,0.4208062808620525,-0.26489240487910803,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,504,price ladder -30/-40/-50/-60%,0.10520157021551313,-0.10379133939563023,0.25
+US Consumer Cyclical,US Consumer Cyclical 1998,504,time ladder 4 x 21 days,0.07593162072463144,-0.26489240487910803,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,504,first exhaustion signal,0.4208062808620525,-0.26489240487910803,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,252,lump at -30%,0.21114268340473785,-0.303172399972928,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,252,price ladder -30/-40/-50/-60%,0.05278567085118446,-0.1006094965250246,0.25
+US Consumer Cyclical,US Consumer Cyclical 2000,252,time ladder 4 x 21 days,0.1004330304074319,-0.303172399972928,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,252,first exhaustion signal,0.09627594441406728,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,504,lump at -30%,0.4801812276155246,-0.303172399972928,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,504,price ladder -30/-40/-50/-60%,0.12004530690388115,-0.10478399653983339,0.25
+US Consumer Cyclical,US Consumer Cyclical 2000,504,time ladder 4 x 21 days,0.3448789611461667,-0.303172399972928,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,504,first exhaustion signal,0.339798436173119,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,252,lump at -30%,0.40738818820697276,-0.2556649346534743,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,252,price ladder -30/-40/-50/-60%,0.10184704705174319,-0.09337031575421895,0.25
+US Consumer Cyclical,US Consumer Cyclical 2001,252,time ladder 4 x 21 days,0.15701683111242737,-0.2556649346534743,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,252,first exhaustion signal,0.20470608362598597,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,504,lump at -30%,0.9672620982813385,-0.2799837754129293,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,504,price ladder -30/-40/-50/-60%,0.24181552457033462,-0.10225169733110406,0.25
+US Consumer Cyclical,US Consumer Cyclical 2001,504,time ladder 4 x 21 days,0.6172903666478149,-0.2799837754129293,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,504,first exhaustion signal,0.6839509083174278,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,252,lump at -30%,-0.14756587418381173,-0.5598119515239606,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,252,price ladder -30/-40/-50/-60%,0.1512568880012708,-0.3095128583178539,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,252,time ladder 4 x 21 days,-0.16126937779839068,-0.5080212453996495,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,252,first exhaustion signal,-0.17908617622168777,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,504,lump at -30%,0.17824783917356513,-0.5598119515239606,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,504,price ladder -30/-40/-50/-60%,0.5912853551262884,-0.3095128583178539,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,504,time ladder 4 x 21 days,0.15930664121586346,-0.5080212453996495,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,504,first exhaustion signal,0.13467998255981684,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,252,lump at -30%,1.3108286234719344,-0.33583282624602173,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,252,price ladder -30/-40/-50/-60%,1.4463025477775204,-0.14319509482344717,0.75
+US Consumer Cyclical,US Consumer Cyclical 2020,252,time ladder 4 x 21 days,1.1826583845476364,-0.33583282624602173,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,252,first exhaustion signal,1.551338047718673,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,504,lump at -30%,0.8776955550458752,-0.33583282624602173,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,504,price ladder -30/-40/-50/-60%,1.0346358183419255,-0.26390838140154993,0.75
+US Consumer Cyclical,US Consumer Cyclical 2020,504,time ladder 4 x 21 days,0.7735490660017277,-0.33583282624602173,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,504,first exhaustion signal,1.0731247929684287,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,252,lump at -30%,0.04807182499928331,-0.2201848015894543,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,252,price ladder -30/-40/-50/-60%,0.07129956415010952,-0.11995491304874761,0.5
+US Consumer Cyclical,US Consumer Cyclical 2022,252,time ladder 4 x 21 days,0.06209903520795734,-0.2201848015894543,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,252,first exhaustion signal,0.05146731653778147,,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,504,lump at -30%,0.2216551456545801,-0.2201848015894543,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,504,price ladder -30/-40/-50/-60%,0.16591910554858913,-0.11995491304874761,0.5
+US Consumer Cyclical,US Consumer Cyclical 2022,504,time ladder 4 x 21 days,0.23800556470206935,-0.2201848015894543,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,504,first exhaustion signal,0.22561300389586592,,1.0
+US Consumer Defensive,US Consumer Defensive 2008,252,lump at -30%,0.338507944923073,-0.2168575905148732,1.0
+US Consumer Defensive,US Consumer Defensive 2008,252,price ladder -30/-40/-50/-60%,0.08462698623076825,-0.059297915304693416,0.25
+US Consumer Defensive,US Consumer Defensive 2008,252,time ladder 4 x 21 days,0.2845602284579538,-0.19015036212611147,1.0
+US Consumer Defensive,US Consumer Defensive 2008,252,first exhaustion signal,0.30044285643151625,,1.0
+US Consumer Defensive,US Consumer Defensive 2008,504,lump at -30%,0.5750312142835909,-0.2168575905148732,1.0
+US Consumer Defensive,US Consumer Defensive 2008,504,price ladder -30/-40/-50/-60%,0.14375780357089774,-0.059297915304693416,0.25
+US Consumer Defensive,US Consumer Defensive 2008,504,time ladder 4 x 21 days,0.5115505769857922,-0.19015036212611147,1.0
+US Consumer Defensive,US Consumer Defensive 2008,504,first exhaustion signal,0.5302397711128037,,1.0
+US Energy,US Energy 2001,252,lump at -30%,-0.22431731105257313,-0.34044087258090605,1.0
+US Energy,US Energy 2001,252,price ladder -30/-40/-50/-60%,-0.08050232798959733,-0.08393577991479617,0.5
+US Energy,US Energy 2001,252,time ladder 4 x 21 days,-0.2520389876122753,-0.34044087258090605,1.0
+US Energy,US Energy 2001,252,first exhaustion signal,-0.24114688356056035,,1.0
+US Energy,US Energy 2001,504,lump at -30%,-0.008040349531029278,-0.36313309005398997,1.0
+US Energy,US Energy 2001,504,price ladder -30/-40/-50/-60%,0.036462615486046346,-0.08393577991479617,0.5
+US Energy,US Energy 2001,504,time ladder 4 x 21 days,-0.043491423768474036,-0.36313309005398997,1.0
+US Energy,US Energy 2001,504,first exhaustion signal,-0.029562367619661245,,1.0
+US Energy,US Energy 2002,252,lump at -30%,0.04919593328690297,-0.25213696234121596,1.0
+US Energy,US Energy 2002,252,price ladder -30/-40/-50/-60%,0.06084349962019786,-0.062353159826438076,0.5
+US Energy,US Energy 2002,252,time ladder 4 x 21 days,0.17771548270929927,-0.25213696234121596,1.0
+US Energy,US Energy 2002,252,first exhaustion signal,0.20846539974195366,,1.0
+US Energy,US Energy 2002,504,lump at -30%,0.4287717223105574,-0.25213696234121596,1.0
+US Energy,US Energy 2002,504,price ladder -30/-40/-50/-60%,0.26374422305343614,-0.07784130259820798,0.5
+US Energy,US Energy 2002,504,time ladder 4 x 21 days,0.6037867906625252,-0.25213696234121596,1.0
+US Energy,US Energy 2002,504,first exhaustion signal,0.6456613448099233,,1.0
+US Energy,US Energy 2008,252,lump at -30%,-0.14644256285889412,-0.512152225774042,1.0
+US Energy,US Energy 2008,252,price ladder -30/-40/-50/-60%,0.17943997508596077,-0.2915942695941981,1.0
+US Energy,US Energy 2008,252,time ladder 4 x 21 days,0.1372683496567504,-0.33281586257433593,1.0
+US Energy,US Energy 2008,252,first exhaustion signal,0.3249017276606878,,1.0
+US Energy,US Energy 2008,504,lump at -30%,-0.05320691148098433,-0.512152225774042,1.0
+US Energy,US Energy 2008,504,price ladder -30/-40/-50/-60%,0.3082723764608506,-0.2915942695941981,1.0
+US Energy,US Energy 2008,504,time ladder 4 x 21 days,0.261494266692722,-0.33281586257433593,1.0
+US Energy,US Energy 2008,504,first exhaustion signal,0.46962318425522653,,1.0
+US Energy,US Energy 2011,252,lump at -30%,0.4154366113312946,-0.1917030675124496,1.0
+US Energy,US Energy 2011,252,price ladder -30/-40/-50/-60%,0.10385915283282365,-0.06250471465505036,0.25
+US Energy,US Energy 2011,252,time ladder 4 x 21 days,0.18837172082826825,-0.1917030675124496,1.0
+US Energy,US Energy 2011,252,first exhaustion signal,0.2336324792811837,,1.0
+US Energy,US Energy 2011,504,lump at -30%,0.6817749678148459,-0.1917030675124496,1.0
+US Energy,US Energy 2011,504,price ladder -30/-40/-50/-60%,0.17044374195371148,-0.06250471465505036,0.25
+US Energy,US Energy 2011,504,time ladder 4 x 21 days,0.41198397480214055,-0.1917030675124496,1.0
+US Energy,US Energy 2011,504,first exhaustion signal,0.46576131105376817,,1.0
+US Energy,US Energy 2014,252,lump at -30%,-0.22585499827992805,-0.33599674691339554,1.0
+US Energy,US Energy 2014,252,price ladder -30/-40/-50/-60%,-0.08405709611579937,-0.10065110253918808,0.5
+US Energy,US Energy 2014,252,time ladder 4 x 21 days,-0.2443369845828105,-0.33599674691339554,1.0
+US Energy,US Energy 2014,252,first exhaustion signal,-0.22846427714517148,,1.0
+US Energy,US Energy 2014,504,lump at -30%,-0.026825819384043825,-0.47390596214531133,1.0
+US Energy,US Energy 2014,504,price ladder -30/-40/-50/-60%,0.10716710344412661,-0.15618815318888124,0.75
+US Energy,US Energy 2014,504,time ladder 4 x 21 days,-0.050059440781197395,-0.47390596214531133,1.0
+US Energy,US Energy 2014,504,first exhaustion signal,-0.03010593204515999,,1.0
+US Financial Services,US Financial Services 1998,252,lump at -30%,0.43330818758248313,-0.22236176217643566,1.0
+US Financial Services,US Financial Services 1998,252,price ladder -30/-40/-50/-60%,0.10832704689562078,-0.08141737928764337,0.25
+US Financial Services,US Financial Services 1998,252,time ladder 4 x 21 days,0.1442722685892761,-0.22236176217643566,1.0
+US Financial Services,US Financial Services 1998,252,first exhaustion signal,0.22302262826998742,,1.0
+US Financial Services,US Financial Services 1998,504,lump at -30%,0.961719113709762,-0.31359222516968077,1.0
+US Financial Services,US Financial Services 1998,504,price ladder -30/-40/-50/-60%,0.2404297784274405,-0.11482125743380911,0.25
+US Financial Services,US Financial Services 1998,504,time ladder 4 x 21 days,0.5661256944089246,-0.31359222516968077,1.0
+US Financial Services,US Financial Services 1998,504,first exhaustion signal,0.673908575394023,,1.0
+US Financial Services,US Financial Services 2000,252,lump at -30%,0.7161981973504226,-0.11953320988605043,1.0
+US Financial Services,US Financial Services 2000,252,price ladder -30/-40/-50/-60%,0.17904954933760564,-0.04338907080369969,0.25
+US Financial Services,US Financial Services 2000,252,time ladder 4 x 21 days,0.4013356886937345,-0.11953320988605043,1.0
+US Financial Services,US Financial Services 2000,252,first exhaustion signal,0.33297101539392315,,1.0
+US Financial Services,US Financial Services 2000,504,lump at -30%,0.8644695529130928,-0.22160704788439622,1.0
+US Financial Services,US Financial Services 2000,504,price ladder -30/-40/-50/-60%,0.2161173882282732,-0.08413890299978899,0.25
+US Financial Services,US Financial Services 2000,504,time ladder 4 x 21 days,0.5224044221778676,-0.22160704788439622,1.0
+US Financial Services,US Financial Services 2000,504,first exhaustion signal,0.4481333665042655,,1.0
+US Financial Services,US Financial Services 2002,252,lump at -30%,0.4973803999780557,-0.17982970786608343,1.0
+US Financial Services,US Financial Services 2002,252,price ladder -30/-40/-50/-60%,0.12434509999451393,-0.05357392764540225,0.25
+US Financial Services,US Financial Services 2002,252,time ladder 4 x 21 days,0.2916194396092351,-0.17982970786608343,1.0
+US Financial Services,US Financial Services 2002,252,first exhaustion signal,0.2671028197482883,,1.0
+US Financial Services,US Financial Services 2002,504,lump at -30%,0.7078044515749013,-0.17982970786608343,1.0
+US Financial Services,US Financial Services 2002,504,price ladder -30/-40/-50/-60%,0.17695111289372534,-0.05357392764540225,0.25
+US Financial Services,US Financial Services 2002,504,time ladder 4 x 21 days,0.47312829040480153,-0.17982970786608343,1.0
+US Financial Services,US Financial Services 2002,504,first exhaustion signal,0.4451663960613814,,1.0
+US Financial Services,US Financial Services 2008,252,lump at -30%,-0.14662162851783478,-0.5907365087484903,1.0
+US Financial Services,US Financial Services 2008,252,price ladder -30/-40/-50/-60%,0.19582305979653114,-0.30185290948529986,1.0
+US Financial Services,US Financial Services 2008,252,time ladder 4 x 21 days,-0.1743160211096253,-0.5410037791903677,1.0
+US Financial Services,US Financial Services 2008,252,first exhaustion signal,-0.19781996149845327,,1.0
+US Financial Services,US Financial Services 2008,504,lump at -30%,0.05665742697958365,-0.5907365087484903,1.0
+US Financial Services,US Financial Services 2008,504,price ladder -30/-40/-50/-60%,0.4806741765588125,-0.30185290948529986,1.0
+US Financial Services,US Financial Services 2008,504,time ladder 4 x 21 days,0.022366089636479458,-0.5410037791903677,1.0
+US Financial Services,US Financial Services 2008,504,first exhaustion signal,-0.006736608539483768,,1.0
+US Financial Services,US Financial Services 2011,252,lump at -30%,0.40147361619359856,-0.14999924295633682,1.0
+US Financial Services,US Financial Services 2011,252,price ladder -30/-40/-50/-60%,0.10036840404839964,-0.04766957778779557,0.25
+US Financial Services,US Financial Services 2011,252,time ladder 4 x 21 days,0.2550594768283947,-0.14999924295633682,1.0
+US Financial Services,US Financial Services 2011,252,first exhaustion signal,0.285041819503256,,1.0
+US Financial Services,US Financial Services 2011,504,lump at -30%,0.9140872129131594,-0.14999924295633682,1.0
+US Financial Services,US Financial Services 2011,504,price ladder -30/-40/-50/-60%,0.22852180322828985,-0.04766957778779557,0.25
+US Financial Services,US Financial Services 2011,504,time ladder 4 x 21 days,0.7141195298184329,-0.14999924295633682,1.0
+US Financial Services,US Financial Services 2011,504,first exhaustion signal,0.7550684410672943,,1.0
+US Financial Services,US Financial Services 2020,252,lump at -30%,0.9338971577954567,-0.23883051018410373,1.0
+US Financial Services,US Financial Services 2020,252,price ladder -30/-40/-50/-60%,0.5233360840476067,-0.08706980115715601,0.5
+US Financial Services,US Financial Services 2020,252,time ladder 4 x 21 days,0.7909657490575555,-0.23883051018410373,1.0
+US Financial Services,US Financial Services 2020,252,first exhaustion signal,0.8993633125612064,,1.0
+US Financial Services,US Financial Services 2020,504,lump at -30%,0.8771155520111904,-0.23883051018410373,1.0
+US Financial Services,US Financial Services 2020,504,price ladder -30/-40/-50/-60%,0.49328967445701366,-0.12761603577843295,0.5
+US Financial Services,US Financial Services 2020,504,time ladder 4 x 21 days,0.7383807857226721,-0.23883051018410373,1.0
+US Financial Services,US Financial Services 2020,504,first exhaustion signal,0.8435956630663952,,1.0
+US Financial Services,US Financial Services 2023,252,lump at -30%,0.45347983560137095,-0.13383707649106258,1.0
+US Financial Services,US Financial Services 2023,252,price ladder -30/-40/-50/-60%,0.11336995890034274,-0.039175317867488846,0.25
+US Financial Services,US Financial Services 2023,252,time ladder 4 x 21 days,0.3246052136194848,-0.1250684337508583,1.0
+US Financial Services,US Financial Services 2023,252,first exhaustion signal,0.0,0.0,0.0
+US Financial Services,US Financial Services 2023,504,lump at -30%,0.7556176265894265,-0.210719802060221,1.0
+US Financial Services,US Financial Services 2023,504,price ladder -30/-40/-50/-60%,0.18890440664735664,-0.08145651344797267,0.25
+US Financial Services,US Financial Services 2023,504,time ladder 4 x 21 days,0.5999535764735633,-0.210719802060221,1.0
+US Financial Services,US Financial Services 2023,504,first exhaustion signal,2.2204176275408827e-08,,1.0
+US Healthcare,US Healthcare 2000,252,lump at -30%,0.446228737789113,-0.271470446293554,1.0
+US Healthcare,US Healthcare 2000,252,price ladder -30/-40/-50/-60%,0.11155718444727825,-0.0986086554039769,0.25
+US Healthcare,US Healthcare 2000,252,time ladder 4 x 21 days,0.18654247094182352,-0.271470446293554,1.0
+US Healthcare,US Healthcare 2000,252,first exhaustion signal,0.22645959949453953,,1.0
+US Healthcare,US Healthcare 2000,504,lump at -30%,0.5686776873026247,-0.271470446293554,1.0
+US Healthcare,US Healthcare 2000,504,price ladder -30/-40/-50/-60%,0.14216942182565617,-0.0986086554039769,0.25
+US Healthcare,US Healthcare 2000,504,time ladder 4 x 21 days,0.2870043656087091,-0.271470446293554,1.0
+US Healthcare,US Healthcare 2000,504,first exhaustion signal,0.3303011880723261,,1.0
+US Healthcare,US Healthcare 2002,252,lump at -30%,0.2420178724179607,-0.1278478979717662,1.0
+US Healthcare,US Healthcare 2002,252,price ladder -30/-40/-50/-60%,0.06050446810449017,-0.03581152526863285,0.25
+US Healthcare,US Healthcare 2002,252,time ladder 4 x 21 days,0.16263300376250633,-0.10807087998636555,1.0
+US Healthcare,US Healthcare 2002,252,first exhaustion signal,0.15434358447825502,,1.0
+US Healthcare,US Healthcare 2002,504,lump at -30%,0.4224375965856666,-0.1278478979717662,1.0
+US Healthcare,US Healthcare 2002,504,price ladder -30/-40/-50/-60%,0.10560939914641665,-0.03581152526863285,0.25
+US Healthcare,US Healthcare 2002,504,time ladder 4 x 21 days,0.33152101294931313,-0.10807087998636555,1.0
+US Healthcare,US Healthcare 2002,504,first exhaustion signal,0.32202744453485366,,1.0
+US Healthcare,US Healthcare 2003,252,lump at -30%,0.420339910112034,-0.0761735023402369,1.0
+US Healthcare,US Healthcare 2003,252,price ladder -30/-40/-50/-60%,0.1050849775280085,-0.020236078984461447,0.25
+US Healthcare,US Healthcare 2003,252,time ladder 4 x 21 days,0.3661500736560015,-0.06543731863241509,1.0
+US Healthcare,US Healthcare 2003,252,first exhaustion signal,0.0,0.0,0.0
+US Healthcare,US Healthcare 2003,504,lump at -30%,0.5238748341062092,-0.1451514063835866,1.0
+US Healthcare,US Healthcare 2003,504,price ladder -30/-40/-50/-60%,0.1309687085265523,-0.04774989490500292,0.25
+US Healthcare,US Healthcare 2003,504,time ladder 4 x 21 days,0.46573485827946115,-0.1451514063835866,1.0
+US Healthcare,US Healthcare 2003,504,first exhaustion signal,0.1318655609459256,,1.0
+US Healthcare,US Healthcare 2008,252,lump at -30%,0.18501552982969827,-0.25897226621138647,1.0
+US Healthcare,US Healthcare 2008,252,price ladder -30/-40/-50/-60%,0.1577869123410629,-0.11355245907330391,0.5
+US Healthcare,US Healthcare 2008,252,time ladder 4 x 21 days,0.2181668636133125,-0.21201733974461423,1.0
+US Healthcare,US Healthcare 2008,252,first exhaustion signal,0.25979909845867155,,1.0
+US Healthcare,US Healthcare 2008,504,lump at -30%,0.3086236347968594,-0.25897226621138647,1.0
+US Healthcare,US Healthcare 2008,504,price ladder -30/-40/-50/-60%,0.22640018504506187,-0.11355245907330391,0.5
+US Healthcare,US Healthcare 2008,504,time ladder 4 x 21 days,0.34523296001010095,-0.21201733974461423,1.0
+US Healthcare,US Healthcare 2008,504,first exhaustion signal,0.39120782288458145,,1.0
+US Healthcare,US Healthcare 2016,252,lump at -30%,0.21816941880073415,-0.15796977934446987,1.0
+US Healthcare,US Healthcare 2016,252,price ladder -30/-40/-50/-60%,0.05454235470018354,-0.046762770946592536,0.25
+US Healthcare,US Healthcare 2016,252,time ladder 4 x 21 days,0.11326011900850119,-0.15796977934446987,1.0
+US Healthcare,US Healthcare 2016,252,first exhaustion signal,0.14010241674831292,,1.0
+US Healthcare,US Healthcare 2016,504,lump at -30%,0.5510905050764023,-0.15796977934446987,1.0
+US Healthcare,US Healthcare 2016,504,price ladder -30/-40/-50/-60%,0.13777262626910058,-0.046762770946592536,0.25
+US Healthcare,US Healthcare 2016,504,time ladder 4 x 21 days,0.4175098911728412,-0.15796977934446987,1.0
+US Healthcare,US Healthcare 2016,504,first exhaustion signal,0.4516880871742188,,1.0
+US Healthcare,US Healthcare 2020,252,lump at -30%,1.0506207974186452,-0.1703059407746459,1.0
+US Healthcare,US Healthcare 2020,252,price ladder -30/-40/-50/-60%,0.2626551993546613,-0.07372101962886657,0.25
+US Healthcare,US Healthcare 2020,252,time ladder 4 x 21 days,0.620421831108878,-0.1703059407746459,1.0
+US Healthcare,US Healthcare 2020,252,first exhaustion signal,0.5759561956895141,,1.0
+US Healthcare,US Healthcare 2020,504,lump at -30%,0.3362359823493719,-0.42815392925872486,1.0
+US Healthcare,US Healthcare 2020,504,price ladder -30/-40/-50/-60%,0.08290532694747554,-0.2111856638300037,0.5
+US Healthcare,US Healthcare 2020,504,time ladder 4 x 21 days,0.055907537872341706,-0.42815392925872486,1.0
+US Healthcare,US Healthcare 2020,504,first exhaustion signal,0.02693261374196254,,1.0
+US Healthcare,US Healthcare 2022,252,lump at -30%,-0.23436204514977987,-0.3368598744003619,1.0
+US Healthcare,US Healthcare 2022,252,price ladder -30/-40/-50/-60%,-0.053610327316800266,-0.14625259100571275,0.75
+US Healthcare,US Healthcare 2022,252,time ladder 4 x 21 days,-0.1745081242221005,-0.2810412828052733,1.0
+US Healthcare,US Healthcare 2022,252,first exhaustion signal,-0.1520131622683465,,1.0
+US Healthcare,US Healthcare 2022,504,lump at -30%,-0.21720580574406512,-0.40236749566018404,1.0
+US Healthcare,US Healthcare 2022,504,price ladder -30/-40/-50/-60%,-0.038005787509787226,-0.23711459778718957,0.75
+US Healthcare,US Healthcare 2022,504,time ladder 4 x 21 days,-0.15601069190621075,-0.35206288673076713,1.0
+US Healthcare,US Healthcare 2022,504,first exhaustion signal,-0.13301166801266362,,1.0
+US Industrials,US Industrials 2001,252,lump at -30%,0.11034259683896153,-0.268269417404552,1.0
+US Industrials,US Industrials 2001,252,price ladder -30/-40/-50/-60%,0.02758564920974038,-0.08754043243633458,0.25
+US Industrials,US Industrials 2001,252,time ladder 4 x 21 days,-0.03819427369726469,-0.268269417404552,1.0
+US Industrials,US Industrials 2001,252,first exhaustion signal,-0.010704807077559053,,1.0
+US Industrials,US Industrials 2001,504,lump at -30%,0.368426339869643,-0.31854527783634934,1.0
+US Industrials,US Industrials 2001,504,price ladder -30/-40/-50/-60%,0.09210658496741075,-0.1039462181046702,0.25
+US Industrials,US Industrials 2001,504,time ladder 4 x 21 days,0.1853641330676652,-0.31854527783634934,1.0
+US Industrials,US Industrials 2001,504,first exhaustion signal,0.219243145093742,,1.0
+US Industrials,US Industrials 2002,252,lump at -30%,0.4069200810466498,-0.1716910700160873,1.0
+US Industrials,US Industrials 2002,252,price ladder -30/-40/-50/-60%,0.10173002026166245,-0.04965106512151618,0.25
+US Industrials,US Industrials 2002,252,time ladder 4 x 21 days,0.24693217188233874,-0.15105914403064824,1.0
+US Industrials,US Industrials 2002,252,first exhaustion signal,0.20098610227390168,,1.0
+US Industrials,US Industrials 2002,504,lump at -30%,0.6705004965287173,-0.1716910700160873,1.0
+US Industrials,US Industrials 2002,504,price ladder -30/-40/-50/-60%,0.16762512413217934,-0.04965106512151618,0.25
+US Industrials,US Industrials 2002,504,time ladder 4 x 21 days,0.48053954188888426,-0.15105914403064824,1.0
+US Industrials,US Industrials 2002,504,first exhaustion signal,0.4259856740975181,,1.0
+US Industrials,US Industrials 2008,252,lump at -30%,0.020528181214487518,-0.4128821997086759,1.0
+US Industrials,US Industrials 2008,252,price ladder -30/-40/-50/-60%,0.3279131537535527,-0.36641727992143713,1.0
+US Industrials,US Industrials 2008,252,time ladder 4 x 21 days,0.1650596512510596,-0.37202574256859156,1.0
+US Industrials,US Industrials 2008,252,first exhaustion signal,0.2168796704333431,,1.0
+US Industrials,US Industrials 2008,504,lump at -30%,0.2491579915149913,-0.4128821997086759,1.0
+US Industrials,US Industrials 2008,504,price ladder -30/-40/-50/-60%,0.6254066850707538,-0.36641727992143713,1.0
+US Industrials,US Industrials 2008,504,time ladder 4 x 21 days,0.42606897167698676,-0.37202574256859156,1.0
+US Industrials,US Industrials 2008,504,first exhaustion signal,0.489498274535606,,1.0
+US Industrials,US Industrials 2011,252,lump at -30%,0.4067894651162689,-0.1284521197069144,1.0
+US Industrials,US Industrials 2011,252,price ladder -30/-40/-50/-60%,0.10169736627906723,-0.041878227815012936,0.25
+US Industrials,US Industrials 2011,252,time ladder 4 x 21 days,0.199915199198335,-0.1284521197069144,1.0
+US Industrials,US Industrials 2011,252,first exhaustion signal,0.27334861599924665,,1.0
+US Industrials,US Industrials 2011,504,lump at -30%,0.9618528116599308,-0.1284521197069144,1.0
+US Industrials,US Industrials 2011,504,price ladder -30/-40/-50/-60%,0.2404632029149827,-0.041878227815012936,0.25
+US Industrials,US Industrials 2011,504,time ladder 4 x 21 days,0.6733541625620436,-0.1284521197069144,1.0
+US Industrials,US Industrials 2011,504,first exhaustion signal,0.7757614941443549,,1.0
+US Industrials,US Industrials 2020,252,lump at -30%,1.0510215483326988,-0.21892293449858313,1.0
+US Industrials,US Industrials 2020,252,price ladder -30/-40/-50/-60%,0.6026562660127581,-0.07471724314608186,0.5
+US Industrials,US Industrials 2020,252,time ladder 4 x 21 days,0.9036361699296123,-0.21892293449858313,1.0
+US Industrials,US Industrials 2020,252,first exhaustion signal,1.01013602119815,,1.0
+US Industrials,US Industrials 2020,504,lump at -30%,0.9166139500619295,-0.21892293449858313,1.0
+US Industrials,US Industrials 2020,504,price ladder -30/-40/-50/-60%,0.5303969664683592,-0.12121881841338145,0.5
+US Industrials,US Industrials 2020,504,time ladder 4 x 21 days,0.7788870341686547,-0.21892293449858313,1.0
+US Industrials,US Industrials 2020,504,first exhaustion signal,0.8784077343713079,,1.0
+US Real Estate,US Real Estate 2008,252,lump at -30%,0.020073896847819128,-0.5118128394230296,1.0
+US Real Estate,US Real Estate 2008,252,price ladder -30/-40/-50/-60%,0.36543101616318907,-0.3827974316849453,1.0
+US Real Estate,US Real Estate 2008,252,time ladder 4 x 21 days,0.28664343378427404,-0.40564567117463135,1.0
+US Real Estate,US Real Estate 2008,252,first exhaustion signal,0.3832623071721173,,1.0
+US Real Estate,US Real Estate 2008,504,lump at -30%,0.360558226814085,-0.5118128394230296,1.0
+US Real Estate,US Real Estate 2008,504,price ladder -30/-40/-50/-60%,0.8211900215549708,-0.3827974316849453,1.0
+US Real Estate,US Real Estate 2008,504,time ladder 4 x 21 days,0.7161044059856732,-0.40564567117463135,1.0
+US Real Estate,US Real Estate 2008,504,first exhaustion signal,0.8449731119289936,,1.0
+US Real Estate,US Real Estate 2020,252,lump at -30%,0.4287175985912839,-0.3258119979442837,1.0
+US Real Estate,US Real Estate 2020,252,price ladder -30/-40/-50/-60%,0.5070019199699924,-0.15761219581299957,0.75
+US Real Estate,US Real Estate 2020,252,time ladder 4 x 21 days,0.4970027034923046,-0.3258119979442837,1.0
+US Real Estate,US Real Estate 2020,252,first exhaustion signal,0.6072227211146384,,1.0
+US Real Estate,US Real Estate 2020,504,lump at -30%,0.5019500407266122,-0.3258119979442837,1.0
+US Real Estate,US Real Estate 2020,504,price ladder -30/-40/-50/-60%,0.5714326517387924,-0.15761219581299957,0.75
+US Real Estate,US Real Estate 2020,504,time ladder 4 x 21 days,0.5737352669940243,-0.3258119979442837,1.0
+US Real Estate,US Real Estate 2020,504,first exhaustion signal,0.6896048832988697,,1.0
+US Real Estate,US Real Estate 2022,252,lump at -30%,0.024683053147903422,-0.21568102290356317,1.0
+US Real Estate,US Real Estate 2022,252,price ladder -30/-40/-50/-60%,0.0061707632869758555,-0.06269280302507774,0.25
+US Real Estate,US Real Estate 2022,252,time ladder 4 x 21 days,-0.0273208543763257,-0.21568102290356317,1.0
+US Real Estate,US Real Estate 2022,252,first exhaustion signal,-0.040269058479218245,,1.0
+US Real Estate,US Real Estate 2022,504,lump at -30%,0.35585860625404564,-0.22799398044201247,1.0
+US Real Estate,US Real Estate 2022,504,price ladder -30/-40/-50/-60%,0.08896465156351141,-0.06627185606934716,0.25
+US Real Estate,US Real Estate 2022,504,time ladder 4 x 21 days,0.28704713781123914,-0.22799398044201247,1.0
+US Real Estate,US Real Estate 2022,504,first exhaustion signal,0.2699140995371039,,1.0
+US Technology,US Technology 1998,252,lump at -30%,1.752236525574574,-0.1888721855382276,1.0
+US Technology,US Technology 1998,252,price ladder -30/-40/-50/-60%,0.4380591313936435,-0.058773097245967576,0.25
+US Technology,US Technology 1998,252,time ladder 4 x 21 days,1.234557229869118,-0.15139698610405006,1.0
+US Technology,US Technology 1998,252,first exhaustion signal,1.4457296423905746,,1.0
+US Technology,US Technology 1998,504,lump at -30%,5.6694853375062735,-0.3573153098370322,1.0
+US Technology,US Technology 1998,504,price ladder -30/-40/-50/-60%,1.4173713343765684,-0.2517943093049456,0.25
+US Technology,US Technology 1998,504,time ladder 4 x 21 days,4.414994874875227,-0.3573153098370322,1.0
+US Technology,US Technology 1998,504,first exhaustion signal,4.926728258220123,,1.0
+US Technology,US Technology 2000,252,lump at -30%,-0.1626327394811824,-0.5515150633750998,1.0
+US Technology,US Technology 2000,252,price ladder -30/-40/-50/-60%,-0.02894802121487139,-0.2503820631896273,0.75
+US Technology,US Technology 2000,252,time ladder 4 x 21 days,-0.3166566637630064,-0.5515150633750998,1.0
+US Technology,US Technology 2000,252,first exhaustion signal,-0.2906254607196175,,1.0
+US Technology,US Technology 2000,504,lump at -30%,-0.18404339050823637,-0.6062432338406571,1.0
+US Technology,US Technology 2000,504,price ladder -30/-40/-50/-60%,0.03290012950202126,-0.4135558709199728,1.0
+US Technology,US Technology 2000,504,time ladder 4 x 21 days,-0.3341290756826796,-0.6062432338406571,1.0
+US Technology,US Technology 2000,504,first exhaustion signal,-0.3087634647043913,,1.0
+US Technology,US Technology 2008,252,lump at -30%,0.1325950064728545,-0.4586915218123876,1.0
+US Technology,US Technology 2008,252,price ladder -30/-40/-50/-60%,0.48403445213693175,-0.24253081564718093,1.0
+US Technology,US Technology 2008,252,time ladder 4 x 21 days,0.452531483867638,-0.32024856298193527,1.0
+US Technology,US Technology 2008,252,first exhaustion signal,0.6034944660553379,,1.0
+US Technology,US Technology 2008,504,lump at -30%,0.23196676948222716,-0.4586915218123876,1.0
+US Technology,US Technology 2008,504,price ladder -30/-40/-50/-60%,0.6142408533948291,-0.24253081564718093,1.0
+US Technology,US Technology 2008,504,time ladder 4 x 21 days,0.5799738737365949,-0.32024856298193527,1.0
+US Technology,US Technology 2008,504,first exhaustion signal,0.744182065026763,,1.0
+US Technology,US Technology 2011,252,lump at -30%,0.3169546849700424,-0.17790348247379895,1.0
+US Technology,US Technology 2011,252,price ladder -30/-40/-50/-60%,0.0792386712425106,-0.05683004127415903,0.25
+US Technology,US Technology 2011,252,time ladder 4 x 21 days,0.16279144646045118,-0.17790348247379895,1.0
+US Technology,US Technology 2011,252,first exhaustion signal,0.3169546849700424,-0.17790348247379895,1.0
+US Technology,US Technology 2011,504,lump at -30%,0.7866712740538873,-0.17790348247379895,1.0
+US Technology,US Technology 2011,504,price ladder -30/-40/-50/-60%,0.19666781851347181,-0.05683004127415903,0.25
+US Technology,US Technology 2011,504,time ladder 4 x 21 days,0.5775228250573523,-0.17790348247379895,1.0
+US Technology,US Technology 2011,504,first exhaustion signal,0.7866712740538873,-0.17790348247379895,1.0
+US Technology,US Technology 2020,252,lump at -30%,1.3843543166694872,-0.15431264158977465,1.0
+US Technology,US Technology 2020,252,price ladder -30/-40/-50/-60%,0.3460885791673718,-0.07116764970908562,0.25
+US Technology,US Technology 2020,252,time ladder 4 x 21 days,0.979056745323696,-0.15431264158977465,1.0
+US Technology,US Technology 2020,252,first exhaustion signal,0.9769617534726365,,1.0
+US Technology,US Technology 2020,504,lump at -30%,0.8848458948132247,-0.3051333943685407,1.0
+US Technology,US Technology 2020,504,price ladder -30/-40/-50/-60%,0.22121147370330618,-0.14437828891849536,0.25
+US Technology,US Technology 2020,504,time ladder 4 x 21 days,0.5644558176388106,-0.3051333943685407,1.0
+US Technology,US Technology 2020,504,first exhaustion signal,0.5627997144487225,,1.0
+US Technology,US Technology 2022,252,lump at -30%,-0.009926491931423698,-0.308472818874743,1.0
+US Technology,US Technology 2022,252,price ladder -30/-40/-50/-60%,0.04169268984496455,-0.12898192623868732,0.5
+US Technology,US Technology 2022,252,time ladder 4 x 21 days,-0.011666074841215845,-0.2403054722676624,1.0
+US Technology,US Technology 2022,252,first exhaustion signal,-0.09004731386323783,,1.0
+US Technology,US Technology 2022,504,lump at -30%,0.23481216071610334,-0.308472818874743,1.0
+US Technology,US Technology 2022,504,price ladder -30/-40/-50/-60%,0.1755950091993057,-0.12898192623868732,0.5
+US Technology,US Technology 2022,504,time ladder 4 x 21 days,0.2326425661212781,-0.2403054722676624,1.0
+US Technology,US Technology 2022,504,first exhaustion signal,0.13488608003450508,,1.0
+US Technology,US Technology 2025,252,lump at -30%,0.4625088844650804,-0.14694542125338583,1.0
+US Technology,US Technology 2025,252,price ladder -30/-40/-50/-60%,0.1156272211162701,-0.050579928215766956,0.25
+US Technology,US Technology 2025,252,time ladder 4 x 21 days,0.19750123857329527,-0.14694542125338583,1.0
+US Technology,US Technology 2025,252,first exhaustion signal,0.2612877628809116,,1.0
+US Technology,US Technology 2025,504,lump at -30%,0.7335854302865528,-0.20763688049069862,1.0
+US Technology,US Technology 2025,504,price ladder -30/-40/-50/-60%,0.1833963575716382,-0.082743954525204,0.25
+US Technology,US Technology 2025,504,time ladder 4 x 21 days,0.4194585222639944,-0.20763688049069862,1.0
+US Technology,US Technology 2025,504,first exhaustion signal,0.4950679017097457,,1.0
+US Utilities,US Utilities 2002,252,lump at -30%,0.34247957494795855,-0.2651676226666293,1.0
+US Utilities,US Utilities 2002,252,price ladder -30/-40/-50/-60%,0.08561989373698964,-0.0811407341467828,0.25
+US Utilities,US Utilities 2002,252,time ladder 4 x 21 days,0.19139350416097045,-0.19691256029949988,1.0
+US Utilities,US Utilities 2002,252,first exhaustion signal,0.1101696339803766,,1.0
+US Utilities,US Utilities 2002,504,lump at -30%,0.5664183238394287,-0.2651676226666293,1.0
+US Utilities,US Utilities 2002,504,price ladder -30/-40/-50/-60%,0.14160458095985717,-0.0811407341467828,0.25
+US Utilities,US Utilities 2002,504,time ladder 4 x 21 days,0.3901296158590384,-0.19691256029949988,1.0
+US Utilities,US Utilities 2002,504,first exhaustion signal,0.29535680816923104,,1.0
+US Utilities,US Utilities 2008,252,lump at -30%,0.20286433072841703,-0.2495684864201253,1.0
+US Utilities,US Utilities 2008,252,price ladder -30/-40/-50/-60%,0.13357098111033494,-0.07338520850852892,0.5
+US Utilities,US Utilities 2008,252,time ladder 4 x 21 days,0.11049110085101432,-0.2495684864201253,1.0
+US Utilities,US Utilities 2008,252,first exhaustion signal,0.12980122882312628,,1.0
+US Utilities,US Utilities 2008,504,lump at -30%,0.4026945318638795,-0.2495684864201253,1.0
+US Utilities,US Utilities 2008,504,price ladder -30/-40/-50/-60%,0.2388252590488964,-0.07338520850852892,0.5
+US Utilities,US Utilities 2008,504,time ladder 4 x 21 days,0.29497546402754793,-0.2495684864201253,1.0
+US Utilities,US Utilities 2008,504,first exhaustion signal,0.31749355706940463,,1.0
+US Utilities,US Utilities 2020,252,lump at -30%,0.3326715628266612,-0.12837482318296278,1.0
+US Utilities,US Utilities 2020,252,price ladder -30/-40/-50/-60%,0.0831678907066653,-0.03853362368783697,0.25
+US Utilities,US Utilities 2020,252,time ladder 4 x 21 days,0.18885552740401224,-0.09700022267791508,1.0
+US Utilities,US Utilities 2020,252,first exhaustion signal,0.05969419175725221,,1.0
+US Utilities,US Utilities 2020,504,lump at -30%,0.5031640901290189,-0.12837482318296278,1.0
+US Utilities,US Utilities 2020,504,price ladder -30/-40/-50/-60%,0.12579102253225471,-0.03853362368783697,0.25
+US Utilities,US Utilities 2020,504,time ladder 4 x 21 days,0.3409492533589429,-0.09700022267791508,1.0
+US Utilities,US Utilities 2020,504,first exhaustion signal,0.19526393449049806,,1.0

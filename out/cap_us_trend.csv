@@ -1,0 +1,241 @@
+index,episode,signal,total_return,share_long
+US market (SPY),US market (SPY) 2001,12-month trend,0.14941609,0.03409090909090909
+US market (SPY),US market (SPY) 2001,3-month trend,-0.0033714771,0.25
+US market (SPY),US market (SPY) 2001,1-month trend,0.060001254,0.38636363636363635
+US market (SPY),US market (SPY) 2001,buy and hold,-0.23066783,1.0
+US market (SPY),US market (SPY) 2002,12-month trend,0.15217984,0.5508474576271186
+US market (SPY),US market (SPY) 2002,3-month trend,0.028214335,0.5610169491525424
+US market (SPY),US market (SPY) 2002,1-month trend,0.17578483,0.6169491525423729
+US market (SPY),US market (SPY) 2002,buy and hold,0.10541499,1.0
+US market (SPY),US market (SPY) 2008,12-month trend,-0.02633369,0.517175572519084
+US market (SPY),US market (SPY) 2008,3-month trend,0.1369474,0.6087786259541985
+US market (SPY),US market (SPY) 2008,1-month trend,-0.13897496,0.6278625954198473
+US market (SPY),US market (SPY) 2008,buy and hold,0.13296509,1.0
+US market (SPY),US market (SPY) 2010,12-month trend,0.32231486,1.0
+US market (SPY),US market (SPY) 2010,3-month trend,0.09825051,0.7725490196078432
+US market (SPY),US market (SPY) 2010,1-month trend,0.008559465,0.7254901960784313
+US market (SPY),US market (SPY) 2010,buy and hold,0.32231486,1.0
+US market (SPY),US market (SPY) 2020,12-month trend,0.020067453,0.8818897637795275
+US market (SPY),US market (SPY) 2020,3-month trend,-0.041986406,0.8031496062992126
+US market (SPY),US market (SPY) 2020,1-month trend,-0.18901396,0.8070866141732284
+US market (SPY),US market (SPY) 2020,buy and hold,0.6557137,1.0
+US Basic Materials,US Basic Materials 2003,12-month trend,-0.074637055,0.4793103448275862
+US Basic Materials,US Basic Materials 2003,3-month trend,0.04124427,0.7965517241379311
+US Basic Materials,US Basic Materials 2003,1-month trend,-0.23306203,0.6862068965517242
+US Basic Materials,US Basic Materials 2003,buy and hold,0.12339866,1.0
+US Basic Materials,US Basic Materials 2008,12-month trend,-0.33467996,0.47577092511013214
+US Basic Materials,US Basic Materials 2008,3-month trend,-0.2412746,0.6784140969162996
+US Basic Materials,US Basic Materials 2008,1-month trend,-0.26523972,0.6035242290748899
+US Basic Materials,US Basic Materials 2008,buy and hold,0.17871928,1.0
+US Basic Materials,US Basic Materials 2011,12-month trend,-0.27709353,0.24313725490196078
+US Basic Materials,US Basic Materials 2011,3-month trend,-0.17761064,0.5333333333333333
+US Basic Materials,US Basic Materials 2011,1-month trend,-0.123536766,0.5372549019607843
+US Basic Materials,US Basic Materials 2011,buy and hold,0.23925936,1.0
+US Basic Materials,US Basic Materials 2015,12-month trend,0.004848838,0.470873786407767
+US Basic Materials,US Basic Materials 2015,3-month trend,0.11203611,0.633495145631068
+US Basic Materials,US Basic Materials 2015,1-month trend,0.45069075,0.5388349514563107
+US Basic Materials,US Basic Materials 2015,buy and hold,0.39945543,1.0
+US Basic Materials,US Basic Materials 2020,12-month trend,0.02610147,0.7157894736842105
+US Basic Materials,US Basic Materials 2020,3-month trend,0.39236534,0.8
+US Basic Materials,US Basic Materials 2020,1-month trend,-0.11690301,0.7964912280701755
+US Basic Materials,US Basic Materials 2020,buy and hold,0.72268736,1.0
+US Basic Materials,US Basic Materials 2022,12-month trend,-0.33324224,0.3715415019762846
+US Basic Materials,US Basic Materials 2022,3-month trend,-0.336178,0.6086956521739131
+US Basic Materials,US Basic Materials 2022,1-month trend,-0.1531558,0.48221343873517786
+US Basic Materials,US Basic Materials 2022,buy and hold,0.15092409,1.0
+US Communication Services,US Communication Services 2002,12-month trend,-0.09215534,0.48131868131868133
+US Communication Services,US Communication Services 2002,3-month trend,-0.12298095,0.48131868131868133
+US Communication Services,US Communication Services 2002,1-month trend,0.00578928,0.4879120879120879
+US Communication Services,US Communication Services 2002,buy and hold,0.115300536,1.0
+US Communication Services,US Communication Services 2008,12-month trend,0.46750045,0.5661641541038526
+US Communication Services,US Communication Services 2008,3-month trend,0.2672795,0.7252931323283082
+US Communication Services,US Communication Services 2008,1-month trend,0.39505935,0.6649916247906198
+US Communication Services,US Communication Services 2008,buy and hold,0.3611338,1.0
+US Communication Services,US Communication Services 2020,12-month trend,-0.08103919,0.7695167286245354
+US Communication Services,US Communication Services 2020,3-month trend,0.13251019,0.7992565055762082
+US Communication Services,US Communication Services 2020,1-month trend,0.53993607,0.7769516728624535
+US Communication Services,US Communication Services 2020,buy and hold,0.873412,1.0
+US Communication Services,US Communication Services 2022,12-month trend,-0.234079,0.5663865546218487
+US Communication Services,US Communication Services 2022,3-month trend,-0.20683122,0.5050420168067227
+US Communication Services,US Communication Services 2022,1-month trend,-0.35686898,0.5109243697478991
+US Communication Services,US Communication Services 2022,buy and hold,0.029024959,1.0
+US Communication Services,US Communication Services 2026,12-month trend,-0.20324355,0.3157894736842105
+US Communication Services,US Communication Services 2026,3-month trend,-0.038986206,0.0
+US Communication Services,US Communication Services 2026,1-month trend,-0.14129245,0.42105263157894735
+US Communication Services,US Communication Services 2026,buy and hold,0.02793467,1.0
+US Consumer Cyclical,US Consumer Cyclical 1998,12-month trend,0.056180596,0.6837944664031621
+US Consumer Cyclical,US Consumer Cyclical 1998,3-month trend,0.18538725,0.7075098814229249
+US Consumer Cyclical,US Consumer Cyclical 1998,1-month trend,0.33115137,0.6640316205533597
+US Consumer Cyclical,US Consumer Cyclical 1998,buy and hold,0.6476784,1.0
+US Consumer Cyclical,US Consumer Cyclical 2000,12-month trend,-0.20799792,0.6345514950166113
+US Consumer Cyclical,US Consumer Cyclical 2000,3-month trend,-0.355927,0.6179401993355482
+US Consumer Cyclical,US Consumer Cyclical 2000,1-month trend,0.0287565,0.6378737541528239
+US Consumer Cyclical,US Consumer Cyclical 2000,buy and hold,0.4420581,1.0
+US Consumer Cyclical,US Consumer Cyclical 2001,12-month trend,-0.092115164,0.9133858267716536
+US Consumer Cyclical,US Consumer Cyclical 2001,3-month trend,-0.11206603,0.5748031496062992
+US Consumer Cyclical,US Consumer Cyclical 2001,1-month trend,0.20269835,0.6496062992125984
+US Consumer Cyclical,US Consumer Cyclical 2001,buy and hold,0.31508088,1.0
+US Consumer Cyclical,US Consumer Cyclical 2008,12-month trend,-0.21699142,0.44181818181818183
+US Consumer Cyclical,US Consumer Cyclical 2008,3-month trend,-0.036860645,0.5963636363636363
+US Consumer Cyclical,US Consumer Cyclical 2008,1-month trend,-0.14373147,0.5509090909090909
+US Consumer Cyclical,US Consumer Cyclical 2008,buy and hold,0.27615905,1.0
+US Consumer Cyclical,US Consumer Cyclical 2020,12-month trend,0.14973903,0.7013422818791947
+US Consumer Cyclical,US Consumer Cyclical 2020,3-month trend,0.43499708,0.8053691275167785
+US Consumer Cyclical,US Consumer Cyclical 2020,1-month trend,0.7295971,0.8422818791946308
+US Consumer Cyclical,US Consumer Cyclical 2020,buy and hold,1.1842828,1.0
+US Consumer Cyclical,US Consumer Cyclical 2022,12-month trend,-0.024794817,0.6094488188976378
+US Consumer Cyclical,US Consumer Cyclical 2022,3-month trend,-0.41843206,0.6031496062992125
+US Consumer Cyclical,US Consumer Cyclical 2022,1-month trend,0.1562978,0.5543307086614173
+US Consumer Cyclical,US Consumer Cyclical 2022,buy and hold,0.31677544,1.0
+US Consumer Defensive,US Consumer Defensive 2008,12-month trend,-0.13895303,0.34818941504178275
+US Consumer Defensive,US Consumer Defensive 2008,3-month trend,0.048208,0.6740947075208914
+US Consumer Defensive,US Consumer Defensive 2008,1-month trend,-0.14593142,0.7270194986072424
+US Consumer Defensive,US Consumer Defensive 2008,buy and hold,0.48123455,1.0
+US Energy,US Energy 2001,12-month trend,0.12519705,0.0
+US Energy,US Energy 2001,3-month trend,-0.050040305,0.4317343173431734
+US Energy,US Energy 2001,1-month trend,0.05638659,0.41697416974169743
+US Energy,US Energy 2001,buy and hold,-0.18684638,1.0
+US Energy,US Energy 2002,12-month trend,0.13209867,0.5612052730696798
+US Energy,US Energy 2002,3-month trend,0.34904766,0.7740112994350282
+US Energy,US Energy 2002,1-month trend,-0.08874625,0.5969868173258004
+US Energy,US Energy 2002,buy and hold,0.35931456,1.0
+US Energy,US Energy 2008,12-month trend,-0.11428034,0.6499356499356499
+US Energy,US Energy 2008,3-month trend,-0.37193245,0.5933075933075933
+US Energy,US Energy 2008,1-month trend,-0.55270743,0.5997425997425997
+US Energy,US Energy 2008,buy and hold,0.012164354,1.0
+US Energy,US Energy 2011,12-month trend,0.23462963,0.6245059288537549
+US Energy,US Energy 2011,3-month trend,-0.3030913,0.6126482213438735
+US Energy,US Energy 2011,1-month trend,-0.0332101,0.6047430830039525
+US Energy,US Energy 2011,buy and hold,0.34248888,1.0
+US Energy,US Energy 2014,12-month trend,-0.32230383,0.4758682904826342
+US Energy,US Energy 2014,3-month trend,-0.41939783,0.521425349571493
+US Energy,US Energy 2014,1-month trend,1.4836829,0.5363103292737934
+US Energy,US Energy 2014,buy and hold,0.3408215,1.0
+US Financial Services,US Financial Services 1998,12-month trend,0.062241435,0.6837944664031621
+US Financial Services,US Financial Services 1998,3-month trend,0.04291463,0.6956521739130435
+US Financial Services,US Financial Services 1998,1-month trend,0.14463115,0.6007905138339921
+US Financial Services,US Financial Services 1998,buy and hold,0.40697205,1.0
+US Financial Services,US Financial Services 2000,12-month trend,-0.04946685,0.7628458498023716
+US Financial Services,US Financial Services 2000,3-month trend,0.07634449,0.9446640316205533
+US Financial Services,US Financial Services 2000,1-month trend,-0.4185052,0.6798418972332015
+US Financial Services,US Financial Services 2000,buy and hold,0.67844355,1.0
+US Financial Services,US Financial Services 2002,12-month trend,-0.17705792,0.3764705882352941
+US Financial Services,US Financial Services 2002,3-month trend,-0.16616875,0.6392156862745098
+US Financial Services,US Financial Services 2002,1-month trend,-0.24352479,0.7254901960784313
+US Financial Services,US Financial Services 2002,buy and hold,0.45349228,1.0
+US Financial Services,US Financial Services 2008,12-month trend,-0.40541273,0.4283121597096189
+US Financial Services,US Financial Services 2008,3-month trend,-0.5789814,0.5335753176043557
+US Financial Services,US Financial Services 2008,1-month trend,-0.55042493,0.5571687840290381
+US Financial Services,US Financial Services 2008,buy and hold,0.12351799,1.0
+US Financial Services,US Financial Services 2011,12-month trend,-0.23180836,0.2450592885375494
+US Financial Services,US Financial Services 2011,3-month trend,-0.17981577,0.6284584980237155
+US Financial Services,US Financial Services 2011,1-month trend,0.03461027,0.6719367588932806
+US Financial Services,US Financial Services 2011,buy and hold,0.33889258,1.0
+US Financial Services,US Financial Services 2020,12-month trend,-0.18057328,0.4899328859060403
+US Financial Services,US Financial Services 2020,3-month trend,0.18629527,0.7751677852348994
+US Financial Services,US Financial Services 2020,1-month trend,0.5024965,0.7919463087248322
+US Financial Services,US Financial Services 2020,buy and hold,0.7742772,1.0
+US Financial Services,US Financial Services 2023,12-month trend,-0.039542437,0.8260869565217391
+US Financial Services,US Financial Services 2023,3-month trend,0.07076895,0.7786561264822134
+US Financial Services,US Financial Services 2023,1-month trend,0.14954937,0.5928853754940712
+US Financial Services,US Financial Services 2023,buy and hold,0.41974795,1.0
+US Healthcare,US Healthcare 2000,12-month trend,0.2393645,0.9960629921259843
+US Healthcare,US Healthcare 2000,3-month trend,-0.2262721,0.6692913385826772
+US Healthcare,US Healthcare 2000,1-month trend,-0.29937726,0.6023622047244095
+US Healthcare,US Healthcare 2000,buy and hold,0.37088442,1.0
+US Healthcare,US Healthcare 2002,12-month trend,-0.1934138,0.15867158671586715
+US Healthcare,US Healthcare 2002,3-month trend,0.13148153,0.4575645756457565
+US Healthcare,US Healthcare 2002,1-month trend,-0.3981824,0.5719557195571956
+US Healthcare,US Healthcare 2002,buy and hold,0.17221713,1.0
+US Healthcare,US Healthcare 2003,12-month trend,0.0012353659,0.7373737373737373
+US Healthcare,US Healthcare 2003,3-month trend,0.18624628,0.8585858585858586
+US Healthcare,US Healthcare 2003,1-month trend,-0.111909926,0.7104377104377104
+US Healthcare,US Healthcare 2003,buy and hold,0.4154564,1.0
+US Healthcare,US Healthcare 2008,12-month trend,-0.15287036,0.41134751773049644
+US Healthcare,US Healthcare 2008,3-month trend,-0.36570936,0.6312056737588653
+US Healthcare,US Healthcare 2008,1-month trend,-0.1125437,0.6264775413711584
+US Healthcare,US Healthcare 2008,buy and hold,0.22008681,1.0
+US Healthcare,US Healthcare 2016,12-month trend,-0.24419773,0.15234375
+US Healthcare,US Healthcare 2016,3-month trend,-0.16962326,0.56640625
+US Healthcare,US Healthcare 2016,1-month trend,-0.25097972,0.59375
+US Healthcare,US Healthcare 2016,buy and hold,0.18765962,1.0
+US Healthcare,US Healthcare 2020,12-month trend,0.27194953,0.9186046511627907
+US Healthcare,US Healthcare 2020,3-month trend,-0.30210096,0.7441860465116279
+US Healthcare,US Healthcare 2020,1-month trend,0.15473938,0.6937984496124031
+US Healthcare,US Healthcare 2020,buy and hold,0.7086961,1.0
+US Healthcare,US Healthcare 2022,12-month trend,-0.24678248,0.4089068825910931
+US Healthcare,US Healthcare 2022,3-month trend,-0.3575794,0.4680161943319838
+US Healthcare,US Healthcare 2022,1-month trend,-0.26639932,0.5198380566801619
+US Healthcare,US Healthcare 2022,buy and hold,-0.03055644,1.0
+US Industrials,US Industrials 2001,12-month trend,-0.22254437,0.5118110236220472
+US Industrials,US Industrials 2001,3-month trend,0.07344067,0.47244094488188976
+US Industrials,US Industrials 2001,1-month trend,-0.09065348,0.484251968503937
+US Industrials,US Industrials 2001,buy and hold,0.04595256,1.0
+US Industrials,US Industrials 2002,12-month trend,-0.05328262,0.5027932960893855
+US Industrials,US Industrials 2002,3-month trend,0.0045166016,0.7458100558659218
+US Industrials,US Industrials 2002,1-month trend,0.085905075,0.7262569832402235
+US Industrials,US Industrials 2002,buy and hold,0.45287156,1.0
+US Industrials,US Industrials 2008,12-month trend,0.0469743,0.5209125475285171
+US Industrials,US Industrials 2008,3-month trend,-0.06310606,0.6406844106463878
+US Industrials,US Industrials 2008,1-month trend,0.20180285,0.6140684410646388
+US Industrials,US Industrials 2008,buy and hold,0.23032367,1.0
+US Industrials,US Industrials 2011,12-month trend,-0.38110065,0.4426877470355731
+US Industrials,US Industrials 2011,3-month trend,-0.20695794,0.6363636363636364
+US Industrials,US Industrials 2011,1-month trend,-0.22328627,0.6719367588932806
+US Industrials,US Industrials 2011,buy and hold,0.3414445,1.0
+US Industrials,US Industrials 2020,12-month trend,0.010724425,0.7195945945945946
+US Industrials,US Industrials 2020,3-month trend,0.18365967,0.8006756756756757
+US Industrials,US Industrials 2020,1-month trend,0.31458402,0.8074324324324325
+US Industrials,US Industrials 2020,buy and hold,0.8162987,1.0
+US Real Estate,US Real Estate 2008,12-month trend,-0.311598,0.533210332103321
+US Real Estate,US Real Estate 2008,3-month trend,-0.011407614,0.6918819188191881
+US Real Estate,US Real Estate 2008,1-month trend,-0.7400987,0.6125461254612546
+US Real Estate,US Real Estate 2008,buy and hold,0.30395794,1.0
+US Real Estate,US Real Estate 2020,12-month trend,-0.28000134,0.40865384615384615
+US Real Estate,US Real Estate 2020,3-month trend,-0.07755697,0.7692307692307693
+US Real Estate,US Real Estate 2020,1-month trend,-0.2893939,0.6754807692307693
+US Real Estate,US Real Estate 2020,buy and hold,0.37257588,1.0
+US Real Estate,US Real Estate 2022,12-month trend,-0.12357837,0.43866171003717475
+US Real Estate,US Real Estate 2022,3-month trend,-0.023650944,0.5687732342007435
+US Real Estate,US Real Estate 2022,1-month trend,-0.049450994,0.5520446096654275
+US Real Estate,US Real Estate 2022,buy and hold,0.27923584,1.0
+US Technology,US Technology 1998,12-month trend,0.4895718,0.6219081272084805
+US Technology,US Technology 1998,3-month trend,0.45482588,0.8374558303886925
+US Technology,US Technology 1998,1-month trend,0.067661524,0.7597173144876325
+US Technology,US Technology 1998,buy and hold,1.5918217,1.0
+US Technology,US Technology 2000,12-month trend,-0.26371962,0.6231101511879049
+US Technology,US Technology 2000,3-month trend,-0.5058054,0.5691144708423326
+US Technology,US Technology 2000,1-month trend,-0.45029104,0.5577753779697624
+US Technology,US Technology 2000,buy and hold,0.17535436,1.0
+US Technology,US Technology 2008,12-month trend,-0.20334482,0.4896694214876033
+US Technology,US Technology 2008,3-month trend,0.07732737,0.6590909090909091
+US Technology,US Technology 2008,1-month trend,0.08935034,0.5929752066115702
+US Technology,US Technology 2008,buy and hold,0.111590624,1.0
+US Technology,US Technology 2011,12-month trend,-0.08767021,0.35177865612648224
+US Technology,US Technology 2011,3-month trend,-0.31400937,0.6363636363636364
+US Technology,US Technology 2011,1-month trend,-0.2652098,0.5810276679841897
+US Technology,US Technology 2011,buy and hold,0.2579893,1.0
+US Technology,US Technology 2020,12-month trend,0.32526147,0.8661710037174721
+US Technology,US Technology 2020,3-month trend,0.16768861,0.8029739776951673
+US Technology,US Technology 2020,1-month trend,0.37879562,0.7546468401486989
+US Technology,US Technology 2020,buy and hold,1.143033,1.0
+US Technology,US Technology 2022,12-month trend,0.24065697,0.5575221238938053
+US Technology,US Technology 2022,3-month trend,-0.572837,0.5412979351032449
+US Technology,US Technology 2022,1-month trend,-0.39200437,0.5427728613569321
+US Technology,US Technology 2022,buy and hold,0.2785107,1.0
+US Technology,US Technology 2025,12-month trend,0.08904445,0.9525691699604744
+US Technology,US Technology 2025,3-month trend,-0.33912343,0.6086956521739131
+US Technology,US Technology 2025,1-month trend,-0.33162737,0.616600790513834
+US Technology,US Technology 2025,buy and hold,0.42039478,1.0
+US Utilities,US Utilities 2002,12-month trend,-0.35064554,0.3089171974522293
+US Utilities,US Utilities 2002,3-month trend,-0.15700954,0.445859872611465
+US Utilities,US Utilities 2002,1-month trend,0.22646141,0.6178343949044586
+US Utilities,US Utilities 2002,buy and hold,0.31317496,1.0
+US Utilities,US Utilities 2008,12-month trend,-0.17642885,0.39759036144578314
+US Utilities,US Utilities 2008,3-month trend,-0.18822134,0.6096385542168675
+US Utilities,US Utilities 2008,1-month trend,-0.46888304,0.6240963855421687
+US Utilities,US Utilities 2008,buy and hold,0.167238,1.0
+US Utilities,US Utilities 2020,12-month trend,-0.34624034,0.1732283464566929
+US Utilities,US Utilities 2020,3-month trend,-0.29067963,0.6023622047244095
+US Utilities,US Utilities 2020,1-month trend,-0.41433924,0.5787401574803149
+US Utilities,US Utilities 2020,buy and hold,0.23122919,1.0

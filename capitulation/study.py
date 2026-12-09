@@ -116,7 +116,8 @@ def index_tests(levels, breadths, tag):
                     for di, frac in buys:
                         units[di:] += frac / path.iloc[di]; cash -= frac
                     val = units * path.values + cash
-                    return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+                    peak = np.maximum.accumulate(np.where(val > 0, val, np.nan))
+                    return val[-1] - 1, np.nanmin(val / peak - 1), 1 - cash
                 lump = run([(0, 1.0)])
                 levels_ = [(-0.30, 0), (-0.40, None), (-0.50, None), (-0.60, None)]
                 ddp = drawdown(lv).iloc[i0:j_end + 1].values
@@ -256,7 +257,8 @@ def stage_us():
     R2 = rsi2(adj)
     sma200 = adj.rolling(200, min_periods=150).mean()
     HOLD = [5, 10, 20, 60, 120]
-    FW = {h: ffill.shift(-1 - h) / ffill.shift(-1) - 1 - 0.002 for h in HOLD}
+    # forward returns capped at −100% / +300% (a few bad prints in 7,000 series otherwise dominate the means)
+    FW = {h: (ffill.shift(-1 - h) / ffill.shift(-1) - 1).clip(-1, 3) - 0.002 for h in HOLD}
     sig = (R2 < 15) & liquid
     rows = []
     days = adj.index
@@ -286,6 +288,8 @@ def stage_us():
             m, n, pos = ep_mean(g.dropna(subset=[f"h{h}"]), f"h{h}")
             row[f"hold_{h}d"] = m
         row["win_20d"] = (g.h20 > 0).mean()
+        for h in (20, 60):
+            row[f"median_{h}d"] = g[f"h{h}"].median()
         out3.append(row)
     O3 = pd.DataFrame(out3)
     O3.to_csv("out/cap_us_test3_holding.csv", index=False)
@@ -297,7 +301,7 @@ def stage_us():
     me = adj.index[adj.index.to_series().dt.month != adj.index.to_series().shift(-1).dt.month]
     hi252 = adj.rolling(252, min_periods=200).max()
     vol60 = r.rolling(60, min_periods=40).std() * np.sqrt(252)
-    F4 = {h: ffill.shift(-h) / ffill - 1 for h in (63, 126, 252)}
+    F4 = {h: (ffill.shift(-h) / ffill - 1).clip(-1, 3) for h in (63, 126, 252)}
     last_valid = adj.apply(lambda c: c.last_valid_index())
     last_raw = raw.ffill().iloc[-1]
     rows = []
@@ -329,6 +333,7 @@ def stage_us():
         for h in (63, 126, 252):
             m, n, pos = ep_mean(g.dropna(subset=[f"f{h}"]), f"f{h}")
             row[f"ret_{h}d"] = m
+        row["median_252d"] = g.f252.median(); row["share_lost_half_252d"] = (g.f252 < -0.5).mean()
         out4.append(row)
     O4 = pd.DataFrame(out4)
     O4.to_csv("out/cap_us_test4_beaten_down.csv", index=False)

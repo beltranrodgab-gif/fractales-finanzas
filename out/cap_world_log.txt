@@ -1,0 +1,450 @@
+[     1s]   S&P 500: 1970-01-02 → 2026-12-09
+[     2s]   Nasdaq: 1971-02-05 → 2026-12-09
+[     2s]   Russell 2000: 1987-09-10 → 2026-12-09
+[     2s]   Canada: 1979-06-29 → 2026-12-09
+[     3s]   Brazil: 1993-04-27 → 2026-12-09
+[     3s]   Mexico: 1991-11-08 → 2026-12-09
+[     4s]   Argentina: 2026-10-16 → 2026-10-16
+[     4s]   UK: 1984-01-03 → 2026-12-09
+[     4s]   Germany: 1987-12-30 → 2026-12-09
+[     5s]   France: 1990-03-01 → 2026-12-09
+[     5s]   Netherlands: 1992-10-12 → 2026-12-09
+[     5s]   Spain: 1993-07-12 → 2026-12-09
+[     6s]   Italy: 1997-12-31 → 2026-12-09
+[     6s]   Switzerland: 1990-11-09 → 2026-12-09
+[     6s]   Sweden: 2008-11-20 → 2026-12-09
+[     7s]   Euro Stoxx 50: 2007-03-30 → 2026-12-09
+[     7s]   Japan: 1970-01-05 → 2026-12-08
+[     8s]   Hong Kong: 1986-12-31 → 2026-12-08
+[     8s]   China: 1997-07-02 → 2026-12-08
+[     8s]   Korea: 1996-12-11 → 2026-12-08
+[     8s]   Taiwan: 1997-07-02 → 2026-12-08
+[     9s]   Australia: 1992-11-23 → 2026-12-09
+[     9s]   New Zealand: 2003-01-03 → 2026-12-09
+[    10s]   India: 1997-07-01 → 2026-12-08
+[    10s]   Indonesia: 1990-04-06 → 2026-12-08
+[    10s]   Malaysia: 1993-12-03 → 2026-12-08
+[    11s]   Singapore: 1987-12-28 → 2026-12-08
+[    11s]   Thailand: 2026-12-09 → 2026-12-09
+[    11s]   Israel: 1992-10-08 → 2026-12-09
+[    12s]   Turkey: 1997-07-01 → 2026-12-09
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+  return val[-1] - 1, (val / np.maximum.accumulate(val) - 1).min(), 1 - cash
+
+==== TEST 1 (world): 154 capitulation episodes in 28 indexes
+           episode      start     bottom  max_drawdown  further_fall_after_start  days_start_to_bottom  ret_63d_from_start  ret_252d_from_start  ret_252d_from_bottom
+      S&P 500 1974 1974-07-05 1974-10-03        -0.482                    -0.256                    63              -0.256                0.128                 0.346
+      S&P 500 1987 1987-10-19 1987-12-04        -0.335                    -0.004                    33               0.109                0.229                 0.214
+      S&P 500 2001 2001-09-17 2002-10-09        -0.491                    -0.252                   268               0.081               -0.159                 0.337
+      S&P 500 2004 2004-08-06 2004-08-12        -0.304                    -0.001                     4               0.092                0.153                 0.164
+      S&P 500 2008 2008-10-06 2009-03-09        -0.568                    -0.360                   105              -0.116               -0.002                 0.686
+      S&P 500 2020 2020-03-20 2020-03-23        -0.339                    -0.029                     1               0.344                0.710                 0.748
+       Nasdaq 1973 1973-11-26 1974-10-03        -0.599                    -0.417                   216              -0.011               -0.341                 0.352
+       Nasdaq 1984 1984-07-20 1984-07-25        -0.315                    -0.018                     3               0.089                0.342                 0.348
+       Nasdaq 1987 1987-10-26 1987-10-28        -0.360                    -0.023                     2               0.135                0.295                 0.320
+       Nasdaq 1990 1990-10-09 1990-10-16        -0.330                    -0.040                     5               0.054                0.525                 0.641
+       Nasdaq 2000 2000-04-14 2002-10-09        -0.779                    -0.571                   622               0.287               -0.421                 0.716
+       Nasdaq 2020 2020-03-23 2020-03-23        -0.301                     0.000                     0               0.466                0.928                 0.928
+       Nasdaq 2022 2022-06-13 2022-12-28        -0.364                    -0.055                   137               0.076                0.261                 0.470
+ Russell 2000 1987 1987-10-26 1987-10-28        -0.385                    -0.039                     2               0.117                0.347                 0.396
+ Russell 2000 1990 1990-09-27 1990-10-30        -0.343                    -0.058                    23               0.035                0.420                 0.531
+ Russell 2000 1998 1998-08-31 1998-10-08        -0.369                    -0.082                    27               0.177                0.266                 0.378
+ Russell 2000 2001 2001-09-17 2001-09-21        -0.375                    -0.217                     4               0.128               -0.092                -0.053
+ Russell 2000 2002 2002-07-10 2002-10-09        -0.460                    -0.221                    64              -0.189                0.117                 0.594
+ Russell 2000 2008 2008-10-06 2009-03-09        -0.599                    -0.424                   105              -0.136                0.010                 0.951
+ Russell 2000 2020 2020-03-12 2020-03-18        -0.431                    -0.117                     4               0.208                1.095                 1.288
+ Russell 2000 2022 2022-06-14 2022-06-16        -0.325                    -0.042                     2               0.076                0.106                 0.131
+ Russell 2000 2023 2023-10-19 2023-10-27        -0.330                    -0.039                     6               0.165                0.315                 0.367
+       Canada 1982 1982-02-09 1982-07-08        -0.440                    -0.196                   102              -0.049                0.276                 0.812
+       Canada 1987 1987-10-26 1987-10-28        -0.310                    -0.003                     2               0.078                0.203                 0.200
+       Canada 1998 1998-10-01 1998-10-05        -0.318                    -0.019                     2               0.205                0.275                 0.310
+       Canada 2001 2001-03-12 2002-10-09        -0.500                    -0.282                   397               0.020               -0.008                 0.335
+       Canada 2008 2008-10-06 2009-03-09        -0.498                    -0.260                   105              -0.108                0.109                 0.581
+       Canada 2020 2020-03-12 2020-03-23        -0.374                    -0.102                     7               0.203                0.515                 0.659
+       Brazil 1995 1995-01-06 1995-03-09        -0.612                    -0.441                    40              -0.212                0.266                 1.285
+       Brazil 1997 1997-10-30 1998-09-10        -0.650                    -0.462                   213               0.126               -0.072                 1.434
+       Brazil 2001 2001-08-17 2002-10-16        -0.558                    -0.358                   287              -0.019               -0.204                 1.204
+       Brazil 2008 2008-09-04 2008-10-27        -0.600                    -0.427                    37              -0.313                0.139                 1.171
+       Brazil 2011 2011-08-08 2011-08-08        -0.338                    -0.074                     0               0.213                0.193                 0.193
+       Brazil 2013 2013-06-10 2016-01-26        -0.490                    -0.124                   650               0.047                0.065                 0.761
+       Brazil 2020 2020-03-12 2020-03-23        -0.468                    -0.124                     7               0.273                0.584                 0.835
+       Mexico 1992 1992-09-09 1992-09-25        -0.344                    -0.056                    11               0.300                0.378                 0.473
+       Mexico 1994 1994-04-20 1994-04-20        -0.320                    -0.256                     0               0.151                0.029                 0.029
+       Mexico 1995 1995-01-10 1995-02-27        -0.494                    -0.256                    34              -0.032                0.496                 0.983
+       Mexico 1998 1998-08-10 1998-09-10        -0.468                    -0.235                    22               0.110                0.388                 0.756
+       Mexico 2000 2000-05-22 2001-09-20        -0.389                    -0.102                   334               0.156                0.187                 0.123
+       Mexico 2002 2002-08-01 2002-08-05        -0.335                    -0.038                     2               0.036                0.276                 0.306
+       Mexico 2008 2008-10-06 2008-10-27        -0.486                    -0.223                    15               0.017                0.368                 0.697
+       Mexico 2020 2020-03-18 2020-03-23        -0.363                    -0.072                     3               0.059                0.324                 0.417
+           UK 1987 1987-10-26 1987-11-09        -0.359                    -0.071                    10               0.048                0.097                 0.176
+           UK 2001 2001-09-11 2001-09-21        -0.360                    -0.307                     8               0.109               -0.113                -0.157
+           UK 2002 2002-06-13 2003-03-12        -0.526                    -0.311                   190              -0.118               -0.128                 0.383
+           UK 2008 2008-09-29 2009-03-03        -0.493                    -0.271                   108              -0.104                0.072                 0.561
+           UK 2010 2010-07-01 2010-07-01        -0.307                     0.000                     0               0.159                0.246                 0.246
+           UK 2020 2020-03-12 2020-03-23        -0.366                    -0.047                     7               0.158                0.291                 0.341
+      Germany 1990 1990-09-25 1991-01-15        -0.330                    -0.037                    73               0.016                0.176                 0.281
+      Germany 1998 1998-10-01 1998-10-08        -0.376                    -0.057                     5               0.292                0.252                 0.403
+      Germany 2001 2001-03-21 2003-03-12        -0.727                    -0.608                   499               0.054               -0.046                 0.836
+      Germany 2008 2008-10-02 2009-03-06        -0.548                    -0.352                   106              -0.112               -0.019                 0.581
+      Germany 2011 2011-08-10 2011-09-12        -0.374                    -0.096                    23               0.062                0.223                 0.373
+      Germany 2020 2020-03-12 2020-03-18        -0.388                    -0.079                     4               0.300                0.590                 0.729
+       France 1990 1990-09-25 1991-01-14        -0.323                    -0.030                    74               0.035                0.271                 0.291
+       France 1998 1998-10-01 1998-10-08        -0.326                    -0.026                     5               0.383                0.498                 0.595
+       France 2001 2001-03-22 2003-03-12        -0.653                    -0.502                   500               0.081               -0.051                 0.574
+       France 2008 2008-01-21 2009-03-09        -0.636                    -0.469                   289               0.035               -0.369                 0.525
+       France 2018 2018-12-06 2018-12-27        -0.336                    -0.215                    13               0.094                0.198                 0.309
+       France 2020 2020-03-09 2020-03-18        -0.458                    -0.202                     7               0.082                0.238                 0.610
+  Netherlands 1998 1998-09-21 1998-10-08        -0.371                    -0.083                    13               0.233                0.408                 0.480
+  Netherlands 2001 2001-09-07 2009-03-09        -0.716                    -0.551                  1916               0.042               -0.267                 0.666
+  Netherlands 2018 2018-12-20 2018-12-27        -0.321                    -0.168                     3               0.119                0.247                 0.280
+  Netherlands 2020 2020-03-09 2020-03-18        -0.424                    -0.176                     7               0.145                0.352                 0.676
+        Spain 1998 1998-09-18 1998-10-05        -0.348                    -0.063                    11               0.226                0.261                 0.347
+        Spain 2000 2000-12-20 2002-10-09        -0.581                    -0.395                   451              -0.038               -0.065                 0.312
+        Spain 2008 2008-07-15 2012-07-24        -0.626                    -0.389                  1027              -0.193               -0.136                 0.334
+        Italy 1998 1998-09-21 1998-10-09        -0.359                    -0.074                    14               0.221                0.346                 0.419
+        Italy 2001 2001-08-20 2003-03-12        -0.594                    -0.420                   403              -0.094               -0.270                 0.392
+        Italy 2008 2008-01-21 2012-07-24        -0.753                    -0.628                  1149              -0.007               -0.468                 0.330
+  Switzerland 1998 1998-09-30 1998-10-05        -0.391                    -0.110                     3               0.243                0.197                 0.367
+  Switzerland 2001 2001-09-12 2001-09-21        -0.393                    -0.370                     7               0.088               -0.101                -0.073
+  Switzerland 2002 2002-06-20 2003-03-12        -0.563                    -0.364                   183              -0.150               -0.164                 0.529
+  Switzerland 2008 2008-07-11 2009-03-09        -0.548                    -0.351                   166              -0.127               -0.192                 0.590
+       Sweden 2020 2020-03-16 2020-03-23        -0.320                    -0.028                     5               0.262                0.640                 0.682
+Euro Stoxx 50 2008 2008-07-15 2009-03-09        -0.603                    -0.424                   162              -0.145               -0.204                 0.591
+Euro Stoxx 50 2015 2015-08-24 2016-02-11        -0.412                    -0.128                   119               0.122               -0.026                 0.208
+Euro Stoxx 50 2018 2018-10-22 2018-12-27        -0.355                    -0.252                    45              -0.008                0.136                 0.278
+Euro Stoxx 50 2020 2020-03-09 2020-03-18        -0.477                    -0.194                     7               0.063                0.279                 0.621
+        Japan 1974 1974-10-04 1974-10-09        -0.374                    -0.085                     3              -0.003                0.154                 0.270
+        Japan 1990 1990-08-13 2009-03-10        -0.819                    -0.453                  4573              -0.084               -0.158                 0.533
+        Japan 2021 2021-08-20 2022-03-09        -0.365                    -0.085                   134               0.102                0.040                 0.090
+    Hong Kong 1987 1987-10-26 1987-12-07        -0.520                    -0.155                    30               0.074                0.166                 0.410
+    Hong Kong 1990 1990-09-28 1990-09-28        -0.301                     0.000                     0               0.098                0.471                 0.471
+    Hong Kong 1994 1994-05-04 1995-01-23        -0.429                    -0.167                   180               0.145                0.078                 0.587
+    Hong Kong 1997 1997-10-22 1998-08-13        -0.601                    -0.428                   201              -0.237               -0.147                 1.037
+    Hong Kong 2001 2001-03-22 2003-04-25        -0.541                    -0.319                   513               0.030               -0.150                 0.421
+    Hong Kong 2008 2008-01-22 2008-10-27        -0.652                    -0.494                   185               0.173               -0.394                 0.963
+    Hong Kong 2011 2011-06-16 2011-10-04        -0.486                    -0.260                    75              -0.126               -0.139                 0.292
+    Hong Kong 2015 2015-08-24 2016-02-12        -0.421                    -0.138                   115               0.059                0.090                 0.308
+    Hong Kong 2020 2020-03-16 2020-03-23        -0.346                    -0.202                     5               0.061                0.236                 0.317
+    Hong Kong 2021 2021-12-17 2022-10-31        -0.557                    -0.367                   213              -0.056               -0.155                 0.171
+    Hong Kong 2026 2026-06-25 2026-11-25        -0.337                    -0.048                   106               0.076                  NaN                   NaN
+        China 2001 2001-10-22 2005-07-11        -0.549                    -0.134                   893              -0.107               -0.023                 0.666
+        China 2008 2008-02-25 2008-11-04        -0.720                    -0.593                   171              -0.195               -0.477                 0.919
+        Korea 1997 1997-10-27 1998-06-16        -0.647                    -0.472                   153              -0.005               -0.212                 2.174
+        Korea 2000 2000-04-17 2001-09-17        -0.557                    -0.338                   346               0.101               -0.174                 0.379
+        Korea 2004 2004-05-17 2004-08-02        -0.321                    -0.013                    54               0.065                0.306                 0.544
+        Korea 2008 2008-09-01 2008-10-24        -0.545                    -0.336                    37              -0.252                0.148                 0.747
+        Korea 2020 2020-03-13 2020-03-19        -0.439                    -0.177                     4               0.207                0.696                 1.083
+        Korea 2022 2022-07-01 2022-09-30        -0.348                    -0.065                    62              -0.042                0.096                 0.137
+        Korea 2023 2023-10-26 2023-10-31        -0.311                    -0.009                     3               0.078                0.116                 0.090
+        Korea 2025 2025-04-09 2025-04-09        -0.306                     0.000                     0               0.396                1.798                 1.798
+        Korea 2026 2026-07-28 2026-11-25        -0.485                    -0.220                    81              -0.049                  NaN                   NaN
+       Taiwan 1998 1998-08-24 1999-02-05        -0.459                    -0.213                   113               0.069                0.182                 0.724
+       Taiwan 2000 2000-09-18 2001-10-03        -0.662                    -0.501                   255              -0.244               -0.484                 0.145
+       Taiwan 2008 2008-07-08 2008-11-20        -0.599                    -0.420                    94              -0.217               -0.028                 0.832
+       Taiwan 2010 2010-05-25 2010-06-09        -0.307                    -0.064                    11               0.126                0.245                 0.249
+       Taiwan 2011 2011-09-23 2011-12-19        -0.350                    -0.059                    60              -0.011                0.089                 0.151
+       Taiwan 2022 2022-10-13 2022-10-25        -0.316                    -0.011                     8               0.151                0.249                 0.317
+    Australia 2008 2008-09-16 2009-03-06        -0.539                    -0.338                   119              -0.261               -0.046                 0.510
+    Australia 2016 2016-02-10 2016-02-12        -0.302                    -0.002                     2               0.122                0.183                 0.200
+    Australia 2020 2020-03-16 2020-03-23        -0.365                    -0.091                     5               0.188                0.353                 0.476
+  New Zealand 2008 2008-10-07 2009-03-03        -0.442                    -0.195                    99              -0.082                0.046                 0.317
+  New Zealand 2010 2010-05-26 2010-07-01        -0.323                    -0.026                    25              -0.002                0.180                 0.175
+        India 1998 1998-06-15 1998-10-20        -0.392                    -0.123                    88              -0.022                0.304                 0.608
+        India 2000 2000-05-12 2001-09-21        -0.562                    -0.367                   342               0.051               -0.125                 0.159
+        India 2008 2008-06-20 2009-03-09        -0.609                    -0.440                   172              -0.036               -0.056                 1.152
+        India 2020 2020-03-18 2020-03-23        -0.381                    -0.100                     3               0.227                0.734                 0.886
+    Indonesia 1990 1990-10-04 1991-11-11        -0.655                    -0.507                   271              -0.113               -0.472                 0.294
+    Indonesia 1994 1994-07-08 1995-04-19        -0.360                    -0.084                   193               0.131                0.132                 0.520
+    Indonesia 1995 1995-11-20 1995-11-20        -0.300                    -0.137                     0               0.314                0.386                 0.386
+    Indonesia 1997 1997-08-29 1998-09-21        -0.653                    -0.480                   261              -0.193               -0.331                 1.050
+    Indonesia 2000 2000-05-15 2002-10-14        -0.544                    -0.336                   596              -0.029               -0.239                 0.864
+    Indonesia 2008 2008-09-09 2008-10-28        -0.607                    -0.433                    28              -0.304                0.291                 1.184
+    Indonesia 2020 2020-03-17 2020-03-24        -0.411                    -0.116                     5               0.114                0.347                 0.505
+    Indonesia 2026 2026-05-19 2026-11-03        -0.463                    -0.230                   114               0.024                  NaN                   NaN
+     Malaysia 1994 1994-12-09 1995-01-24        -0.360                    -0.077                    30               0.059                0.098                 0.288
+     Malaysia 1995 1995-11-07 1995-11-14        -0.328                    -0.295                     5               0.176                0.288                 0.360
+     Malaysia 1997 1997-08-11 1998-09-01        -0.800                    -0.709                   262              -0.236               -0.649                 1.866
+     Malaysia 2008 2008-09-11 2008-10-29        -0.453                    -0.203                    31              -0.187                0.171                 0.512
+     Malaysia 2020 2020-03-16 2020-03-19        -0.356                    -0.048                     3               0.180                0.250                 0.290
+    Singapore 1990 1990-09-25 1990-10-11        -0.328                    -0.030                    12               0.042                0.200                 0.302
+    Singapore 1997 1997-10-22 1998-09-04        -0.677                    -0.535                   215              -0.273               -0.318                 1.608
+    Singapore 2000 2000-05-30 2000-05-31        -0.305                    -0.310                     1               0.209               -0.083                -0.072
+    Singapore 2001 2001-03-13 2003-03-10        -0.530                    -0.325                   499              -0.057               -0.011                 0.545
+    Singapore 2008 2008-08-26 2009-03-09        -0.624                    -0.462                   130              -0.389               -0.024                 0.973
+    Singapore 2011 2011-09-23 2011-10-05        -0.348                    -0.063                     8              -0.009                0.140                 0.203
+    Singapore 2016 2016-01-11 2016-01-21        -0.347                    -0.065                     8               0.039                0.110                 0.189
+    Singapore 2020 2020-03-12 2020-03-23        -0.424                    -0.166                     7              -0.024                0.160                 0.403
+       Israel 1994 1994-06-02 1995-03-01        -0.433                    -0.176                   194               0.043               -0.005                 0.400
+       Israel 1996 1996-07-16 1996-07-22        -0.342                    -0.011                     4               0.068                0.734                 0.806
+       Israel 2001 2001-03-14 2003-02-13        -0.475                    -0.239                   501               0.033                0.028                 0.809
+       Israel 2008 2008-09-16 2008-12-29        -0.540                    -0.309                    65              -0.303                0.187                 0.946
+       Israel 2020 2020-03-16 2020-03-23        -0.343                    -0.055                     4               0.184                0.508                 0.599
+       Turkey 1998 1998-08-17 1998-10-08        -0.591                    -0.416                    38              -0.272                0.837                 2.539
+       Turkey 2000 2000-02-23 2001-03-29        -0.634                    -0.468                   268               0.173               -0.346                 0.652
+       Turkey 2006 2006-06-13 2006-06-26        -0.331                    -0.013                     9               0.148                0.420                 0.445
+       Turkey 2008 2008-03-17 2008-11-20        -0.634                    -0.461                   172              -0.024               -0.392                 1.144
+       Turkey 2011 2011-11-24 2011-11-24        -0.306                     0.000                     0               0.234                0.409                 0.409
+       Turkey 2013 2013-12-26 2014-03-03        -0.343                    -0.052                    46               0.049                0.303                 0.341
+       Turkey 2019 2019-05-22 2019-05-22        -0.308                     0.000                     0               0.146                0.282                 0.282
+       Turkey 2020 2020-03-18 2020-03-23        -0.318                    -0.016                     3               0.346                0.612                 0.655
+
+Averages (each episode once): {'further_fall_after_start': -0.211, 'days_start_to_bottom': 162.948, 'ret_21d_from_start': 0.023, 'ret_63d_from_start': 0.043, 'ret_126d_from_start': 0.062, 'ret_252d_from_start': 0.143}
+share of episodes up 252 days after the start: 66%
+
+==== TEST 2 (world): exhaustion signals (forward index return, mean of episode means)
+               signal  days  r21_episode_mean  pos21_share_of_episodes  r63_episode_mean  pos63_share_of_episodes  r126_episode_mean  pos126_share_of_episodes  r252_episode_mean  pos252_share_of_episodes  episodes
+all capitulation days 71937             0.044                    0.974             0.104                    0.974              0.174                     0.993              0.305                     0.974       154
+             vol_turn  4271             0.014                    0.614             0.056                    0.636              0.135                     0.837              0.313                     0.930        88
+       no_new_low_15d 49632             0.019                    0.789             0.069                    0.877              0.138                     0.982              0.278                     0.991       114
+        above_10d_avg 38035             0.023                    0.807             0.074                    0.926              0.145                     0.985              0.269                     0.977       135
+     up_5pct_from_low 26913             0.024                    0.733             0.074                    0.878              0.137                     0.938              0.268                     0.969       131
+          episodes  median_days_vs_bottom  mean_ret_252d
+signal                                                  
+vol_turn        88                  -74.5          0.187
+
+==== TEST 5 (world): entry methods (mean over episodes)
+                                            return_on_capital  worst_drop  share_invested
+horizon_days method                                                                      
+252          first exhaustion signal                    0.107      -0.029           0.734
+             lump at -30%                               0.139      -0.255           1.000
+             price ladder -30/-40/-50/-60%              0.077      -0.108           0.479
+             time ladder 4 x 21 days                    0.117      -0.226           1.000
+504          first exhaustion signal                    0.244      -0.045           0.818
+             lump at -30%                               0.285      -0.306           1.000
+             price ladder -30/-40/-50/-60%              0.186      -0.143           0.519
+             time ladder 4 x 21 days                    0.269      -0.281           1.000
+
+==== TEST 6 (world): trend signals from the episode start to one year after its end (mean over episodes)
+                mean_total  median_total  share_long
+signal                                              
+1-month trend        0.300         0.073       0.591
+12-month trend       0.051        -0.003       0.536
+3-month trend        0.128        -0.012       0.602
+buy and hold         0.302         0.233       1.000

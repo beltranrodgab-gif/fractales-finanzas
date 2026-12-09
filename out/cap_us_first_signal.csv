@@ -1,0 +1,115 @@
+episode,signal,first_signal,trading_days_vs_bottom,ret_252d
+US Basic Materials 2003,breadth_thrust,2003-03-27,0,0.28408563
+US Basic Materials 2008,breadth_thrust,2008-12-08,12,0.9356202
+US Basic Materials 2008,vol_turn,2008-12-22,22,0.99473834
+US Basic Materials 2008,breadth_washout,2008-10-02,-35,0.31594706
+US Basic Materials 2011,vol_turn,2011-09-30,-1,0.30231142
+US Basic Materials 2011,breadth_washout,2011-09-30,-1,0.30231142
+US Basic Materials 2015,breadth_thrust,2015-10-05,-76,0.26027882
+US Basic Materials 2015,breadth_washout,2015-08-21,-107,0.27792537
+US Basic Materials 2020,vol_turn,2020-04-16,18,1.0043516
+US Basic Materials 2020,breadth_washout,2020-03-09,-10,0.8429872
+US Basic Materials 2022,breadth_washout,2022-09-26,0,0.16921568
+US Communication Services 2002,breadth_thrust,2002-08-14,-130,0.14480543
+US Communication Services 2002,breadth_washout,2002-07-19,-148,0.123520136
+US Communication Services 2008,breadth_thrust,2008-12-05,11,0.29505897
+US Communication Services 2008,vol_turn,2008-12-19,21,0.30398798
+US Communication Services 2008,breadth_washout,2008-10-03,-34,-0.059515655
+US Communication Services 2020,breadth_washout,2020-03-12,-4,1.2056053
+US Communication Services 2022,breadth_thrust,2022-10-26,-45,-0.04841739
+US Communication Services 2022,vol_turn,2022-04-08,-188,-0.233369
+US Communication Services 2022,breadth_washout,2022-04-27,-175,-0.13462055
+US Consumer Cyclical 1998,vol_turn,1998-10-08,0,0.7006365
+US Consumer Cyclical 1998,breadth_washout,1998-10-08,0,0.7006365
+US Consumer Cyclical 2000,vol_turn,2000-11-16,25,0.2586273
+US Consumer Cyclical 2001,breadth_washout,2001-09-20,-1,0.4073882
+US Consumer Cyclical 2008,breadth_thrust,2008-07-22,-87,-0.107028544
+US Consumer Cyclical 2008,vol_turn,2008-09-03,-56,-0.10614538
+US Consumer Cyclical 2008,breadth_washout,2008-06-30,-103,-0.1475659
+US Consumer Cyclical 2020,vol_turn,2020-04-16,21,1.6225867
+US Consumer Cyclical 2020,breadth_washout,2020-03-11,-5,1.3108284
+US Consumer Cyclical 2022,breadth_thrust,2022-05-27,-14,0.0060783625
+US Consumer Cyclical 2022,vol_turn,2022-07-18,22,0.28210545
+US Consumer Cyclical 2022,breadth_washout,2022-05-11,-26,0.13006449
+US Consumer Defensive 2008,breadth_thrust,2008-11-28,-71,0.2867396
+US Consumer Defensive 2008,vol_turn,2008-11-25,-74,0.35439467
+US Consumer Defensive 2008,breadth_washout,2008-10-24,-96,0.338508
+US Energy 2001,breadth_washout,2001-07-16,-2,-0.22431731
+US Energy 2002,breadth_thrust,2002-08-14,16,0.20263219
+US Energy 2002,vol_turn,2002-08-19,19,0.20670116
+US Energy 2002,breadth_washout,2002-07-03,-14,0.04910338
+US Energy 2008,breadth_thrust,2008-12-10,14,0.34639168
+US Energy 2008,vol_turn,2008-11-12,-6,0.44569492
+US Energy 2008,breadth_washout,2008-09-09,-52,-0.14644259
+US Energy 2011,breadth_washout,2011-10-03,0,0.41543663
+US Energy 2014,breadth_thrust,2015-01-27,-1341,-0.33941007
+US Energy 2014,vol_turn,2015-01-09,-1353,-0.3342204
+US Energy 2014,breadth_washout,2014-12-10,-1375,-0.19206417
+US Financial Services 1998,breadth_washout,1998-10-08,0,0.43330812
+US Financial Services 2002,breadth_washout,2002-10-07,-2,0.49738038
+US Financial Services 2008,breadth_thrust,2008-07-22,-164,-0.173006
+US Financial Services 2008,vol_turn,2008-08-19,-144,-0.05147636
+US Financial Services 2008,breadth_washout,2008-06-30,-180,-0.14662164
+US Financial Services 2011,breadth_washout,2011-10-03,0,0.40147364
+US Financial Services 2020,breadth_thrust,2020-04-28,26,0.77593374
+US Financial Services 2020,vol_turn,2020-04-16,18,0.90973413
+US Financial Services 2020,breadth_washout,2020-03-12,-7,0.93389714
+US Healthcare 2002,breadth_thrust,2002-07-29,4,0.18122375
+US Healthcare 2002,breadth_washout,2002-07-10,-9,0.24201787
+US Healthcare 2008,breadth_thrust,2008-12-08,-65,0.25942707
+US Healthcare 2008,vol_turn,2008-11-12,-83,0.26670122
+US Healthcare 2008,breadth_washout,2008-10-10,-106,0.18501556
+US Healthcare 2016,breadth_washout,2016-02-08,-3,0.21816945
+US Healthcare 2020,breadth_washout,2020-03-16,-2,1.0506208
+US Healthcare 2022,breadth_thrust,2022-06-23,-728,0.041870594
+US Healthcare 2022,vol_turn,2022-04-13,-779,-0.13054991
+US Healthcare 2022,breadth_washout,2022-05-09,-761,0.13793027
+US Industrials 2001,breadth_washout,2001-09-20,-1,0.11034262
+US Industrials 2002,vol_turn,2002-11-08,22,0.2456541
+US Industrials 2002,breadth_washout,2003-02-12,90,0.50036097
+US Industrials 2008,breadth_thrust,2008-12-08,-65,0.32267058
+US Industrials 2008,vol_turn,2008-12-24,-53,0.42730236
+US Industrials 2008,breadth_washout,2008-10-02,-112,0.020528197
+US Industrials 2011,breadth_washout,2011-10-03,0,0.40678942
+US Industrials 2020,breadth_thrust,2020-04-27,25,0.912246
+US Industrials 2020,vol_turn,2020-04-16,18,1.0100758
+US Industrials 2020,breadth_washout,2020-03-12,-7,1.0510216
+US Real Estate 2008,breadth_thrust,2008-12-10,-62,0.45413435
+US Real Estate 2008,vol_turn,2008-12-31,-47,0.46046305
+US Real Estate 2008,breadth_washout,2008-10-06,-109,0.02007389
+US Real Estate 2020,breadth_thrust,2020-04-29,27,0.4932089
+US Real Estate 2020,vol_turn,2020-04-16,18,0.6194917
+US Real Estate 2020,breadth_washout,2020-03-12,-7,0.4287176
+US Real Estate 2022,breadth_thrust,2022-10-28,-260,-0.08613241
+US Real Estate 2022,breadth_washout,2022-09-26,-284,0.024682999
+US Technology 1998,breadth_thrust,1998-09-16,-16,1.6067944
+US Technology 1998,vol_turn,1998-09-29,-7,1.3790114
+US Technology 1998,breadth_washout,1998-08-31,-28,1.7522366
+US Technology 2000,breadth_thrust,2000-04-18,-646,-0.15006804
+US Technology 2000,vol_turn,2000-05-15,-627,-0.16161364
+US Technology 2000,breadth_washout,2000-04-14,-648,-0.16263276
+US Technology 2008,breadth_thrust,2008-12-08,12,0.6516887
+US Technology 2008,vol_turn,2008-12-23,23,0.7512584
+US Technology 2008,breadth_washout,2008-09-17,-46,0.13259506
+US Technology 2011,vol_turn,2011-10-03,0,0.31695473
+US Technology 2011,breadth_washout,2011-10-03,0,0.31695473
+US Technology 2020,breadth_washout,2020-03-12,-4,1.3843541
+US Technology 2022,breadth_thrust,2022-03-17,-151,-0.1257639
+US Technology 2022,vol_turn,2022-04-13,-132,-0.064507365
+US Technology 2022,breadth_washout,2022-03-14,-154,-0.034665585
+US Technology 2025,breadth_washout,2025-04-08,0,0.46250892
+US Utilities 2002,breadth_thrust,2002-08-06,-46,0.08338785
+US Utilities 2002,vol_turn,2002-08-20,-36,0.06090617
+US Utilities 2002,breadth_washout,2002-07-23,-56,0.3424796
+US Utilities 2008,breadth_thrust,2009-03-23,10,0.25424492
+US Utilities 2008,vol_turn,2008-11-12,-83,0.12269795
+US Utilities 2008,breadth_washout,2008-10-09,-107,0.20286429
+US Utilities 2020,breadth_washout,2020-03-20,-1,0.33267164
+US market (SPY) 2001,breadth_washout,2001-09-20,-1,-0.12990737
+US market (SPY) 2002,breadth_thrust,2002-08-12,-42,0.11722684
+US market (SPY) 2002,vol_turn,2002-08-26,-32,0.06878662
+US market (SPY) 2002,breadth_washout,2002-07-03,-70,0.05140114
+US market (SPY) 2008,breadth_thrust,2008-12-08,-65,0.23596382
+US market (SPY) 2008,vol_turn,2008-11-12,-83,0.30363035
+US market (SPY) 2008,breadth_washout,2008-10-06,-110,0.03385818
+US market (SPY) 2020,breadth_washout,2020-03-20,-1,0.74354887
