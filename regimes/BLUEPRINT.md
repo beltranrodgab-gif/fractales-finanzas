@@ -17,6 +17,10 @@ Priorities, in order: **returns, reliability, win rate, accuracy**. Simplicity i
 * **M4 — statistical jump model** (the main candidate): learns conditions from the data like a hidden Markov model,
   but pays a penalty for every switch, so conditions last longer, flicker less and keep their meaning when refit.
 * **M3 — hidden Markov model**: the benchmark M4 must beat out of sample, or M3 is used.
+* **H1 — hybrid, soft jump model** ("continuous jump model"): M4's switching penalty (steady conditions that keep
+  their meaning) + M3's probabilities ("75% X, 20% Y"), so transition probabilities come straight from the model.
+* **H2 — hybrid, agreement**: M3 and M4 side by side; a condition is confirmed only when both agree, otherwise
+  "uncertain" (strategies smaller or waiting). Fewer false switches, but later at turning points.
 * **M1 — the 6 rule-based states**: a reference point only (every past strategy result is measured on them).
 * **M6 — outcome-defined conditions**: ON THE SHELF, kept for the returns-testing stage, not part of the engine.
 
@@ -51,7 +55,7 @@ Each level must beat the one below on unseen data (Brier score and calibration),
 
 ## Build order
 1. Shared inputs + history (US from 1993; country indexes).
-2. Pre-register the scorecard; run M4 vs M3 (and M1 for reference) walk-forward.
+2. Pre-register the scorecard; run H1, H2, M4 and M3 (M1 for reference) walk-forward; the scorecard picks the engine.
 3. Transition models for the winner.
 4. Locked 2020+ exam, once.
 5. Live: daily run in the private repo + dashboard.
