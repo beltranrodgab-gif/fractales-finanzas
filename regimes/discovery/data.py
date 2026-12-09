@@ -3,7 +3,8 @@
   PYTHONPATH=. python -m regimes.discovery.data tiingo     # industry funds, sectors, cross-assets (Tiingo)
   PYTHONPATH=. python -m regimes.discovery.data macro      # FRED + VIX family (GitHub Actions: blocked in some sandboxes)
   PYTHONPATH=. python -m regimes.discovery.data world      # every market: index, local volatility index, currency, rates
-  PYTHONPATH=. python -m regimes.discovery.data global_stocks   # per-market stock aggregates + top-50 stock returns (Actions)
+  PYTHONPATH=. python -m regimes.discovery.data global_stocks   # per-market industries, aggregates, top-50 stocks (Yahoo)
+  PYTHONPATH=. python -m regimes.discovery.data china      # China A-shares from Tiingo (delisted included)
   PYTHONPATH=. WIDE=<wide.pkl> python -m regimes.discovery.data stocks   # breadth etc. from all US stocks (local cache)
   PYTHONPATH=. python -m regimes.discovery.data report     # assemble the panel + data-quality report
 
@@ -43,6 +44,21 @@ ASSETS = {
     "vwehx": "High-yield corporate fund (1980)", "hyg": "High-yield corporate ETF", "gld": "Gold ETF (2004)",
     "uup": "US dollar ETF (2007)", "dbc": "Commodities ETF (2006)", "pcrix": "Commodity fund (2002)",
     "efa": "Developed markets ex-US ETF", "eem": "Emerging markets ETF", "vgtsx": "International stock fund (1996)"}
+# Tiingo (paid subscription): a SECOND, USD-based source for every market (cross-checks the Yahoo index) and a
+# global industry layer.
+COUNTRY_ETF = {"Australia": "ewa", "Canada": "ewc", "Sweden": "ewd", "Germany": "ewg", "Hong Kong": "ewh", "Italy": "ewi",
+               "Japan": "ewj", "Belgium": "ewk", "Switzerland": "ewl", "Malaysia": "ewm", "Netherlands": "ewn",
+               "Austria": "ewo", "Spain": "ewp", "France": "ewq", "Singapore": "ews", "UK": "ewu", "Mexico": "eww",
+               "Korea": "ewy", "Taiwan": "ewt", "Brazil": "ewz", "South Africa": "eza", "China": "fxi", "Chile": "ech",
+               "Turkey": "tur", "Israel": "eis", "Thailand": "thd", "Indonesia": "eido", "Poland": "epol",
+               "New Zealand": "enzl", "Argentina": "argt", "Norway": "enor", "Denmark": "eden", "India": "inda",
+               "Saudi Arabia": "ksa"}
+COUNTRY_FUND = {"fpbfx": "Pacific Basin fund (1986)", "ficdx": "Canada fund (1990)", "femkx": "Emerging markets fund (1990)",
+                "fjpnx": "Japan fund (1992)", "fseax": "Emerging Asia fund (1993)", "flatx": "Latin America fund (1993)",
+                "fnorx": "Nordic fund (1995)", "fhkcx": "China region fund (1996)"}
+GLOBAL_SECTOR = {"ixn": "Global technology", "ixg": "Global financials", "ixj": "Global health care", "ixc": "Global energy",
+                 "ixp": "Global telecom", "mxi": "Global materials", "exi": "Global industrials",
+                 "kxi": "Global consumer staples", "rxi": "Global consumer discretionary", "jxi": "Global utilities"}
 FRED = {  # id: (name, kind) — kind 'level' (rates, spreads) or 'price'
     "DGS10": ("10y Treasury yield", "level"), "DGS2": ("2y Treasury yield", "level"),
     "DGS3MO": ("3m Treasury yield", "level"), "DFF": ("Fed funds rate", "level"),
@@ -69,7 +85,7 @@ def stage_tiingo():
     key = os.environ.get("TIINGO_API_KEY", "")
     hdr = dict(UA, **({"Authorization": f"Token {key}"} if key else {}))
     out = {}
-    for t in list(INDUSTRIES) + list(SECTORS) + list(ASSETS):
+    for t in list(INDUSTRIES) + list(SECTORS) + list(ASSETS) + list(COUNTRY_ETF.values()) + list(COUNTRY_FUND) + list(GLOBAL_SECTOR):
         url = f"https://api.tiingo.com/tiingo/daily/{t}/prices?startDate=1975-01-01&format=json"
         for attempt in range(40):
             raw = _get(url, hdr)
@@ -187,36 +203,168 @@ def stage_world():
     pd.to_pickle(out, f"{CACHE}/world.pkl")
 
 
+# Industries in every market: Yahoo's screener lists each market's stocks by sector (and industry when given).
+# Each market × sector gets an equal-weight index built from FILTERED member stocks (rules S1–S6, fixed in advance):
+#   S1 members: up to 60 largest stocks per market × sector (today's listings = survivors → grade C);
+#      a stock counts on a day only if it traded on ≥ 80% of the past 60 days and its past-60-day median traded value
+#      is in the top 60 of its market × sector;
+#   S2 daily returns beyond −50% / +100% removed; lonely spike-and-revert moves > 20% (≥ 80% reversed next day, NOT
+#      matched by ≥ 3 peers in the same market × sector) removed;
+#   S3 a close unchanged ≥ 5 days in a row → those days removed (not really trading);
+#   S4 member returns winsorized at the 1st / 99th percentile of that day's members when ≥ 20 members;
+#   S5 the index exists on a day only with ≥ 8 members (finer industries likewise need ≥ 8);
+#   S6 sanity: the past-year correlation of each sector index with its market index is reported; < 0.3 is flagged.
+# The same aggregates as before (breadth, new highs − lows, dispersion) and the top-50 stock returns per market
+# (for the per-market correlation matrix) are built from the same filtered stocks.
+YAHOO_SECTORS = ["Technology", "Financial Services", "Healthcare", "Consumer Cyclical", "Industrials",
+                 "Communication Services", "Consumer Defensive", "Energy", "Basic Materials", "Real Estate", "Utilities"]
+YAHOO_REGION = {"US": "us", "Canada": "ca", "Brazil": "br", "Mexico": "mx", "Argentina": "ar", "Chile": "cl", "UK": "gb",
+                "Germany": "de", "France": "fr", "Netherlands": "nl", "Spain": "es", "Italy": "it", "Switzerland": "ch",
+                "Sweden": "se", "Denmark": "dk", "Norway": "no", "Finland": "fi", "Belgium": "be", "Poland": "pl",
+                "Turkey": "tr", "Israel": "il", "South Africa": "za", "Saudi Arabia": "sa", "Japan": "jp",
+                "Hong Kong": "hk", "China": "cn", "Korea": "kr", "Taiwan": "tw", "Australia": "au", "New Zealand": "nz",
+                "India": "in", "Indonesia": "id", "Malaysia": "my", "Singapore": "sg", "Thailand": "th"}
+PER_SECTOR, MIN_MEMBERS = 60, 8
+
+
+def global_universe_by_sector():
+    f = f"{CACHE}/universe_sectors.csv"
+    if os.path.exists(f):
+        return pd.read_csv(f, keep_default_na=False)
+    import yfinance as yf
+    from yfinance import EquityQuery as Q
+    rows = []
+    for mk, reg in YAHOO_REGION.items():
+        n0 = len(rows)
+        for sec in YAHOO_SECTORS:
+            try:
+                res = yf.screen(Q("and", [Q("eq", ["region", reg]), Q("eq", ["sector", sec])]), size=PER_SECTOR,
+                                sortField="intradaymarketcap", sortAsc=False)
+            except Exception as e:
+                log(f"  screener {mk}/{sec}: {str(e)[:60]}"); continue
+            for x in (res.get("quotes", []) if isinstance(res, dict) else []):
+                if x.get("quoteType", "EQUITY") == "EQUITY" and x.get("symbol"):
+                    rows.append(dict(ticker=x["symbol"], market=mk, sector=sec, industry=x.get("industry", "") or "",
+                                     currency=x.get("currency", "")))
+        log(f"  universe {mk}: {len(rows) - n0} stocks")
+    U = pd.DataFrame(rows).drop_duplicates("ticker")
+    U.to_csv(f, index=False)
+    return U
+
+
+def _filter_members(C, V, top=PER_SECTOR):
+    """S1–S4 on one market × sector (or a whole market). C closes, V traded value. Returns filtered daily returns."""
+    r = C.pct_change(fill_method=None)
+    r = r.where((r > -0.5) & (r < 1.0))                                            # S2 hard bounds
+    x = np.log1p(r)
+    lone = (r.abs() > 0.20) & (np.sign(x) != np.sign(x.shift(-1))) & ((x + x.shift(-1)).abs() <= 0.2 * x.abs())
+    same_dir = r.apply(lambda col: ((np.sign(r).eq(np.sign(col), axis=0)) & (r.abs().ge(0.5 * col.abs(), axis=0))).sum(axis=1) - 1)
+    r = r.mask(lone & (same_dir < 3))                                              # S2 lonely spikes
+    same = C.diff() == 0; grp = (~same).cumsum()
+    run = same.apply(lambda col: col.groupby(grp[col.name]).transform("sum"))
+    r = r.mask(same & (run >= 4))                                                  # S3 stale ≥ 5 days
+    traded = (V > 0).rolling(60, min_periods=40).mean() >= 0.8                     # S1 really trading
+    rank = V.rolling(60, min_periods=40).median().rank(axis=1, ascending=False)
+    ok = (traded & (rank <= top) if top else traded).shift(1, fill_value=False)
+    r = r.where(ok)
+    n = r.notna().sum(axis=1)
+    lo = r.quantile(0.01, axis=1); hi = r.quantile(0.99, axis=1)                    # S4 winsorize (≥ 20 members)
+    r = r.where(n.lt(20).values[:, None] | r.ge(lo, axis=0) | r.isna(), lo, axis=0)
+    r = r.where(n.lt(20).values[:, None] | r.le(hi, axis=0) | r.isna(), hi, axis=0)
+    return r
+
+
 def stage_global_stocks():
-    from markets.run import global_data
-    B, U, FX = global_data()
-    reg = U.set_index("ticker").region.to_dict()
+    from markets.run import ydl
+    U = global_universe_by_sector()
+    log(f"universe: {len(U):,} stocks in {U.market.nunique()} markets")
+    B = ydl(sorted(U[U.market != "China"].ticker), start="1990-01-01")
     out = {}
-    for name, code in STOCK_REGION.items():
-        ticks = [t for t in B if reg.get(t) == code]
+    for mk, g in U.groupby("market"):
+        if mk == "China":
+            continue                                   # China stocks come from Tiingo (delisted included): stage china
+        ticks = [t for t in g.ticker if t in B]
         if len(ticks) < 30:
-            log(f"{name}: only {len(ticks)} stocks — skipped"); continue
+            log(f"{mk}: only {len(ticks)} stocks with data — skipped"); continue
         C = pd.DataFrame({t: B[t].Close for t in ticks}).sort_index()
         V = pd.DataFrame({t: B[t].Close * B[t].Volume for t in ticks}).reindex(C.index)
-        r = C.pct_change(fill_method=None); r = r.where((r > -0.5) & (r < 1.0))
-        live = C.notna() & (C.rolling(60, min_periods=40).count() >= 40)
-        n = live.sum(axis=1).replace(0, np.nan)
-        A = pd.DataFrame(index=C.index)
-        A["n_stocks"] = live.sum(axis=1)
-        A["breadth_50d"] = ((C > C.rolling(50, min_periods=40).mean()) & live).sum(axis=1) / n
-        A["breadth_200d"] = ((C > C.rolling(200, min_periods=150).mean()) & live).sum(axis=1) / n
-        hi = C >= C.rolling(252, min_periods=200).max(); lo = C <= C.rolling(252, min_periods=200).min()
-        A["new_high_minus_low"] = ((hi & live).sum(axis=1) - (lo & live).sum(axis=1)) / n
-        A["dispersion"] = r.where(live.shift(1, fill_value=False)).std(axis=1)
-        # top 50 by past 60-day traded value, re-picked at each month end (past data only)
-        tv = V.rolling(60, min_periods=40).mean()
-        picks = {}
-        for d in C.index[C.index.to_series().dt.month.diff().fillna(0).ne(0).values]:
-            row = tv.loc[:d].iloc[-1].dropna()
-            picks[d] = list(row.sort_values(ascending=False).index[:50])
-        out[name] = dict(aggregates=A, returns=r.astype("float32"), picks=picks)
-        log(f"{name}: {len(ticks)} stocks, {C.index[0].date()} → {C.index[-1].date()}")
+        sec_of = g.set_index("ticker").sector.to_dict(); ind_of = g.set_index("ticker").industry.to_dict()
+        out[mk] = _market_block(C, V, sec_of, ind_of); I = out[mk]["industries"]
+        log(f"{mk}: {len(ticks)} stocks, {sum(k.startswith('sector:') for k in I)} sector + "
+            f"{sum(k.startswith('industry:') for k in I)} industry indexes, from {C.index[0].date()}")
     pd.to_pickle(out, f"{CACHE}/global_stocks.pkl")
+
+
+def _market_block(C, V, sec_of, ind_of):
+    """Filtered stocks → sector / industry indexes, aggregates, top-50 picks (shared by Yahoo markets and China)."""
+    ticks = list(C.columns)
+    R = pd.DataFrame(index=C.index, columns=ticks, dtype=float); idx_s, idx_n = {}, {}
+    for sec in YAHOO_SECTORS:
+        cols = [t for t in ticks if sec_of.get(t) == sec]
+        if len(cols) < MIN_MEMBERS:
+            continue
+        rr = _filter_members(C[cols], V[cols]); n = rr.notna().sum(axis=1)
+        idx_s[f"sector:{sec}"] = rr.mean(axis=1).where(n >= MIN_MEMBERS); idx_n[f"sector:{sec}"] = n
+        R[cols] = rr
+    rest = [t for t in ticks if sec_of.get(t) not in YAHOO_SECTORS]
+    for i in range(0, len(rest), 300):                                   # unlabelled (e.g. delisted) stocks: market only
+        part = rest[i:i + 300]
+        R[part] = _filter_members(C[part], V[part], top=None)
+    for ind in sorted({i for i in ind_of.values() if i}):
+        cols = [t for t in ticks if ind_of.get(t) == ind]
+        if len(cols) < MIN_MEMBERS:
+            continue
+        rr = R[cols]; n = rr.notna().sum(axis=1)
+        idx_s[f"industry:{ind}"] = rr.mean(axis=1).where(n >= MIN_MEMBERS); idx_n[f"industry:{ind}"] = n
+    live = R.notna(); n = live.sum(axis=1).replace(0, np.nan)
+    A = pd.DataFrame(index=C.index)
+    A["n_stocks"] = live.sum(axis=1)
+    A["breadth_50d"] = ((C > C.rolling(50, min_periods=40).mean()) & live).sum(axis=1) / n
+    A["breadth_200d"] = ((C > C.rolling(200, min_periods=150).mean()) & live).sum(axis=1) / n
+    hi = C >= C.rolling(252, min_periods=200).max(); lo = C <= C.rolling(252, min_periods=200).min()
+    A["new_high_minus_low"] = ((hi & live).sum(axis=1) - (lo & live).sum(axis=1)) / n
+    A["dispersion"] = R.std(axis=1)
+    tv = V.rolling(60, min_periods=40).mean(); picks = {}
+    for d in C.index[C.index.to_series().dt.month.diff().fillna(0).ne(0).values]:
+        picks[d] = list(tv.loc[:d].iloc[-1].dropna().sort_values(ascending=False).index[:50])
+    return dict(aggregates=A, industries=pd.DataFrame(idx_s), members=pd.DataFrame(idx_n), returns=R.astype("float32"), picks=picks)
+
+
+def stage_china():
+    """China A-shares from Tiingo (Shanghai + Shenzhen, delisted included); sector labels from Yahoo where known."""
+    import zipfile
+    zf = io.BytesIO(_get("https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"))
+    T = pd.read_csv(zf); T = T[T.exchange.isin(["SHE", "SHG"]) & (T.assetType == "Stock") & T.endDate.notna()]
+    T = T[pd.to_datetime(T.endDate) >= "2000-06-01"]
+    log(f"China: {len(T):,} A-share tickers in Tiingo ({(pd.to_datetime(T.endDate) < '2026-06-01').sum()} no longer trading)")
+    key = os.environ.get("TIINGO_API_KEY", ""); hdr = dict(UA, **({"Authorization": f"Token {key}"} if key else {}))
+    f = f"{CACHE}/china_raw.pkl"; got = pd.read_pickle(f) if os.path.exists(f) else {}
+    for k, t in enumerate(sorted(set(T.ticker.astype(str)) - set(got))):
+        for attempt in range(40):
+            try:
+                d = json.loads(_get(f"https://api.tiingo.com/tiingo/daily/{t}/prices?startDate=1999-01-01&format=json", hdr))
+            except Exception:
+                d = None; break
+            if isinstance(d, dict) and any(w in str(d.get("detail", "")).lower() for w in ("allocation", "rate limit", "too many")):
+                log("Tiingo hourly limit — waiting 5 min"); pd.to_pickle(got, f); time.sleep(300); continue
+            break
+        if isinstance(d, list) and len(d) > 250:
+            df = pd.DataFrame(d); df.index = pd.to_datetime(df.date).dt.tz_localize(None).dt.normalize()
+            got[t] = df[["adjClose", "close", "volume"]].astype("float32")
+        else:
+            got[t] = None
+        if k % 500 == 0:
+            log(f"  China {k:,}/{len(T):,}"); pd.to_pickle(got, f)
+    pd.to_pickle(got, f)
+    got = {t: d for t, d in got.items() if d is not None}
+    C = pd.DataFrame({t: d.adjClose for t, d in got.items()}).sort_index()
+    V = pd.DataFrame({t: d.close * d.volume for t, d in got.items()}).reindex(C.index)
+    U = global_universe_by_sector(); U = U[U.market == "China"].copy()
+    U["code"] = U.ticker.str.split(".").str[0]
+    sec_of = U.set_index("code").sector.to_dict(); ind_of = U.set_index("code").industry.to_dict()
+    out = {"China": _market_block(C, V, sec_of, ind_of)}
+    log(f"China: {C.shape[1]:,} stocks with data, {sum(c in sec_of for c in C):,} with a sector label")
+    pd.to_pickle(out, f"{CACHE}/china_stocks.pkl")
 
 
 def stage_stocks():
@@ -271,8 +419,11 @@ def stage_report():
     if os.path.exists(f"{CACHE}/tiingo.pkl"):
         T = pd.read_pickle(f"{CACHE}/tiingo.pkl")
         for t in T:
-            label = INDUSTRIES.get(t) or SECTORS.get(t) or ASSETS.get(t)
-            group = "industry" if t in INDUSTRIES else ("sector" if t in SECTORS else "asset")
+            etf_mk = {v: k for k, v in COUNTRY_ETF.items()}
+            label = (INDUSTRIES.get(t) or SECTORS.get(t) or ASSETS.get(t) or COUNTRY_FUND.get(t) or GLOBAL_SECTOR.get(t)
+                     or f"{etf_mk.get(t)} country ETF")
+            group = ("industry" if t in INDUSTRIES else "sector" if t in SECTORS else "country_etf" if t in etf_mk
+                     else "country_fund" if t in COUNTRY_FUND else "global_sector" if t in GLOBAL_SECTOR else "asset")
             add(f"{group}:{t}", T[t], f"Tiingo ({label})", "price")
     if os.path.exists(f"{CACHE}/macro.pkl"):
         for k, s in pd.read_pickle(f"{CACHE}/macro.pkl").items():
@@ -287,10 +438,29 @@ def stage_report():
             src = {"index": "Yahoo index", "vol_index": "Yahoo volatility index", "fx_usd": "FRED H.10 / Yahoo FX",
                    "long_rate": "FRED/OECD monthly (lag 2m)", "short_rate": "FRED/OECD monthly (lag 2m)"}[kind]
             add(f"world:{mk}:{kind}", s, src, "price" if kind in ("index", "fx_usd", "vol_index") else "level")
-    if os.path.exists(f"{CACHE}/global_stocks.pkl"):
-        for mk, d in pd.read_pickle(f"{CACHE}/global_stocks.pkl").items():
+    sanity = []
+    blocks = {}
+    for fn in ("global_stocks.pkl", "china_stocks.pkl"):
+        if os.path.exists(f"{CACHE}/{fn}"):
+            blocks.update(pd.read_pickle(f"{CACHE}/{fn}"))
+    if blocks:
+        W = pd.read_pickle(f"{CACHE}/world.pkl") if os.path.exists(f"{CACHE}/world.pkl") else {}
+        for mk, d in blocks.items():
             for c in d["aggregates"]:
                 add(f"world:{mk}:{c}", d["aggregates"][c], "Yahoo local stocks (today's listings)", "level")
+            mret = W[f"{mk}|index"].pct_change() if f"{mk}|index" in W else None
+            for c in d["industries"]:
+                r = d["industries"][c]
+                lvl = (1 + r.fillna(0)).cumprod().where(r.notna())                  # index level, NaN where < 8 members
+                add(f"world:{mk}:{c}", lvl, "built from filtered local stocks (S1–S6)", "price")
+                if mret is not None:
+                    j = pd.concat([r, mret], axis=1).dropna().iloc[-252:]
+                    corr = j.corr().iloc[0, 1] if len(j) > 100 else np.nan
+                    sanity.append(dict(market=mk, index=c, members_median=float(d["members"][c][d["members"][c] > 0].median()),
+                                       from_year=int(r.first_valid_index().year) if r.notna().any() else None,
+                                       corr_with_market_last_year=corr, flagged=bool(corr < 0.3) if corr == corr else None))
+    if sanity:
+        pd.DataFrame(sanity).to_csv("out/regimes_data_industries.csv", index=False)
     if os.path.exists(f"{CACHE}/stocks.pkl"):
         A = pd.read_pickle(f"{CACHE}/stocks.pkl")
         for c in A:
@@ -301,8 +471,35 @@ def stage_report():
     P = P[P.index >= "1980-01-01"]
     pd.to_pickle(P, f"{CACHE}/panel_raw.pkl")
     from regimes.discovery.clean import clean_panel
-    P, usable, L = clean_panel(P, dict(zip(Q.series, Q.kind)))
+    related = {}
+    for mk in {c.split(":")[1] for c in P if c.startswith("world:")} | set(COUNTRY_ETF):
+        grp = [c for c in P if c.startswith(f"world:{mk}:") and c.split(":")[2] in ("index", "fx_usd", "vol_index", "sector", "industry")]
+        if mk in COUNTRY_ETF and f"country_etf:{COUNTRY_ETF[mk]}" in P:
+            grp.append(f"country_etf:{COUNTRY_ETF[mk]}")
+        for c in grp:
+            related[c] = [g for g in grp if g != c]
+    P, usable, L = clean_panel(P, dict(zip(Q.series, Q.kind)), related)
     pd.to_pickle(P, f"{CACHE}/panel.pkl"); pd.to_pickle(usable, f"{CACHE}/usable.pkl")
+    # Second-source check for every market: Yahoo local index × FX (USD) vs the Tiingo country ETF, over 5 days
+    # (daily returns differ because markets close at different hours). Agreement = |5-day difference| ≤ 5 points.
+    # Only 2 sources → nothing removed; agreement ≥ 95% upgrades the index to grade A, < 80% marks it grade C.
+    xc = []
+    for mk, etf in COUNTRY_ETF.items():
+        ic, fc, ec = f"world:{mk}:index", f"world:{mk}:fx_usd", f"country_etf:{etf}"
+        if ic not in P or ec not in P:
+            continue
+        usd = P[ic] * (P[fc] if fc in P else 1.0)
+        a = usd.pct_change(5, fill_method=None); b = P[ec].pct_change(5, fill_method=None)
+        both = a.notna() & b.notna()
+        if both.sum() < 250:
+            continue
+        agree = float(((a - b).abs()[both] <= 0.05).mean())
+        xc.append(dict(market=mk, etf=etf, weeks=int(both.sum() / 5), agreement=round(agree, 4),
+                       corr_5d=round(float(a[both].corr(b[both])), 3)))
+        L.loc[L.series == ic, "agree_with_other_sources"] = agree
+        L.loc[L.series == ic, "grade"] = "A" if agree >= 0.95 else ("C" if agree < 0.80 else "B")
+    if xc:
+        pd.DataFrame(xc).to_csv("out/regimes_data_crosscheck.csv", index=False)
     L.to_csv("out/regimes_data_cleaning.csv", index=False)
     log(f"cleaning: removed impossible {L.impossible.sum()}, spikes {L.spikes.sum()}, cross-source {L.cross_source.sum()}, "
         f"stale {L.stale.sum()}; filled gaps {L.filled_gaps.sum()}; grades {L.grade.value_counts().to_dict()}")
@@ -317,10 +514,13 @@ def stage_report():
     # per market: which inputs exist and from when → decides whether a market gets its own catalogue (≥ 15 years of index)
     mk_rows = []
     for mk in sorted({c.split(":")[1] for c in P if c.startswith("world:")}):
-        cols = {c.split(":")[2]: P[c].dropna() for c in P if c.startswith(f"world:{mk}:")}
+        allc = [c for c in P if c.startswith(f"world:{mk}:")]
+        cols = {c.split(":")[2]: P[c].dropna() for c in allc if c.split(":")[2] not in ("sector", "industry")}
         ix = cols.get("index")
         yrs = (ix.index[-1] - ix.index[0]).days / 365.25 if ix is not None and len(ix) else 0
         mk_rows.append(dict(market=mk, index_years=round(yrs, 1), own_catalogue=yrs >= 15,
+                            sector_indexes=sum(c.split(":")[2] == "sector" for c in allc),
+                            industry_indexes=sum(c.split(":")[2] == "industry" for c in allc),
                             **{f"{k}_from": (v.index[0].year if len(v) else None) for k, v in cols.items()}))
     M = pd.DataFrame(mk_rows); M.to_csv("out/regimes_data_markets.csv", index=False)
     C.to_csv("out/regimes_data_coverage_by_year.csv")
@@ -338,4 +538,4 @@ def stage_report():
 
 if __name__ == "__main__":
     {"tiingo": stage_tiingo, "macro": stage_macro, "world": stage_world, "global_stocks": stage_global_stocks, "stocks": stage_stocks,
-     "report": stage_report}[sys.argv[1]]()
+     "china": stage_china, "report": stage_report}[sys.argv[1]]()

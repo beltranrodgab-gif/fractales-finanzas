@@ -10,6 +10,8 @@ R2 Bad prints (spike and revert): a daily move > 10% (prices) that reverses ≥ 
    report and before any discovery result): the first version removed real crash days (12 Mar 2020, 20 Oct 1987 —
    a −10% day followed by a big rebound looks like a bad print). A move is now CONFIRMED (kept) when ≥ 3 other price
    series moved ≥ half as much in the same direction that day: real events hit many series, bad prints are lonely.
+   Also kept when a series of the SAME market moved ≥ half as much the same way (index, currency, its country ETF):
+   e.g. the Turkish lira crisis of 13 Aug 2018 hit one market only.
    Market-wide stock aggregates (stocks:*, breadth, dispersion) skip R2 (they are built from cleaned stocks). For level series (rates, spreads): a daily change
    > 8 robust SDs that reverts ≥ 80% next day. Uses the next day only to identify an error in HISTORY; live, the
    same day is checked against the second source instead.
@@ -81,8 +83,9 @@ def stale(s, run=5):
 FLAGGED = {}
 
 
-def market_confirmed(P, kinds):
-    """confirm[t, c] = True if ≥ 3 OTHER price series moved ≥ half of c's move, same direction, on day t."""
+def market_confirmed(P, kinds, related=None):
+    """confirm[t, c] = True if ≥ 3 OTHER price series — or ≥ 1 series of the SAME market (related[c]) — moved ≥ half of
+    c's move in the same direction on day t (a currency counts if it moved the same way; local crises hit one market)."""
     cols = [c for c in P if kinds.get(c, "price") == "price"]
     R = np.log(P[cols]).diff()
     out = {}
@@ -92,7 +95,11 @@ def market_confirmed(P, kinds):
             out[c] = pd.Series(False, index=P.index); continue
         O = R.drop(columns=c).loc[big]
         same = (np.sign(O).eq(np.sign(x[big]), axis=0)) & (O.abs().ge(0.5 * x[big].abs(), axis=0))
-        out[c] = (same.sum(axis=1) >= 3).reindex(P.index).fillna(False)
+        ok = same.sum(axis=1) >= 3
+        rel = [r for r in (related or {}).get(c, []) if r in same]
+        if rel:
+            ok |= same[rel].any(axis=1)
+        out[c] = ok.reindex(P.index).fillna(False)
     return out
 
 
@@ -115,12 +122,12 @@ def cross_source(P):
     return removed, agree
 
 
-def clean_panel(P, kinds):
+def clean_panel(P, kinds, related=None):
     """P: raw panel (calendar index). kinds: {column: 'price' | 'level'}. Returns cleaned panel, usable mask, log."""
     P = P.copy().sort_index()
     rows = []; removed_mask = pd.DataFrame(False, index=P.index, columns=P.columns)
     xs_removed, xs_agree = cross_source(P)
-    confirm = market_confirmed(P, kinds)
+    confirm = market_confirmed(P, kinds, related)
     for _, cols in CROSS.items():                     # a move seen by ≥ 2 sources is confirmed for each of them
         cols = [c for c in cols if c in P]
         if len(cols) >= 2:

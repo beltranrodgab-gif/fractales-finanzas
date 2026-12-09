@@ -24,6 +24,14 @@ identified. The new inputs must separate more, reliably, or we accept fewer.
 * Slow background: yield curve, credit spread, VIX and its term structure, Fed policy direction.
 * Replication sets: ~30 country indexes; European and Japanese stock groups.
 
+## Scope (amended): every market and every industry
+* 34 markets each get their own catalogue (≥ 15 years of index history), plus a pooled catalogue across markets.
+* Industries: an index per market × sector (and finer industry) built from filtered local stocks (rules S1–S6);
+  one pooled industry catalogue, and every industry in every market is classified with it.
+* Sources: Tiingo first (US stocks with delisted, China A-shares with delisted, US industry funds, country ETFs and
+  funds as a second source per market, global sector ETFs); Yahoo for local indexes, volatility indexes and non-US
+  stocks; FRED for rates, credit and currencies. Reliability filter: `discovery/clean.py` (R1–R8) + S1–S6.
+
 ## Phase 2 — Daily fingerprint (every value known at that day's close)
 * **Matrix block**: correlation matrices of the groups and assets over 20 / 60 / 120 days (recent days weighted
   more), cleaned with random matrix theory (noise eigenvalues flattened) and Ledoit–Wolf shrinkage. Summaries:
