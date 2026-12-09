@@ -36,6 +36,9 @@ START = "1998-01-01"
 # "loose" reproduces the original runs (touch = fill, $20M, 3%/yr).
 FILLS = os.environ.get("FILLS", "strict")
 FILL_PEN, C_DV, C_BORROW, CACHE_PREFIX = (0.001, 50e6, 0.05, "fund2") if FILLS == "strict" else (0.0, 20e6, 0.03, "fund")
+A_VARIANTS = os.environ.get("A_VARIANTS") == "1"        # row 86: extra A entry variants (own cache files)
+if A_VARIANTS:
+    CACHE_PREFIX += "v"
 DESIGN, CHECK = ("2000-01-01", "2012-12-31"), ("2013-01-01", "2100-01-01")
 
 class _Quiet:
@@ -90,14 +93,17 @@ def rsi(c, n=2):
     dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
     return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
-def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borrow_day=0.0):
+def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borrow_day=0.0, entry=0.5):
+    # entry: limit depth in ATR (frozen 0.5) or "open" (buy at the next open, always filled) — TRIALS row 86 (longs only)
     out, n, i = [], len(D), 0
     while i < n - 2:
         if not mask[i] or np.isnan(A[i]):
             i += 1; continue
         e = i + 1
-        if side == 1:
-            lim = C[i] - 0.5 * A[i]
+        if side == 1 and entry == "open":
+            en = O[e]; st = en - 3 * A[i]
+        elif side == 1:
+            lim = C[i] - entry * A[i]
             if L[e] > lim * (1 - FILL_PEN):
                 out.append((tag, t, D[i], R[i], False, None, None, np.nan, None)); i += 1; continue
             en = min(O[e], lim); st = en - 3 * A[i]
@@ -147,6 +153,9 @@ def stock_pass(t, df):
     c_mask = ((c < sma200) & (c > 5) & (dv > C_DV) & (vix > 20) & (r2 > 85)).values
     rows = simulate("A full", t, *args, a_mask, cost, 1, False, 65)
     rows += simulate("A half", t, *args, a_mask, cost, 1, True, 65)
+    if A_VARIANTS:                                    # TRIALS row 86: same bars, shallower entries
+        rows += simulate("A full e25", t, *args, a_mask, cost, 1, False, 65, entry=0.25)
+        rows += simulate("A full open", t, *args, a_mask, cost, 1, False, 65, entry="open")
     rows += simulate("C1 short", t, *args, c_mask, cost + 0.0005, -1, False, 35, borrow_day=C_BORROW / 252)
     return rows, c.astype("float32"), dv.astype("float32")
 
@@ -193,6 +202,10 @@ if os.environ.get("STOCK_CACHE"):
 else:
     SYMS = us_universe()[: int(os.environ.get("MAX_SYMS", "100000"))]
     SIG, CLOSE, DVOL = load_all(SYMS)
+if os.environ.get("A_ENTRY"):                          # row 86: run the fund with a variant's A trade list
+    _v = f"A full {os.environ['A_ENTRY']}"
+    assert (SIG.sys == _v).any(), f"no {_v} trades (build the cache with A_VARIANTS=1)"
+    SIG = pd.concat([SIG[SIG.sys != "A full"], SIG[SIG.sys == _v].assign(sys="A full")], ignore_index=True)
 print(f"{CLOSE.shape[1]} stocks with data; {SIG.filled.sum():,} filled trades in total")
 
 # %% System A and C1 sleeves: slot-limited accounts built from the trade list
