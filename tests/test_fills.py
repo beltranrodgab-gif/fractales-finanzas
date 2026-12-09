@@ -33,3 +33,15 @@ def test_variants_fill_more_and_open_always_fills():
     assert rate(f25) >= rate(f50) and rate(fop) == 1.0
     e = [x for x in fop if x[4]][0]
     i = list(D).index(e[2]); assert e[5] == D[i + 1]          # bought the next day
+
+
+def test_max_hold_caps_holding_and_default_unchanged():
+    """Row 102: max_hold=5 never holds past 5 days (sell at the 6th open); max_hold=10 equals the frozen default."""
+    sim = _sim(); D, o, h, l, c, A, R, m = bars(2)
+    cost = np.full(len(D), 0.0005)
+    base = sim("A", "X", D, o, h, l, c, A, R, m, cost, 1, False, 65)
+    ten = sim("A", "X", D, o, h, l, c, A, R, m, cost, 1, False, 65, max_hold=10)
+    assert [x[:8] for x in base] == [x[:8] for x in ten]
+    fast = sim("A", "X", D, o, h, l, c, A, R, m, cost, 1, False, 50, max_hold=5)
+    held = [len(x[8][0]) for x in fast if x[4]]
+    assert held and max(held) <= 6 and len([x for x in fast if x[4]]) >= len([x for x in base if x[4]])

@@ -93,7 +93,7 @@ def rsi(c, n=2):
     dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
     return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
-def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borrow_day=0.0, entry=0.5):
+def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borrow_day=0.0, entry=0.5, max_hold=10):
     # entry: limit depth in ATR (frozen 0.5) or "open" (buy at the next open, always filled) — TRIALS row 86 (longs only)
     out, n, i = [], len(D), 0
     while i < n - 2:
@@ -130,7 +130,7 @@ def simulate(tag, t, D, O, H, L, C, A, R, mask, cost, side, half, exit_rsi, borr
                 break
             held = j - e + 1
             bounce = (R[j] > exit_rsi) if side == 1 else (R[j] < exit_rsi)
-            if held >= 10 or (bounce and not half):
+            if held >= max_hold or (bounce and not half):
                 pending = rem
             elif half and bounce and not half_done:
                 pending = 0.5; half_done = True
@@ -156,6 +156,7 @@ def stock_pass(t, df):
     if A_VARIANTS:                                    # TRIALS row 86: same bars, shallower entries
         rows += simulate("A full e25", t, *args, a_mask, cost, 1, False, 65, entry=0.25)
         rows += simulate("A full open", t, *args, a_mask, cost, 1, False, 65, entry="open")
+        rows += simulate("A full fast", t, *args, a_mask, cost, 1, False, 50, max_hold=5)   # row 102: faster exits
     rows += simulate("C1 short", t, *args, c_mask, cost + 0.0005, -1, False, 35, borrow_day=C_BORROW / 252)
     return rows, c.astype("float32"), dv.astype("float32")
 
