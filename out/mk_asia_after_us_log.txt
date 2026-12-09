@@ -1,0 +1,21 @@
+[  1619s] asia: 292 trigger days, 7,294 trades
+        trial    period  instruments  signals  fill_rate  filled  sleeve_trades  sleeve_trades_per_year  avg_trade  win_rate  control_avg  edge_vs_control  sleeve_avg_trade  sleeve_win
+asia_after_us 2000-2012          568     3414        1.0    3414           3414                262.7399     0.0035    0.5264      -0.0047           0.0082            0.0035      0.5264
+asia_after_us  2013-now          934     3880        1.0    3880           3880                278.4771     0.0076    0.5920      -0.0048           0.0124            0.0076      0.5920
+
+        trial    period           series    ret  sharpe  worst_drop  corr_with_fund
+asia_after_us 2000-2012      frozen fund 0.2609  1.2359     -0.2198             NaN
+asia_after_us 2000-2012 fund with change 0.2865  1.3340     -0.2267             NaN
+asia_after_us 2000-2012     sleeve alone 0.0616  0.6769     -0.0978         -0.0247
+asia_after_us  2013-now      frozen fund 0.1491  0.8320     -0.2598             NaN
+asia_after_us  2013-now fund with change 0.1777  0.9672     -0.2752             NaN
+asia_after_us  2013-now     sleeve alone 0.0694  1.0089     -0.0363          0.0640
+
+region  count   mean
+    au   1598 0.0047
+    hk   1245 0.0043
+    jp   2263 0.0040
+    kr   1742 0.0110
+    sg    446 0.0005
+
+asia_after_us: REJECTED

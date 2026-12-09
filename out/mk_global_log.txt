@@ -1,0 +1,186 @@
+[     1s]   universe ca: 500 stocks
+[     2s]   universe gb: 500 stocks
+[     5s]   universe de: 500 stocks
+[     6s]   universe fr: 500 stocks
+[    10s]   universe nl: 364 stocks
+[    10s]   universe es: 197 stocks
+[    15s]   universe it: 500 stocks
+[    15s]   universe ch: 500 stocks
+[    16s]   universe se: 500 stocks
+[    16s]   universe dk: 500 stocks
+[    17s]   universe no: 500 stocks
+[    17s]   universe fi: 200 stocks
+[    18s]   universe be: 192 stocks
+[    18s]   universe jp: 500 stocks
+[    19s]   universe au: 500 stocks
+[    19s]   universe hk: 500 stocks
+[    20s]   universe sg: 500 stocks
+[    21s]   universe kr: 500 stocks
+[    45s]   yahoo 100/7951: 100 usable
+[    70s]   yahoo 200/7951: 200 usable
+[    93s]   yahoo 300/7951: 296 usable
+[   117s]   yahoo 400/7951: 394 usable
+[   137s]   yahoo 500/7951: 490 usable
+[   151s]   yahoo 600/7951: 587 usable
+[   165s]   yahoo 700/7951: 684 usable
+[   180s]   yahoo 800/7951: 779 usable
+[   199s]   yahoo 900/7951: 872 usable
+[   216s]   yahoo 1000/7951: 962 usable
+[   232s]   yahoo 1100/7951: 1045 usable
+[   248s]   yahoo 1200/7951: 1131 usable
+[   265s]   yahoo 1300/7951: 1215 usable
+[   285s]   yahoo 1400/7951: 1310 usable
+[   304s]   yahoo 1500/7951: 1407 usable
+[   325s]   yahoo 1600/7951: 1496 usable
+[   345s]   yahoo 1700/7951: 1586 usable
+[   372s]   yahoo 1800/7951: 1681 usable
+[   390s]   yahoo 1900/7951: 1774 usable
+[   407s]   yahoo 2000/7951: 1857 usable
+[   424s]   yahoo 2100/7951: 1939 usable
+[   443s]   yahoo 2200/7951: 2029 usable
+[   461s]   yahoo 2300/7951: 2118 usable
+[   478s]   yahoo 2400/7951: 2212 usable
+[   494s]   yahoo 2500/7951: 2290 usable
+[   513s]   yahoo 2600/7951: 2376 usable
+[   527s]   yahoo 2700/7951: 2429 usable
+[   546s]   yahoo 2800/7951: 2519 usable
+[   559s]   yahoo 2900/7951: 2564 usable
+[   576s]   yahoo 3000/7951: 2641 usable
+[   594s]   yahoo 3100/7951: 2717 usable
+[   604s]   yahoo 3200/7951: 2738 usable
+[   616s]   yahoo 3300/7951: 2774 usable
+[   634s]   yahoo 3400/7951: 2864 usable
+[   654s]   yahoo 3500/7951: 2956 usable
+[   671s]   yahoo 3600/7951: 3036 usable
+[   688s]   yahoo 3700/7951: 3124 usable
+[   706s]   yahoo 3800/7951: 3209 usable
+[   720s]   yahoo 3900/7951: 3295 usable
+[   736s]   yahoo 4000/7951: 3382 usable
+[   754s]   yahoo 4100/7951: 3469 usable
+[   773s]   yahoo 4200/7951: 3554 usable
+[   791s]   yahoo 4300/7951: 3646 usable
+[   809s]   yahoo 4400/7951: 3734 usable
+[   826s]   yahoo 4500/7951: 3819 usable
+[   842s]   yahoo 4600/7951: 3900 usable
+[   860s]   yahoo 4700/7951: 3984 usable
+[   877s]   yahoo 4800/7951: 4068 usable
+[   893s]   yahoo 4900/7951: 4156 usable
+[   911s]   yahoo 5000/7951: 4244 usable
+[   928s]   yahoo 5100/7951: 4330 usable
+[   944s]   yahoo 5200/7951: 4399 usable
+[   960s]   yahoo 5300/7951: 4478 usable
+[   977s]   yahoo 5400/7951: 4565 usable
+[   993s]   yahoo 5500/7951: 4653 usable
+[  1010s]   yahoo 5600/7951: 4733 usable
+[  1027s]   yahoo 5700/7951: 4810 usable
+[  1043s]   yahoo 5800/7951: 4899 usable
+[  1057s]   yahoo 5900/7951: 4958 usable
+[  1073s]   yahoo 6000/7951: 5036 usable
+[  1088s]   yahoo 6100/7951: 5112 usable
+[  1104s]   yahoo 6200/7951: 5193 usable
+[  1118s]   yahoo 6300/7951: 5244 usable
+[  1133s]   yahoo 6400/7951: 5323 usable
+[  1148s]   yahoo 6500/7951: 5388 usable
+[  1167s]   yahoo 6600/7951: 5479 usable
+[  1185s]   yahoo 6700/7951: 5566 usable
+[  1206s]   yahoo 6800/7951: 5655 usable
+[  1224s]   yahoo 6900/7951: 5746 usable
+[  1240s]   yahoo 7000/7951: 5829 usable
+[  1257s]   yahoo 7100/7951: 5922 usable
+[  1275s]   yahoo 7200/7951: 6008 usable
+[  1294s]   yahoo 7300/7951: 6101 usable
+[  1311s]   yahoo 7400/7951: 6192 usable
+[  1329s]   yahoo 7500/7951: 6279 usable
+[  1347s]   yahoo 7600/7951: 6367 usable
+[  1366s]   yahoo 7700/7951: 6459 usable
+[  1384s]   yahoo 7800/7951: 6547 usable
+[  1394s]   yahoo 7900/7951: 6581 usable
+[  1401s]   yahoo 7951/7951: 6624 usable
+[  1404s]   FX: unknown currency '' — its stocks are skipped
+[  1506s] global: 6,623 stocks with data, 98,259 signals, 37.4% filled, 5,386 sleeve trades
+ trial    period  instruments  signals  fill_rate  filled  sleeve_trades  sleeve_trades_per_year  avg_trade  win_rate  control_avg  edge_vs_control  sleeve_avg_trade  sleeve_win
+global 2000-2012         1303    31512     0.4062   12801           2875                221.2587      0.001    0.6217      -0.0025           0.0034            0.0001      0.6150
+global  2013-now         2731    66747     0.3581   23904           2511                180.2206      0.002    0.6213      -0.0020           0.0040            0.0039      0.6141
+
+ trial    period           series    ret  sharpe  worst_drop  corr_with_fund
+global 2000-2012      frozen fund 0.2609  1.2359     -0.2198             NaN
+global 2000-2012 fund with change 0.2229  1.0739     -0.2720             NaN
+global 2000-2012     sleeve alone 0.0157 -0.0187     -0.4003          0.2020
+global  2013-now      frozen fund 0.1491  0.8320     -0.2598             NaN
+global  2013-now fund with change 0.1534  0.8476     -0.2439             NaN
+global  2013-now     sleeve alone 0.0480  0.4106     -0.2566          0.2525
+
+                                           check   value  old_names_found
+AI replica vs engine AI unit (daily correlation)  0.9644              199
+                                filled trades au  0.0019             2056
+                                filled trades be  0.0013              350
+                                filled trades ca  0.0039             3370
+                                filled trades ch -0.0017             1317
+                                filled trades de  0.0025             1173
+                                filled trades dk -0.0027              620
+                                filled trades es  0.0040              780
+                                filled trades fi  0.0033              485
+                                filled trades fr  0.0003             2101
+                                filled trades gb  0.0004             3563
+                                filled trades hk  0.0089             1677
+                                filled trades it -0.0025              825
+                                filled trades jp -0.0018            10325
+                                filled trades kr  0.0091             4491
+                                filled trades nl  0.0019              896
+                                filled trades no  0.0002              557
+                                filled trades se  0.0007             1704
+                                filled trades sg -0.0031              415
+
+global: REJECTED
+[  1514s]   local fear gauge kr: on 23% of days
+[  1514s]   local fear gauge hk: on 16% of days
+[  1515s]   local fear gauge de: on 20% of days
+[  1515s]   local fear gauge gb: on 21% of days
+[  1516s]   local fear gauge jp: on 26% of days
+[  1516s]   local fear gauge sg: on 0% of days
+[  1516s]   local fear gauge nl: on 15% of days
+[  1516s]   local fear gauge no: on 0% of days
+[  1517s]   local fear gauge au: on 19% of days
+[  1517s]   local fear gauge dk: on 9% of days
+[  1518s]   local fear gauge es: on 20% of days
+[  1518s]   local fear gauge fr: on 21% of days
+[  1519s]   local fear gauge se: on 21% of days
+[  1519s]   local fear gauge it: on 16% of days
+[  1519s]   local fear gauge fi: on 1% of days
+[  1519s]   local fear gauge ch: on 21% of days
+[  1520s]   local fear gauge ca: on 20% of days
+[  1520s]   local fear gauge be: on 0% of days
+       trial    period  instruments  signals  fill_rate  filled  sleeve_trades  sleeve_trades_per_year  avg_trade  win_rate  control_avg  edge_vs_control  sleeve_avg_trade  sleeve_win
+global_local 2000-2012         1159    15238     0.3804    5796           2022                155.6122     0.0005    0.6035      -0.0023           0.0028            0.0004      0.6009
+global_local  2013-now         2544    51681     0.3628   18750           4672                335.3209     0.0013    0.6110      -0.0024           0.0037            0.0036      0.6169
+
+       trial    period           series    ret  sharpe  worst_drop  corr_with_fund
+global_local 2000-2012      frozen fund 0.2609  1.2359     -0.2198             NaN
+global_local 2000-2012 fund with change 0.2308  1.0752     -0.2383             NaN
+global_local 2000-2012     sleeve alone 0.0172 -0.0094     -0.2977          0.1800
+global_local  2013-now      frozen fund 0.1491  0.8320     -0.2598             NaN
+global_local  2013-now fund with change 0.1708  0.8393     -0.3334             NaN
+global_local  2013-now     sleeve alone 0.0685  0.5008     -0.3452          0.2851
+
+global_local: REJECTED
+[  1619s] asia: 292 trigger days, 7,294 trades
+        trial    period  instruments  signals  fill_rate  filled  sleeve_trades  sleeve_trades_per_year  avg_trade  win_rate  control_avg  edge_vs_control  sleeve_avg_trade  sleeve_win
+asia_after_us 2000-2012          568     3414        1.0    3414           3414                262.7399     0.0035    0.5264      -0.0047           0.0082            0.0035      0.5264
+asia_after_us  2013-now          934     3880        1.0    3880           3880                278.4771     0.0076    0.5920      -0.0048           0.0124            0.0076      0.5920
+
+        trial    period           series    ret  sharpe  worst_drop  corr_with_fund
+asia_after_us 2000-2012      frozen fund 0.2609  1.2359     -0.2198             NaN
+asia_after_us 2000-2012 fund with change 0.2865  1.3340     -0.2267             NaN
+asia_after_us 2000-2012     sleeve alone 0.0616  0.6769     -0.0978         -0.0247
+asia_after_us  2013-now      frozen fund 0.1491  0.8320     -0.2598             NaN
+asia_after_us  2013-now fund with change 0.1777  0.9672     -0.2752             NaN
+asia_after_us  2013-now     sleeve alone 0.0694  1.0089     -0.0363          0.0640
+
+region  count   mean
+    au   1598 0.0047
+    hk   1245 0.0043
+    jp   2263 0.0040
+    kr   1742 0.0110
+    sg    446 0.0005
+
+asia_after_us: REJECTED
