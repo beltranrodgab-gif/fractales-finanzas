@@ -43,13 +43,31 @@ def market(fake=False):
 
 
 # ------------------------------------------------------------------------------------------------ prices (Tiingo)
+FETCH_FAILED = []          # tickers that could not be fetched (not "no data"): a run with many is not a valid result
+
+
+def rate_limited(r):
+    """Tiingo's hourly / daily request allowance: HTTP 429, or a JSON 'detail' about the allocation."""
+    if r.status_code == 429:
+        return True
+    try:
+        js = r.json()
+    except ValueError:
+        return False
+    return isinstance(js, dict) and any(w in str(js.get("detail", "")).lower() for w in ("allocation", "rate limit", "too many"))
+
+
 def tiingo(t, start="1998-01-01"):
+    """Daily prices; None only when Tiingo has no data. Waits out request limits (up to ~3 hours) instead of skipping."""
     h = {"Content-Type": "application/json"}
     if os.environ.get("TIINGO_API_KEY"):
         h["Authorization"] = f"Token {os.environ['TIINGO_API_KEY']}"
-    for k in range(4):
+    errors = 0
+    for _ in range(40):
         try:
             r = requests.get(f"https://api.tiingo.com/tiingo/daily/{t.lower()}/prices", params={"startDate": start}, headers=h, timeout=60)
+            if rate_limited(r):
+                time.sleep(300); continue
             if r.status_code == 200:
                 js = r.json()
                 if not js:
@@ -58,11 +76,13 @@ def tiingo(t, start="1998-01-01"):
                 return df
             if r.status_code in (404, 400):
                 return None
-            if r.status_code == 429:
-                time.sleep(60 * (k + 1)); continue
         except (requests.RequestException, ValueError):
             pass
-        time.sleep(5 * (k + 1))
+        errors += 1
+        if errors >= 6:
+            break
+        time.sleep(5 * errors)
+    FETCH_FAILED.append(t)
     return None
 
 
@@ -126,6 +146,8 @@ def stage_signals(fake=False, limit=None):
         sig += s; info.append(i)
         if k % 250 == 0:
             log(f"signals: {k:,}/{len(tickers):,} tickers, {len(sig):,} A signals, {miss} without data")
+    if len(FETCH_FAILED) > 0.01 * len(tickers):
+        raise SystemExit(f"{len(FETCH_FAILED)} tickers could not be fetched (network / limits) — not a valid result")
     S = pd.DataFrame(sig); I = pd.DataFrame(info)
     vix_y = ns["VIX_Y"]; spy = ns["SPY"]
     hi = (vix_y > 20).astype(int); age = hi.groupby((hi == 0).cumsum()).cumsum()

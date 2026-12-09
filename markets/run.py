@@ -34,6 +34,7 @@ H = pd.read_csv("history/daily.csv", parse_dates=["date"], index_col="date")
 DATES, FUND, RF = H.index, H.ret, H.rf
 STOCK_PERIODS = [("2000-2012", "2000-01-01", "2012-12-31"), ("2013-now", "2013-01-01", "2100-01-01")]
 CRYPTO_PERIODS = [("2014-2020", "2014-01-01", "2020-12-31"), ("2021-now", "2021-01-01", "2100-01-01")]
+CRYPTO4H_PERIODS = [("2017-2020", "2017-01-01", "2020-12-31"), ("2021-now", "2021-01-01", "2100-01-01")]
 N_CTRL = 20
 
 
@@ -53,13 +54,13 @@ def hurst100(c):
     return (0.5 * np.log(lp.diff(10).rolling(100).var() / (10 * lr.rolling(100).var())) / np.log(10) + 0.5).clip(0, 1)
 
 
-def run_sim(tag, t, df, mask, cost, side, size=None, group=None):
+def run_sim(tag, t, df, mask, cost, side, size=None, group=None, entry=0.5):
     """Frozen simulator on one instrument; adds size multiplier (vol scaling) and group (country) to each trade."""
     a = atr10(df.High, df.Low, df.Close); r2 = rsi(df.Close)
     cost = np.broadcast_to(np.asarray(cost, float), (len(df),)) if np.ndim(cost) == 0 else np.asarray(cost, float)
     ex = 65 if side == 1 else 35
     rows = simulate(tag, t, df.index, df.Open.values, df.High.values, df.Low.values, df.Close.values, a.values, r2.values,
-                    np.asarray(mask, bool), cost, side, False, ex)
+                    np.asarray(mask, bool), cost, side, False, ex, entry=entry)
     pos = {d: i for i, d in enumerate(df.index)}
     out = []
     for r in rows:
@@ -175,19 +176,24 @@ STABLE = set("usdt usdc dai busd tusd usdp pax gusd husd fdusd pyusd usdd frax l
 
 
 def tget(url, params):
-    for k in range(5):
+    from fundamentals.experiment import rate_limited
+    errors = 0
+    for _ in range(40):
         try:
             r = TIINGO.get(url, params=params, timeout=60)
+            if rate_limited(r):
+                log("  Tiingo request limit reached — waiting 5 minutes"); time.sleep(300); continue
             if r.status_code == 200:
                 return r.json()
-            if r.status_code == 429:
-                time.sleep(60 * (k + 1)); continue
             if r.status_code in (400, 404):
                 return None
         except (requests.RequestException, ValueError):
             pass
-        time.sleep(3 * (k + 1))
-    return None
+        errors += 1
+        if errors >= 6:
+            break
+        time.sleep(3 * errors)
+    raise SystemExit(f"Tiingo fetch failed for {params} — not a valid result")
 
 
 def crypto_bars(t):
@@ -273,6 +279,108 @@ def stage_crypto():
     log(f"crypto: {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
     yrs = S[S.filled].groupby(S.signal.dt.year).ret.agg(["count", "mean"]).reset_index().rename(columns={"signal": "year"})
     return report("crypto", S, ctrl, unit, new, CRYPTO_PERIODS, taken, extra=yrs)
+
+
+# ====================================================================================================== 96–97 CRYPTO 4-HOUR
+def vol_target(unit, target=0.08, cap=1.5):
+    """Risk control for the crypto sleeves: scale the sleeve each day by target ÷ its own trailing 60-day realized
+    volatility (known the day before), capped at 1.5×. Cuts exposure automatically when crypto gets wild."""
+    rv = unit.rolling(60, min_periods=20).std().shift(1) * np.sqrt(252)
+    return unit * (target / rv).clip(upper=cap).fillna(0.0)
+
+
+def crypto_4h(t):
+    f = f"{CACHE}/crypto4h_{t}.pkl"
+    if os.path.exists(f):
+        return pd.read_pickle(f)
+    rows, start = [], "2016-01-01"
+    while True:
+        js = tget("https://api.tiingo.com/tiingo/crypto/prices", dict(tickers=t, startDate=start, resampleFreq="4hour"))
+        if not js or not js[0].get("priceData"):
+            break
+        p = js[0]["priceData"]; rows += p
+        if len(p) < 4990:
+            break
+        start = (pd.Timestamp(p[-1]["date"]).tz_localize(None) + pd.Timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%S")
+    df = pd.DataFrame(rows)
+    if len(df):
+        df.index = pd.to_datetime(df.date).dt.tz_localize(None)
+        df = df[~df.index.duplicated()].rename(columns=dict(open="Open", high="High", low="Low", close="Close"))
+        df = df[["Open", "High", "Low", "Close", "volumeNotional"]].astype(float)
+        df = df[(df.Close > 0) & (df.Open > 0) & (df.Low > 0) & (df.High >= df.Low)]
+        df["High"] = df[["High", "Open", "Close"]].max(axis=1); df["Low"] = df[["Low", "Open", "Close"]].min(axis=1)
+    pd.to_pickle(df, f)
+    return df
+
+
+def top10_daily():
+    """Each UTC day: the 10 coins with the highest 30-day average $ volume among coins with ≥ 365 days of history
+    (known at the end of the PREVIOUS day). Uses the daily bars of stage_crypto (all USD pairs, dead coins included)."""
+    bars = {}
+    for f in os.listdir(CACHE):
+        if f.startswith("crypto_") and f.endswith(".pkl"):
+            d = pd.read_pickle(f"{CACHE}/{f}")
+            if len(d) > 365:
+                bars[f[7:-4]] = clean_crypto(d)
+    vol = pd.DataFrame({t: d.volumeNotional.rolling(30, min_periods=20).mean().where(np.arange(len(d)) >= 365) for t, d in bars.items()})
+    return (vol.rank(axis=1, ascending=False) <= 10).shift(1).fillna(False)
+
+
+def eligible_4h(top, t, idx):
+    if t not in top:
+        return np.zeros(len(idx), bool)
+    return top[t].reindex(idx.normalize()).fillna(False).values.astype(bool)
+
+
+def stage_crypto4h():
+    top = top10_daily()
+    coins = sorted(top.columns[top.any()])
+    log(f"crypto 4h: {len(coins)} coins were ever in the daily top 10")
+    with ThreadPoolExecutor(4) as ex:
+        B = dict(zip(coins, ex.map(crypto_4h, coins)))
+    B = {t: d for t, d in B.items() if len(d) > 400}
+    btc = B["btcusd"]
+    # ---- 96: coin vs Bitcoin (long coin, short the same $ of BTC), the A rule on the ratio
+    sig96, ctrl96 = [], []
+    for t, d in B.items():
+        if t == "btcusd":
+            continue
+        j = d.index.intersection(btc.index)
+        if len(j) < 400:
+            continue
+        o = d.Open[j] / btc.Open[j]; c = d.Close[j] / btc.Close[j]
+        R = pd.DataFrame({"Open": o, "Close": c})
+        R["High"] = R[["Open", "Close"]].max(axis=1); R["Low"] = R[["Open", "Close"]].min(axis=1)
+        el = eligible_4h(top, t, j)
+        trend = (R.Close > R.Close.rolling(200).mean()).values
+        r2 = rsi(R.Close).values
+        sd = R.Close.pct_change().rolling(180).std().values * np.sqrt(6)       # daily σ of the ratio
+        sz = np.nan_to_num(np.minimum(1.0, 0.015 / sd), nan=0.0)
+        mask = el & trend & (r2 < 10)
+        rows = run_sim("crypto hedged 4h", t, R, mask, 0.0020, 1, size=sz, group=t, entry="open")
+        sig96 += rows; ctrl96 += control(R, [r for r in rows if r["filled"]], el & trend, 1, zlib.crc32(t.encode()))
+    S96 = pd.DataFrame(sig96)
+    p96, o96, tk96 = sleeve(S96, 10, 0.10)
+    u96 = vol_target(p96 - o96 * RF)
+    res96 = report("crypto_hedged", S96, ctrl96, u96, FUND + 0.5 * u96, CRYPTO4H_PERIODS, tk96)
+    # ---- 97: buy the top 10 after a Bitcoin liquidation flush
+    rb = btc.Close.pct_change(); sd = rb.rolling(180, min_periods=90).std().shift(1)
+    rng_ = (btc.High - btc.Low).replace(0, np.nan)
+    flush = (rb < -3 * sd) & (btc.Close >= btc.Low + 0.4 * rng_)
+    log(f"crypto 4h: {int(flush.sum())} Bitcoin flush bars")
+    sig97, ctrl97 = [], []
+    for t, d in B.items():
+        el = eligible_4h(top, t, d.index)
+        fl = flush.reindex(d.index).fillna(False).values.astype(bool)
+        sd_c = d.Close.pct_change().rolling(180).std().values * np.sqrt(6)
+        sz = np.nan_to_num(np.minimum(1.0, 0.02 / sd_c), nan=0.0)
+        rows = run_sim("crypto flush 4h", t, d, el & fl, 0.0010, 1, size=sz, group=t, entry="open")
+        sig97 += rows; ctrl97 += control(d, [r for r in rows if r["filled"]], el, 1, zlib.crc32(t.encode()) + 7)
+    S97 = pd.DataFrame(sig97)
+    p97, o97, tk97 = sleeve(S97, 10, 0.10)
+    u97 = vol_target(p97 - o97 * RF)
+    res97 = report("crypto_flush", S97, ctrl97, u97, FUND + 0.5 * u97, CRYPTO4H_PERIODS, tk97)
+    return res96, res97
 
 
 # ====================================================================================================== Yahoo helpers
@@ -400,7 +508,104 @@ def stage_global():
     for r in by.itertuples():
         extra.append(dict(check=f"filled trades {r.group}", value=r.mean, old_names_found=r.count))
     log(f"global: {len(B):,} stocks with data, {len(S):,} signals, {S.filled.mean():.1%} filled, {len(taken):,} sleeve trades")
-    return report("global", S, ctrl, unit, new, STOCK_PERIODS, taken, extra=pd.DataFrame(extra))
+    res92 = report("global", S, ctrl, unit, new, STOCK_PERIODS, taken, extra=pd.DataFrame(extra))
+    res98 = global_local(B, U, FX)
+    res99 = asia_after_us(B, U, FX)
+    return res92, res98, res99
+
+
+# per-side cost (commission + spread, plus each market's transaction taxes split over buy and sell)
+TAX = {"gb": 0.0025, "hk": 0.0010, "fr": 0.0015, "it": 0.0005, "kr": 0.0009}
+
+
+def local_cost(region, dv_usd):
+    return np.where(dv_usd >= 20e6, 0.0010, 0.0020) + TAX.get(region, 0.0)
+
+
+def usd_frame(B, U, FX):
+    cur = U.set_index("ticker").currency.to_dict(); reg = U.set_index("ticker").region.to_dict()
+    out = {}
+    for t, d in B.items():
+        fx = FX.get(cur.get(t)); usd = 1.0 if fx is None else fx.reindex(d.index, method="ffill")
+        out[t] = (reg.get(t), (d.Close * d.Volume * usd).rolling(20).mean(), d.Close * usd)
+    return out
+
+
+def global_local(B, U, FX):
+    """Row 98: row 92 with each market's OWN fear gauge and real local costs."""
+    info = usd_frame(B, U, FX)
+    rets = {}
+    for t, d in B.items():
+        r_, dv, px = info[t]
+        rets.setdefault(r_, {})[t] = d.Close.pct_change().where((dv > 5e6) & (px > 2))
+    gate = {}
+    for r_, dct in rets.items():
+        M = pd.DataFrame(dct); ew = M.mean(axis=1).where(M.notna().sum(axis=1) >= 20)
+        rv = ew.rolling(20).std()
+        gate[r_] = (rv > rv.rolling(252, min_periods=126).quantile(0.75)).shift(1).fillna(False)
+        log(f"  local fear gauge {r_}: on {gate[r_].loc['2000':].mean():.0%} of days")
+    sig, ctrl = [], []
+    for t, d in B.items():
+        r_, dv, px = info[t]
+        c = d.Close; trend = c > c.rolling(200).mean(); r2 = rsi(c)
+        liquid = (dv > 5e6) & (px > 2)
+        g = gate.get(r_, pd.Series(dtype=bool)).reindex(d.index).fillna(False)
+        mask = (trend & liquid & g & (r2 < 15)).values
+        rows = run_sim("global local", t, d, mask, local_cost(r_, dv.values), 1, group=r_)
+        sig += rows; ctrl += control(d, [r for r in rows if r["filled"]], (trend & liquid).values, 1, zlib.crc32(t.encode()) + 3)
+    S = pd.DataFrame(sig)
+    pnl, occ, taken = sleeve(S[S.signal >= "1999-06-01"], 20, 0.05, group_cap=4)
+    unit = pnl - occ * RF
+    return report("global_local", S, ctrl, unit, FUND - H.c_AI + H.w_AI * unit, STOCK_PERIODS, taken)
+
+
+ASIA = ("jp", "au", "hk", "sg", "kr")
+
+
+def asia_after_us(B, U, FX):
+    """Row 99: Asian stocks the morning after a big US fall — buy the open, sell the same day's close."""
+    import yfinance as yf
+    with quiet():
+        spy = yf.download("SPY", start="1998-01-01", auto_adjust=True, progress=False)["Close"].squeeze()
+    spy.index = pd.to_datetime(spy.index).tz_localize(None)
+    us_r = spy.pct_change()
+    info = usd_frame(B, U, FX)
+    trades, ctrl = [], []
+    rng = np.random.default_rng(99)
+    for t, d in B.items():
+        r_, dv, px = info[t]
+        if r_ not in ASIA:
+            continue
+        # last US session strictly before each local day
+        k = np.searchsorted(us_r.index.values, d.index.values, side="left") - 1
+        prev_us = pd.Series(np.where(k >= 0, us_r.values[np.clip(k, 0, None)], np.nan), index=d.index)
+        c, o = d.Close, d.Open
+        up = (c > c.rolling(200).mean()).shift(1).fillna(False)
+        liquid = ((dv > 5e6) & (px > 2)).shift(1).fillna(False)
+        gap = o / c.shift(1) - 1
+        trig = (prev_us <= -0.02) & up & liquid & (gap <= -0.01)
+        cost = pd.Series(local_cost(r_, dv.shift(1).fillna(0).values), index=d.index)
+        oc = c / o - 1
+        calm_ok = np.flatnonzero((up & liquid & (prev_us > -0.02)).values)
+        for day in d.index[trig.values]:
+            r = float(oc[day] - 2 * cost[day])
+            trades.append(dict(ticker=t, region=r_, signal=day, gap=float(gap[day]), ret=r, filled=True, cost=float(cost[day])))
+            if len(calm_ok):
+                pick = calm_ok[rng.integers(len(calm_ok), size=N_CTRL)]
+                ctrl.append(dict(ticker=t, signal=day, ctrl=float(np.mean(oc.values[pick] - 2 * cost[day]))))
+    S = pd.DataFrame(trades)
+    # each trigger day per market: the 10 biggest gaps down; the day's book splits 100% equally across all picks
+    S = S.sort_values("gap").groupby(["signal", "region"]).head(10).sort_values("signal")
+    n = S.groupby("signal").ticker.transform("count")
+    S["w"] = 1.0 / n
+    pnl = np.zeros(len(DATES)); occ = np.zeros(len(DATES))
+    idx = np.searchsorted(DATES.values, S.signal.values.astype("datetime64[ns]")); keep = idx < len(DATES)
+    np.add.at(pnl, idx[keep], (S.w * S.ret).values[keep]); np.add.at(occ, idx[keep], S.w.values[keep])
+    unit = pd.Series(pnl, index=DATES) - pd.Series(occ, index=DATES).clip(upper=1) * RF
+    S["rsi"] = np.nan; S["hold"] = 1
+    log(f"asia: {S.signal.nunique()} trigger days, {len(S):,} trades")
+    det = S.groupby("region").ret.agg(["count", "mean"]).reset_index()
+    return report("asia_after_us", S, ctrl, unit, FUND + 0.5 * unit, STOCK_PERIODS, S, extra=det)
 
 
 # ====================================================================================================== 93 SMALL US
@@ -425,7 +630,7 @@ def stage_small():
         rows = run_sim("small", t, d, mask, 0.0025, 1, group=None)
         return rows, control(d, [r for r in rows if r["filled"]], (band & trend).values, 1, zlib.crc32(t.encode()))
     sig, ctrl, miss = [], [], 0
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for k, res in enumerate(ex.map(one, tickers)):
             if res is None:
                 miss += 1
@@ -433,6 +638,10 @@ def stage_small():
                 sig += res[0]; ctrl += res[1]
             if k % 1000 == 0:
                 log(f"small: {k:,}/{len(tickers):,}, {len(sig):,} signals, {miss} without data")
+    from fundamentals.experiment import FETCH_FAILED
+    log(f"small: {len(FETCH_FAILED)} tickers could not be fetched")
+    if len(FETCH_FAILED) > 0.01 * len(tickers):
+        raise SystemExit("too many fetch failures — not a valid result")
     S = pd.DataFrame(sig)
     pnl, occ, taken = sleeve(S, 20, 0.05)
     unit = pnl - occ * RF
@@ -488,4 +697,5 @@ def stage_futures():
 
 
 if __name__ == "__main__":
-    {"crypto": stage_crypto, "global": stage_global, "small": stage_small, "futures": stage_futures}[sys.argv[1]]()
+    {"crypto": stage_crypto, "crypto4h": stage_crypto4h, "global": stage_global, "small": stage_small,
+     "futures": stage_futures}[sys.argv[1]]()
