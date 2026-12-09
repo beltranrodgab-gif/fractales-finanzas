@@ -460,10 +460,18 @@ def fx_usd(currencies):
             cu, div = "GBP", 100.0
         if cu == "USD":
             out[c] = None; continue
+        if not re.fullmatch(r"[A-Z]{3}", cu):
+            log(f"  FX: unknown currency {c!r} — its stocks are skipped"); out[c] = "skip"; continue
         with quiet():
-            s = yf.download(f"{cu}USD=X", start="1998-01-01", progress=False, auto_adjust=False)["Close"].squeeze()
+            raw = yf.download(f"{cu}USD=X", start="1998-01-01", progress=False, auto_adjust=False)
+        s = raw["Close"] if "Close" in raw else pd.DataFrame()
+        if isinstance(s, pd.DataFrame):
+            s = s.iloc[:, 0] if s.shape[1] else pd.Series(dtype=float)
+        s = s.dropna()
+        if len(s) < 250:
+            log(f"  FX: no history for {cu} — its stocks are skipped"); out[c] = "skip"; continue
         s.index = pd.to_datetime(s.index).tz_localize(None)
-        out[c] = s / div if len(s) else None
+        out[c] = s / div
     return out
 
 
@@ -478,6 +486,7 @@ def stage_global():
     FX = fx_usd(sorted(U.currency.dropna().unique()))
     cur = U.set_index("ticker").currency.to_dict(); reg = U.set_index("ticker").region.to_dict(); in_ai = U.set_index("ticker").in_ai.to_dict()
     sig, ctrl, old_sig = [], [], []
+    B = {t: d for t, d in B.items() if isinstance(cur.get(t), str) and not isinstance(FX.get(cur.get(t)), str)}
     for t, d in B.items():
         c = d.Close
         fx = FX.get(cur.get(t))
