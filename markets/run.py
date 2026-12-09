@@ -293,15 +293,14 @@ def crypto_4h(t):
     f = f"{CACHE}/crypto4h_{t}.pkl"
     if os.path.exists(f):
         return pd.read_pickle(f)
-    rows, start = [], "2016-01-01"
-    while True:
-        js = tget("https://api.tiingo.com/tiingo/crypto/prices", dict(tickers=t, startDate=start, resampleFreq="4hour"))
-        if not js or not js[0].get("priceData"):
-            break
-        p = js[0]["priceData"]; rows += p
-        if len(p) < 4990:
-            break
-        start = (pd.Timestamp(p[-1]["date"]).tz_localize(None) + pd.Timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%S")
+    # Tiingo's intraday crypto bars: a request needs an explicit end date (open-ended ones come back cut short) and
+    # at most ~5,000 rows → one calendar year per request; years before a coin's (or Tiingo's, ~2018) data are empty
+    rows = []
+    for y in range(2016, pd.Timestamp.today().year + 1):
+        js = tget("https://api.tiingo.com/tiingo/crypto/prices",
+                  dict(tickers=t, startDate=f"{y}-01-01", endDate=f"{y}-12-31", resampleFreq="4hour"))
+        if js and js[0].get("priceData"):
+            rows += js[0]["priceData"]
     df = pd.DataFrame(rows)
     if len(df):
         df.index = pd.to_datetime(df.date).dt.tz_localize(None)
