@@ -1,199 +1,199 @@
 market,index,members_median,from_year,corr_with_market_last_year,flagged
-Argentina,sector:Technology,3.0,2019.0,,
-Argentina,sector:Financial Services,6.0,2017.0,,
+Argentina,sector:Technology,3.0,2020.0,,
+Argentina,sector:Financial Services,5.0,2017.0,,
 Argentina,sector:Healthcare,1.0,2020.0,,
 Argentina,sector:Consumer Cyclical,3.0,2020.0,,
-Argentina,sector:Industrials,8.0,2007.0,,
+Argentina,sector:Industrials,7.0,2007.0,,
 Argentina,sector:Communication Services,2.0,2020.0,,
 Argentina,sector:Consumer Defensive,4.0,2017.0,,
-Argentina,sector:Energy,4.0,2020.0,,
+Argentina,sector:Energy,3.0,2020.0,,
 Argentina,sector:Basic Materials,5.0,2020.0,,
 Argentina,sector:Utilities,5.0,2016.0,,
-Australia,sector:Technology,11.0,2000.0,0.5374914498900341,False
-Australia,sector:Financial Services,28.0,1999.0,0.7858170824412347,False
-Australia,sector:Healthcare,20.0,1999.0,0.5946642215963783,False
-Australia,sector:Consumer Cyclical,27.0,1999.0,0.6338873845875435,False
-Australia,sector:Industrials,26.0,2000.0,0.721157725730186,False
-Australia,sector:Communication Services,14.0,1999.0,0.5215869475555746,False
-Australia,sector:Consumer Defensive,16.0,1999.0,0.4520981249004653,False
-Australia,sector:Energy,28.0,1999.0,0.29449024572699234,True
-Australia,sector:Basic Materials,30.0,1999.0,0.7157494735170253,False
-Australia,sector:Real Estate,23.0,1999.0,0.6146720241310808,False
-Australia,sector:Utilities,8.0,2007.0,0.24934493812509173,True
-Brazil,sector:Technology,19.0,2020.0,-0.2589103691452245,True
-Brazil,sector:Financial Services,2.0,2018.0,0.08586440219445242,True
-Brazil,sector:Healthcare,22.0,2020.0,-0.2788598378398524,True
-Brazil,sector:Consumer Cyclical,24.0,2020.0,-0.24058737504103192,True
-Brazil,sector:Industrials,4.0,2018.0,-0.07962897594263309,True
-Brazil,sector:Communication Services,3.0,2018.0,0.24116343743380264,True
-Brazil,sector:Consumer Defensive,9.0,2008.0,0.3593464517740891,False
-Brazil,sector:Energy,6.0,2016.0,0.17335248928912453,True
-Brazil,sector:Basic Materials,16.0,2000.0,0.5628563526535069,False
-Brazil,sector:Real Estate,10.0,2014.0,0.5820501143165754,False
-Brazil,sector:Utilities,16.0,2001.0,0.9313236737318198,False
-Canada,sector:Financial Services,15.0,1995.0,0.6863440866273149,False
-Canada,sector:Healthcare,5.0,2014.0,0.4312388381060586,False
-Canada,sector:Consumer Cyclical,11.0,2000.0,0.6586852128271541,False
-Canada,sector:Industrials,23.0,1996.0,0.7126877026916234,False
-Canada,sector:Communication Services,20.0,1999.0,0.4429016492445472,False
-Canada,sector:Consumer Defensive,21.0,1996.0,0.26046524920561176,True
-Canada,sector:Energy,23.0,1996.0,0.21427797175784738,True
-Canada,sector:Basic Materials,36.0,1996.0,0.8147215962503503,False
-Canada,sector:Real Estate,24.0,2002.0,0.4876013413651104,False
-Canada,sector:Utilities,18.0,2001.0,0.2496216641449353,True
-Denmark,sector:Technology,6.0,2017.0,0.40368152735115176,False
-Denmark,sector:Financial Services,18.0,2001.0,0.5150109788353238,False
-Denmark,sector:Healthcare,10.0,2005.0,0.5743842615425644,False
+Australia,sector:Technology,11.0,2000.0,0.5374914463616701,False
+Australia,sector:Financial Services,28.0,1999.0,0.785817057954125,False
+Australia,sector:Healthcare,20.0,1999.0,0.5946642223754178,False
+Australia,sector:Consumer Cyclical,27.0,1999.0,0.6338873849506461,False
+Australia,sector:Industrials,26.0,2000.0,0.7211577263795834,False
+Australia,sector:Communication Services,14.0,1999.0,0.5299413518669931,False
+Australia,sector:Consumer Defensive,16.0,1999.0,0.45212412079205294,False
+Australia,sector:Energy,28.0,1999.0,0.29449023568897864,True
+Australia,sector:Basic Materials,30.0,1999.0,0.7157494745023031,False
+Australia,sector:Real Estate,23.0,1999.0,0.6146720033451991,False
+Australia,sector:Utilities,8.0,2007.0,0.24934493635546176,True
+Brazil,sector:Technology,4.0,2020.0,-0.321256054583066,True
+Brazil,sector:Financial Services,2.0,2018.0,0.3426727541347406,False
+Brazil,sector:Healthcare,18.0,2020.0,-0.27782003789183446,True
+Brazil,sector:Consumer Cyclical,9.0,2020.0,-0.22054151496320468,True
+Brazil,sector:Industrials,4.0,2018.0,-0.0566170163896291,True
+Brazil,sector:Communication Services,3.0,2018.0,0.32166113095763643,False
+Brazil,sector:Consumer Defensive,9.0,2008.0,0.3773965741135899,False
+Brazil,sector:Energy,6.0,2016.0,0.1949451462515563,True
+Brazil,sector:Basic Materials,16.0,2000.0,0.639738481231452,False
+Brazil,sector:Real Estate,10.0,2014.0,0.6084252338581806,False
+Brazil,sector:Utilities,16.0,2001.0,0.9311755742714833,False
+Canada,sector:Financial Services,15.0,1995.0,0.6870886027711351,False
+Canada,sector:Healthcare,5.0,2014.0,0.4355357288044752,False
+Canada,sector:Consumer Cyclical,11.0,2000.0,0.6295950234551766,False
+Canada,sector:Industrials,23.0,1996.0,0.7056350629731323,False
+Canada,sector:Communication Services,20.0,1999.0,0.33651595057771944,False
+Canada,sector:Consumer Defensive,21.0,1996.0,0.26365974289509186,True
+Canada,sector:Energy,23.0,1996.0,0.21433815302034812,True
+Canada,sector:Basic Materials,36.0,1996.0,0.8147215939124697,False
+Canada,sector:Real Estate,24.0,2002.0,0.4877457660762802,False
+Canada,sector:Utilities,18.0,2001.0,0.24333663669033428,True
+Denmark,sector:Technology,6.0,2017.0,0.404162818923769,False
+Denmark,sector:Financial Services,15.0,2001.0,0.5134355838576216,False
+Denmark,sector:Healthcare,9.0,2005.0,0.5744062008759764,False
 Denmark,sector:Consumer Cyclical,4.0,2021.0,0.29869626867285654,True
-Denmark,sector:Industrials,21.0,2000.0,0.669688328989114,False
+Denmark,sector:Industrials,17.0,2000.0,0.6692463378866621,False
 Denmark,sector:Communication Services,4.0,,,
-Denmark,sector:Consumer Defensive,6.0,2021.0,0.387998864824027,False
-Denmark,sector:Real Estate,5.0,2014.0,0.2630390587597679,True
-France,sector:Technology,37.0,2000.0,0.5532159727012446,False
-France,sector:Financial Services,28.0,2000.0,0.6188001000601389,False
-France,sector:Healthcare,30.0,2000.0,0.4791347860040738,False
-France,sector:Consumer Cyclical,38.0,2000.0,0.7726702490996996,False
-France,sector:Industrials,42.0,2000.0,0.8255293030312459,False
-France,sector:Communication Services,29.0,2000.0,0.38729429064495036,False
-France,sector:Consumer Defensive,19.0,2000.0,0.4192663967700477,False
-France,sector:Energy,7.0,2014.0,-0.14668384123026365,True
-France,sector:Basic Materials,13.0,2000.0,0.47739631903026747,False
-France,sector:Real Estate,19.0,2000.0,0.45266331552738515,False
-France,sector:Utilities,3.0,2021.0,0.13900253359843687,True
-Germany,sector:Technology,21.0,2000.0,0.4569099816415232,False
-Germany,sector:Financial Services,20.0,2000.0,0.6657745789620506,False
-Germany,sector:Healthcare,27.0,2000.0,0.22506751676513073,True
-Germany,sector:Consumer Cyclical,16.0,2005.0,0.6254563695666154,False
-Germany,sector:Industrials,16.0,2000.0,0.736978950504387,False
-Germany,sector:Communication Services,12.0,2004.0,0.3189220843171277,False
-Germany,sector:Consumer Defensive,26.0,2000.0,0.09818212509982246,True
-Germany,sector:Energy,20.0,2003.0,-0.4028300162069068,True
-Germany,sector:Basic Materials,24.0,2002.0,0.6203596284015404,False
+Denmark,sector:Consumer Defensive,5.0,2021.0,0.387998864824027,False
+Denmark,sector:Real Estate,5.0,2014.0,0.2630390269552958,True
+France,sector:Technology,37.0,2000.0,0.5486036623914057,False
+France,sector:Financial Services,28.0,2000.0,0.6148869484033319,False
+France,sector:Healthcare,30.0,2000.0,0.483637747834175,False
+France,sector:Consumer Cyclical,38.0,2000.0,0.7732027529838716,False
+France,sector:Industrials,41.0,2000.0,0.8296813238764025,False
+France,sector:Communication Services,29.0,2000.0,0.38691701292987957,False
+France,sector:Consumer Defensive,19.0,2000.0,0.4208146211434023,False
+France,sector:Energy,7.0,2014.0,-0.1518374428308883,True
+France,sector:Basic Materials,13.0,2000.0,0.4766583378455396,False
+France,sector:Real Estate,19.0,2000.0,0.4541867868582805,False
+France,sector:Utilities,3.0,2021.0,0.14086799652326154,True
+Germany,sector:Technology,21.0,2000.0,0.49371804014672444,False
+Germany,sector:Financial Services,19.0,2000.0,0.6734425463613439,False
+Germany,sector:Healthcare,27.0,2000.0,0.2209180307513374,True
+Germany,sector:Consumer Cyclical,16.0,2005.0,0.6148481309292133,False
+Germany,sector:Industrials,16.0,2000.0,0.7223248698387473,False
+Germany,sector:Communication Services,12.0,2004.0,0.21386158820772522,True
+Germany,sector:Consumer Defensive,26.0,2000.0,0.09600751667957504,True
+Germany,sector:Energy,20.0,2003.0,-0.4070806696423837,True
+Germany,sector:Basic Materials,24.0,2002.0,0.6241811208424631,False
 Germany,sector:Real Estate,3.0,,,
-Germany,sector:Utilities,12.0,2002.0,0.4255393686416716,False
-Hong Kong,sector:Technology,12.0,2005.0,0.5913192508193392,False
-Hong Kong,sector:Financial Services,30.0,2002.0,0.8245126734228041,False
-Hong Kong,sector:Healthcare,12.0,2007.0,0.6084224661213963,False
-Hong Kong,sector:Consumer Cyclical,22.0,2004.0,0.8261261975333613,False
-Hong Kong,sector:Industrials,41.0,2000.0,0.777001545314451,False
-Hong Kong,sector:Communication Services,23.0,2003.0,0.8266194131221102,False
-Hong Kong,sector:Consumer Defensive,16.0,2001.0,0.6698304325282501,False
-Hong Kong,sector:Energy,39.0,2000.0,0.2435387488554442,True
-Hong Kong,sector:Basic Materials,34.0,2002.0,0.6651364795200564,False
-Hong Kong,sector:Real Estate,37.0,2000.0,0.7502096753455557,False
-Hong Kong,sector:Utilities,32.0,2000.0,0.5774697414168593,False
-India,sector:Technology,25.0,2002.0,0.6163377562612387,False
-India,sector:Financial Services,24.0,2002.0,0.8657807164289979,False
-India,sector:Healthcare,25.0,2000.0,0.5162466433411855,False
-India,sector:Consumer Cyclical,27.0,2000.0,0.7903949970693566,False
-India,sector:Industrials,25.0,2002.0,0.6273248060286643,False
-India,sector:Communication Services,30.0,2002.0,0.6177281083400576,False
-India,sector:Consumer Defensive,31.0,2000.0,0.6849375377494002,False
-India,sector:Energy,29.0,1998.0,0.4564361525752375,False
-India,sector:Basic Materials,44.0,1999.0,0.6742828634999196,False
-India,sector:Real Estate,28.0,2004.0,0.6948670559812835,False
-Indonesia,sector:Technology,2.0,2019.0,0.8568001483041217,False
-Indonesia,sector:Financial Services,26.0,2003.0,0.8997847623032565,False
+Germany,sector:Utilities,12.0,2002.0,0.40412881192203487,False
+Hong Kong,sector:Technology,12.0,2005.0,0.5924588737465545,False
+Hong Kong,sector:Financial Services,30.0,2002.0,0.8245126634010116,False
+Hong Kong,sector:Healthcare,12.0,2007.0,0.6084224567385915,False
+Hong Kong,sector:Consumer Cyclical,22.0,2004.0,0.8261262085789628,False
+Hong Kong,sector:Industrials,41.0,2000.0,0.7770015378892655,False
+Hong Kong,sector:Communication Services,23.0,2003.0,0.8266111377046009,False
+Hong Kong,sector:Consumer Defensive,16.0,2001.0,0.6698304286436103,False
+Hong Kong,sector:Energy,39.0,2000.0,0.24353876285875262,True
+Hong Kong,sector:Basic Materials,33.0,2002.0,0.6651364864068787,False
+Hong Kong,sector:Real Estate,37.0,2000.0,0.7502096684954006,False
+Hong Kong,sector:Utilities,32.0,2000.0,0.5774697461540201,False
+India,sector:Technology,26.0,2002.0,0.6167778095332802,False
+India,sector:Financial Services,24.0,2002.0,0.8657807278829035,False
+India,sector:Healthcare,25.0,2000.0,0.5162466461736968,False
+India,sector:Consumer Cyclical,27.0,2000.0,0.7903949939090944,False
+India,sector:Industrials,25.0,2002.0,0.6273248005842677,False
+India,sector:Communication Services,30.0,2002.0,0.6177280941049504,False
+India,sector:Consumer Defensive,31.0,2000.0,0.6849375251614271,False
+India,sector:Energy,29.0,1998.0,0.4564361273786443,False
+India,sector:Basic Materials,44.0,1999.0,0.6742828675850994,False
+India,sector:Real Estate,28.0,2004.0,0.6948670528937216,False
+Indonesia,sector:Technology,2.0,2019.0,0.8568001458606994,False
+Indonesia,sector:Financial Services,26.0,2003.0,0.8997847604648034,False
 Indonesia,sector:Healthcare,8.0,2006.0,0.7589188493422838,False
-Indonesia,sector:Consumer Cyclical,18.0,2003.0,0.8791328087649266,False
-Indonesia,sector:Industrials,21.0,2006.0,0.9003256439881547,False
-Indonesia,sector:Communication Services,14.0,2007.0,0.8796192505037088,False
-Indonesia,sector:Consumer Defensive,24.0,2001.0,0.9080421251395859,False
-Indonesia,sector:Energy,18.0,2006.0,0.8821945945665733,False
-Indonesia,sector:Basic Materials,25.0,2001.0,0.9243117839170509,False
-Indonesia,sector:Real Estate,22.0,2003.0,0.8545744506689328,False
-Indonesia,sector:Utilities,3.0,2023.0,0.8441535750970197,False
-Israel,sector:Technology,34.0,2002.0,0.7597183926737241,False
-Israel,sector:Financial Services,32.0,2002.0,0.8705076202701275,False
-Israel,sector:Healthcare,26.0,2002.0,0.43778731441483804,False
-Israel,sector:Consumer Cyclical,29.0,2002.0,0.740777353836777,False
-Israel,sector:Industrials,32.0,2002.0,0.7796370711732046,False
-Israel,sector:Communication Services,7.0,2010.0,0.5212087916741636,False
-Israel,sector:Consumer Defensive,18.0,2002.0,0.675941742493044,False
-Israel,sector:Energy,14.0,2005.0,0.48089519587136154,False
-Israel,sector:Basic Materials,13.0,2007.0,0.6450030286916681,False
-Israel,sector:Real Estate,35.0,2002.0,0.7743011146481292,False
-Israel,sector:Utilities,8.0,2019.0,0.7365743965881104,False
-Italy,sector:Technology,10.0,2001.0,0.6318339411747992,False
-Italy,sector:Financial Services,19.0,1999.0,0.8350214755625899,False
-Italy,sector:Healthcare,5.0,2019.0,0.4427161377449358,False
-Italy,sector:Consumer Cyclical,21.0,2000.0,0.7019258140897805,False
-Italy,sector:Industrials,19.0,2000.0,0.7728307725754026,False
-Italy,sector:Communication Services,13.0,2000.0,0.48066905314661396,False
-Italy,sector:Consumer Defensive,5.0,2015.0,0.3502379835132859,False
-Italy,sector:Basic Materials,6.0,2020.0,0.5826393574193747,False
-Italy,sector:Real Estate,5.0,2017.0,0.36599483509791775,False
-Italy,sector:Utilities,11.0,2002.0,0.5285993536355613,False
-Japan,sector:Technology,50.0,2000.0,0.9228923723005503,False
-Japan,sector:Financial Services,42.0,2000.0,0.6111045720925068,False
-Japan,sector:Healthcare,54.0,2000.0,0.242075012735773,True
-Japan,sector:Consumer Cyclical,57.0,2000.0,0.5229322757195584,False
-Japan,sector:Industrials,56.0,2000.0,0.8242062481373534,False
-Japan,sector:Communication Services,45.0,2000.0,0.2812659645500488,True
-Japan,sector:Consumer Defensive,55.0,2000.0,0.012670681855894556,True
-Japan,sector:Energy,15.0,2001.0,0.36149342405757257,False
-Japan,sector:Basic Materials,60.0,2000.0,0.8253825229058978,False
-Japan,sector:Real Estate,48.0,2001.0,0.2670354857927349,True
-Japan,sector:Utilities,29.0,2001.0,0.5431440702497932,False
-Korea,sector:Technology,38.0,2000.0,0.86300131108166,False
-Korea,sector:Financial Services,47.0,2000.0,0.758064335006027,False
-Korea,sector:Healthcare,25.0,2001.0,0.5274818506765178,False
-Korea,sector:Consumer Cyclical,46.0,2000.0,0.6682475525589004,False
-Korea,sector:Industrials,41.0,2000.0,0.826686781296613,False
-Korea,sector:Communication Services,35.0,2000.0,0.4924497089978321,False
-Korea,sector:Consumer Defensive,43.0,2000.0,0.40542237619421934,False
-Korea,sector:Energy,14.0,2000.0,0.3254954444662023,False
-Korea,sector:Basic Materials,45.0,2000.0,0.7218489088837576,False
-Korea,sector:Real Estate,4.0,2016.0,0.43680515258389907,False
+Indonesia,sector:Consumer Cyclical,18.0,2003.0,0.8791328103496088,False
+Indonesia,sector:Industrials,21.0,2006.0,0.900325644740229,False
+Indonesia,sector:Communication Services,14.0,2007.0,0.8796192496736686,False
+Indonesia,sector:Consumer Defensive,24.0,2001.0,0.9080421331819519,False
+Indonesia,sector:Energy,18.0,2006.0,0.8821945950489506,False
+Indonesia,sector:Basic Materials,25.0,2001.0,0.9243117870950242,False
+Indonesia,sector:Real Estate,22.0,2003.0,0.8545744524131367,False
+Indonesia,sector:Utilities,3.0,2023.0,0.8441535738451096,False
+Israel,sector:Technology,34.0,2002.0,0.7598711913629662,False
+Israel,sector:Financial Services,32.0,2002.0,0.8705076160560562,False
+Israel,sector:Healthcare,26.0,2002.0,0.4384283360204325,False
+Israel,sector:Consumer Cyclical,29.0,2002.0,0.7407773570218499,False
+Israel,sector:Industrials,32.0,2002.0,0.7796370946915283,False
+Israel,sector:Communication Services,7.0,2010.0,0.5212088088377668,False
+Israel,sector:Consumer Defensive,18.0,2002.0,0.6717293816335744,False
+Israel,sector:Energy,14.0,2005.0,0.4808952207768868,False
+Israel,sector:Basic Materials,13.0,2007.0,0.6450030830531963,False
+Israel,sector:Real Estate,35.0,2002.0,0.7743011108257607,False
+Israel,sector:Utilities,8.0,2019.0,0.7365744064020318,False
+Italy,sector:Technology,10.0,2001.0,0.6322038844747692,False
+Italy,sector:Financial Services,19.0,1999.0,0.834245491807278,False
+Italy,sector:Healthcare,5.0,2019.0,0.4432493339541236,False
+Italy,sector:Consumer Cyclical,21.0,2000.0,0.7010355621275987,False
+Italy,sector:Industrials,19.0,2000.0,0.772143857558905,False
+Italy,sector:Communication Services,13.0,2000.0,0.4796194323377361,False
+Italy,sector:Consumer Defensive,5.0,2015.0,0.34796129172435963,False
+Italy,sector:Basic Materials,6.0,2020.0,0.598879229391569,False
+Italy,sector:Real Estate,5.0,2017.0,0.3675479852321297,False
+Italy,sector:Utilities,11.0,2002.0,0.5274947795175952,False
+Japan,sector:Technology,50.0,2000.0,0.9228923720115868,False
+Japan,sector:Financial Services,42.0,2000.0,0.611104583602629,False
+Japan,sector:Healthcare,54.0,2000.0,0.24207502340400117,True
+Japan,sector:Consumer Cyclical,57.0,2000.0,0.5229322613019459,False
+Japan,sector:Industrials,56.0,2000.0,0.8242062458584519,False
+Japan,sector:Communication Services,45.0,2000.0,0.28126594601328725,True
+Japan,sector:Consumer Defensive,55.0,2000.0,0.012670716204291664,True
+Japan,sector:Energy,15.0,2001.0,0.36149342866155987,False
+Japan,sector:Basic Materials,60.0,2000.0,0.8253825202397226,False
+Japan,sector:Real Estate,48.0,2001.0,0.26703548203019795,True
+Japan,sector:Utilities,29.0,2001.0,0.5431440854624932,False
+Korea,sector:Technology,38.0,2000.0,0.8630013099348133,False
+Korea,sector:Financial Services,47.0,2000.0,0.758064332007992,False
+Korea,sector:Healthcare,25.0,2001.0,0.5274818522824454,False
+Korea,sector:Consumer Cyclical,46.0,2000.0,0.6682475353066403,False
+Korea,sector:Industrials,41.0,2000.0,0.8266867790168662,False
+Korea,sector:Communication Services,35.0,2000.0,0.4924497106168332,False
+Korea,sector:Consumer Defensive,43.0,2000.0,0.40542237200694037,False
+Korea,sector:Energy,14.0,2000.0,0.3254954201760554,False
+Korea,sector:Basic Materials,45.0,2000.0,0.7218489119748542,False
+Korea,sector:Real Estate,4.0,2016.0,0.43680515810348225,False
 Korea,sector:Utilities,14.0,2000.0,0.53516408934014,False
-Malaysia,sector:Technology,20.0,2000.0,0.33892723239318895,False
-Malaysia,sector:Financial Services,27.0,2000.0,0.7340379454289346,False
-Malaysia,sector:Healthcare,13.0,2003.0,0.21313990370673633,True
-Malaysia,sector:Consumer Cyclical,29.0,2000.0,0.6100965119723358,False
-Malaysia,sector:Industrials,26.0,2000.0,0.47171762338087836,False
-Malaysia,sector:Communication Services,14.0,2004.0,0.2612294799276745,True
-Malaysia,sector:Consumer Defensive,37.0,2000.0,0.49654172635810256,False
-Malaysia,sector:Energy,20.0,2003.0,-0.007467952399116434,True
-Malaysia,sector:Basic Materials,30.0,2000.0,0.3839284234686113,False
-Malaysia,sector:Real Estate,31.5,2000.0,0.5564028584185396,False
+Malaysia,sector:Technology,20.0,2000.0,0.33861187622209526,False
+Malaysia,sector:Financial Services,27.0,2000.0,0.7340379307769425,False
+Malaysia,sector:Healthcare,13.0,2003.0,0.2131398926614052,True
+Malaysia,sector:Consumer Cyclical,29.0,2000.0,0.610096514111605,False
+Malaysia,sector:Industrials,26.0,2000.0,0.4712516394088594,False
+Malaysia,sector:Communication Services,14.0,2004.0,0.2612294733924444,True
+Malaysia,sector:Consumer Defensive,37.0,2000.0,0.49654163851033206,False
+Malaysia,sector:Energy,20.0,2003.0,-0.007467893572658229,True
+Malaysia,sector:Basic Materials,30.0,2000.0,0.38392837728211315,False
+Malaysia,sector:Real Estate,31.5,2000.0,0.556402960112174,False
 Malaysia,sector:Utilities,10.0,2003.0,0.44751913704115504,False
-Mexico,sector:Technology,5.0,2016.0,0.15068509551997555,True
-Mexico,sector:Financial Services,6.0,2013.0,0.3907702099616588,False
-Mexico,sector:Healthcare,4.0,2020.0,0.16048600937019966,True
-Mexico,sector:Consumer Cyclical,9.0,2014.0,0.312519759489964,False
-Mexico,sector:Industrials,7.0,2006.0,0.5428236916289678,False
-Mexico,sector:Communication Services,7.0,2013.0,0.13776175476491906,True
-Mexico,sector:Consumer Defensive,10.0,2003.0,0.4312645772817016,False
-Mexico,sector:Energy,2.0,2020.0,,
-Mexico,sector:Basic Materials,11.0,2008.0,0.6677401026074761,False
-Mexico,sector:Real Estate,9.0,2014.0,0.3951600867942106,False
+Mexico,sector:Technology,3.0,2016.0,0.09611491897033642,True
+Mexico,sector:Financial Services,3.0,2017.0,0.20812406016767063,True
+Mexico,sector:Healthcare,4.0,2020.0,0.13641291348846507,True
+Mexico,sector:Consumer Cyclical,5.0,2014.0,0.24208332727481438,True
+Mexico,sector:Industrials,6.0,2006.0,0.4720986415831196,False
+Mexico,sector:Communication Services,6.0,2013.0,0.11406341587102438,True
+Mexico,sector:Consumer Defensive,10.0,2003.0,0.4429350061148906,False
+Mexico,sector:Energy,3.0,2020.0,,
+Mexico,sector:Basic Materials,10.0,2008.0,0.6621987622164853,False
+Mexico,sector:Real Estate,9.0,2014.0,0.41305797960674345,False
 Mexico,sector:Utilities,1.0,,,
-Netherlands,sector:Technology,8.0,2004.0,0.7563081355989633,False
-Netherlands,sector:Financial Services,9.0,2006.0,0.6533704757554349,False
-Netherlands,sector:Industrials,10.0,1998.0,0.6011581511718548,False
-Netherlands,sector:Consumer Defensive,5.0,2021.0,0.32917649521480163,False
-Netherlands,sector:Basic Materials,6.0,2011.0,0.6251526260256051,False
+Netherlands,sector:Technology,8.0,2004.0,0.7570397131802606,False
+Netherlands,sector:Financial Services,9.0,2006.0,0.6543314421592921,False
+Netherlands,sector:Industrials,10.0,1998.0,0.6013556678420979,False
+Netherlands,sector:Consumer Defensive,5.0,2021.0,0.32917651496989253,False
+Netherlands,sector:Basic Materials,6.0,2011.0,0.6195522009883736,False
 Netherlands,sector:Real Estate,3.0,,,
-New Zealand,sector:Technology,6.0,2020.0,0.2531443263818136,True
-New Zealand,sector:Financial Services,8.0,2008.0,0.406339117250197,False
-New Zealand,sector:Healthcare,5.0,2016.0,0.3462564371585704,False
-New Zealand,sector:Consumer Cyclical,9.0,2000.0,0.17625789845354903,True
-New Zealand,sector:Industrials,10.0,2001.0,0.39211063640012134,False
-New Zealand,sector:Consumer Defensive,4.0,2017.0,0.2299917896359043,True
-New Zealand,sector:Real Estate,7.0,2011.0,0.3953830416000517,False
-Norway,sector:Technology,7.0,2010.0,0.15050310647170922,True
-Norway,sector:Financial Services,13.0,2000.0,0.16264774902672952,True
-Norway,sector:Healthcare,4.0,2016.0,0.14255389942271285,True
-Norway,sector:Consumer Cyclical,2.0,2021.0,0.1554685217974998,True
-Norway,sector:Industrials,17.0,2000.0,0.3455686644172948,False
-Norway,sector:Consumer Defensive,7.0,2012.0,0.16241878141064278,True
-Norway,sector:Energy,20.0,2000.0,0.7697379442457867,False
-Norway,sector:Basic Materials,4.0,2021.0,0.1939221259092776,True
-Norway,sector:Utilities,2.0,2021.0,0.11014771892162116,True
+New Zealand,sector:Technology,6.0,2020.0,0.2531443346323692,True
+New Zealand,sector:Financial Services,8.0,2008.0,0.40565876245738314,False
+New Zealand,sector:Healthcare,5.0,2016.0,0.3484012231367082,False
+New Zealand,sector:Consumer Cyclical,9.0,2000.0,0.1748458897317347,True
+New Zealand,sector:Industrials,10.0,2001.0,0.3912018122912442,False
+New Zealand,sector:Consumer Defensive,4.0,2017.0,0.22648085677522176,True
+New Zealand,sector:Real Estate,7.0,2011.0,0.3946398374054214,False
+Norway,sector:Technology,7.0,2010.0,0.13998038917606154,True
+Norway,sector:Financial Services,13.0,2000.0,0.16326160948775773,True
+Norway,sector:Healthcare,4.0,2016.0,0.1403791656778535,True
+Norway,sector:Consumer Cyclical,2.0,2021.0,0.1575952625634994,True
+Norway,sector:Industrials,17.0,2000.0,0.3455001909274618,False
+Norway,sector:Consumer Defensive,7.0,2012.0,0.16156447447540942,True
+Norway,sector:Energy,20.0,2000.0,0.7693116252037931,False
+Norway,sector:Basic Materials,4.0,2021.0,0.19467665237646697,True
+Norway,sector:Utilities,2.0,2021.0,0.10794662182648326,True
 Poland,sector:Technology,18.0,2007.0,,
 Poland,sector:Financial Services,28.0,2001.0,,
-Poland,sector:Healthcare,14.0,2010.0,,
-Poland,sector:Consumer Cyclical,24.0,2001.0,,
+Poland,sector:Healthcare,13.0,2010.0,,
+Poland,sector:Consumer Cyclical,23.0,2001.0,,
 Poland,sector:Industrials,34.0,2001.0,,
 Poland,sector:Communication Services,16.0,2007.0,,
 Poland,sector:Consumer Defensive,18.0,2007.0,,
@@ -210,63 +210,63 @@ Saudi Arabia,sector:Consumer Defensive,17.0,2010.0,,
 Saudi Arabia,sector:Energy,2.0,2023.0,,
 Saudi Arabia,sector:Basic Materials,32.0,2010.0,,
 Saudi Arabia,sector:Real Estate,19.0,2017.0,,
-Singapore,sector:Technology,16.0,2000.0,0.4225734552053765,False
-Singapore,sector:Financial Services,11.0,2001.0,0.7706401958290605,False
-Singapore,sector:Healthcare,9.0,2003.0,0.36472775218360176,False
-Singapore,sector:Consumer Cyclical,16.0,2000.0,0.495987133205587,False
-Singapore,sector:Industrials,27.0,2000.0,0.6010744128731782,False
-Singapore,sector:Communication Services,5.0,2017.0,0.41451692006054763,False
-Singapore,sector:Consumer Defensive,16.0,2004.0,0.3380499834259962,False
-Singapore,sector:Energy,8.0,2007.0,0.25510603532676546,True
-Singapore,sector:Basic Materials,8.0,2000.0,0.39943938666882667,False
-Singapore,sector:Real Estate,35.0,2000.0,0.5999369166716194,False
-Singapore,sector:Utilities,5.0,2006.0,0.370292111062289,False
-South Africa,sector:Technology,5.0,2015.0,0.3566091681498872,False
-South Africa,sector:Financial Services,22.0,2000.0,0.6618865063934891,False
+Singapore,sector:Technology,16.0,2000.0,0.4216761527509898,False
+Singapore,sector:Financial Services,11.0,2001.0,0.7706401614401934,False
+Singapore,sector:Healthcare,9.0,2003.0,0.36481862731748377,False
+Singapore,sector:Consumer Cyclical,16.0,2000.0,0.4959871039152904,False
+Singapore,sector:Industrials,27.0,2000.0,0.6010743907935112,False
+Singapore,sector:Communication Services,5.0,2017.0,0.41451700840443195,False
+Singapore,sector:Consumer Defensive,16.0,2004.0,0.33804998727316193,False
+Singapore,sector:Energy,8.0,2007.0,0.2551060505983909,True
+Singapore,sector:Basic Materials,8.0,2000.0,0.3994394208236504,False
+Singapore,sector:Real Estate,35.0,2000.0,0.5999369290581469,False
+Singapore,sector:Utilities,5.0,2006.0,0.37029190653846195,False
+South Africa,sector:Technology,5.0,2015.0,0.35596284459691285,False
+South Africa,sector:Financial Services,22.0,2000.0,0.6601819212105161,False
 South Africa,sector:Healthcare,5.0,,,
-South Africa,sector:Consumer Cyclical,18.0,2000.0,0.6403415979298449,False
-South Africa,sector:Industrials,18.0,2000.0,0.5034170922114959,False
+South Africa,sector:Consumer Cyclical,18.0,2000.0,0.6375181624006778,False
+South Africa,sector:Industrials,18.0,2000.0,0.5034170424948153,False
 South Africa,sector:Communication Services,5.0,,,
-South Africa,sector:Consumer Defensive,11.0,2000.0,0.346860827691964,False
-South Africa,sector:Basic Materials,25.0,2000.0,0.8429261818523982,False
-South Africa,sector:Real Estate,19.0,2009.0,0.45948375842730277,False
-Spain,sector:Technology,4.0,2018.0,0.4405175389170649,False
-Spain,sector:Financial Services,9.0,2007.0,0.9063164203898701,False
-Spain,sector:Healthcare,9.0,2008.0,0.522510732563606,False
-Spain,sector:Consumer Cyclical,9.0,2003.0,0.7158006480693896,False
-Spain,sector:Industrials,19.0,2000.0,0.7877047735336838,False
-Spain,sector:Communication Services,4.0,2022.0,0.18494925600982626,True
-Spain,sector:Consumer Defensive,4.0,2024.0,0.3400049737116809,False
-Spain,sector:Basic Materials,9.0,2003.0,0.6842258687672803,False
-Spain,sector:Real Estate,6.0,2017.0,0.5282798729073162,False
-Spain,sector:Utilities,8.0,2009.0,0.4254177208949344,False
-Sweden,sector:Technology,19.0,2000.0,0.6239112935448191,False
-Sweden,sector:Financial Services,23.0,2000.0,0.766880442210661,False
-Sweden,sector:Healthcare,20.0,2003.0,0.5425036770208918,False
-Sweden,sector:Consumer Cyclical,23.0,2000.0,0.7071985304807097,False
-Sweden,sector:Industrials,38.0,2000.0,0.9111864149711884,False
-Sweden,sector:Communication Services,11.0,2006.0,0.364068620730147,False
-Sweden,sector:Consumer Defensive,5.0,2014.0,0.35084679750732134,False
-Sweden,sector:Basic Materials,16.0,2000.0,0.6611833931875988,False
-Sweden,sector:Real Estate,16.0,2000.0,0.5896769448496255,False
-Switzerland,sector:Technology,10.0,2001.0,0.2733558714973668,True
-Switzerland,sector:Financial Services,34.0,1996.0,0.5259101213289489,False
-Switzerland,sector:Healthcare,22.0,1998.0,0.6259272527933772,False
-Switzerland,sector:Consumer Cyclical,9.0,2003.0,0.5059106884182434,False
-Switzerland,sector:Industrials,35.0,1996.0,0.5671418627706806,False
+South Africa,sector:Consumer Defensive,11.0,2000.0,0.34686087714380853,False
+South Africa,sector:Basic Materials,24.0,2000.0,0.8424184457509404,False
+South Africa,sector:Real Estate,20.0,2009.0,0.4594838004879137,False
+Spain,sector:Technology,4.0,2018.0,0.4412170736858338,False
+Spain,sector:Financial Services,9.0,2007.0,0.9053749758657778,False
+Spain,sector:Healthcare,9.0,2008.0,0.5224748468527209,False
+Spain,sector:Consumer Cyclical,9.0,2003.0,0.7168208011882451,False
+Spain,sector:Industrials,19.0,2000.0,0.7832448706412173,False
+Spain,sector:Communication Services,4.0,2022.0,0.18494925653548105,True
+Spain,sector:Consumer Defensive,4.0,2024.0,0.3383818045056965,False
+Spain,sector:Basic Materials,9.0,2003.0,0.6543228182406307,False
+Spain,sector:Real Estate,6.0,2017.0,0.5279209184024579,False
+Spain,sector:Utilities,8.0,2009.0,0.4264379419866712,False
+Sweden,sector:Technology,19.0,2000.0,0.6240228226081205,False
+Sweden,sector:Financial Services,23.0,2000.0,0.7669126757064088,False
+Sweden,sector:Healthcare,20.0,2003.0,0.543389634093774,False
+Sweden,sector:Consumer Cyclical,23.0,2000.0,0.7078744615069358,False
+Sweden,sector:Industrials,38.0,2000.0,0.9111568099184668,False
+Sweden,sector:Communication Services,11.0,2006.0,0.36330742783588743,False
+Sweden,sector:Consumer Defensive,5.0,2014.0,0.35098471441851203,False
+Sweden,sector:Basic Materials,16.0,2000.0,0.6639472519817002,False
+Sweden,sector:Real Estate,16.0,2000.0,0.5917656348258576,False
+Switzerland,sector:Technology,10.0,2001.0,0.2695569955683169,True
+Switzerland,sector:Financial Services,34.0,1996.0,0.5235151396719929,False
+Switzerland,sector:Healthcare,22.0,1998.0,0.6262425494767302,False
+Switzerland,sector:Consumer Cyclical,9.0,2003.0,0.5033193332925769,False
+Switzerland,sector:Industrials,35.0,1996.0,0.5746863262356975,False
 Switzerland,sector:Communication Services,4.0,2026.0,,
-Switzerland,sector:Consumer Defensive,8.0,2006.0,0.4032034073862441,False
-Switzerland,sector:Basic Materials,8.0,2004.0,0.5029652731665148,False
-Switzerland,sector:Real Estate,8.0,2011.0,0.2621087091017848,True
-Taiwan,sector:Technology,46.0,2000.0,0.9254476091777195,False
+Switzerland,sector:Consumer Defensive,8.0,2006.0,0.4016621191648745,False
+Switzerland,sector:Basic Materials,8.0,2004.0,0.5034381648355895,False
+Switzerland,sector:Real Estate,8.0,2011.0,0.25936528996558655,True
+Taiwan,sector:Technology,46.0,2000.0,0.9254476082876655,False
 Taiwan,sector:Financial Services,38.0,2000.0,0.7211713391969785,False
 Taiwan,sector:Healthcare,22.0,2008.0,0.648729881100183,False
-Taiwan,sector:Consumer Cyclical,43.0,2000.0,0.7284082700902491,False
-Taiwan,sector:Industrials,40.0,2000.0,0.8714279330796549,False
-Taiwan,sector:Communication Services,20.0,2008.0,0.6596531797861267,False
-Taiwan,sector:Consumer Defensive,34.0,2000.0,0.5898797214278079,False
+Taiwan,sector:Consumer Cyclical,43.0,2000.0,0.7284082671254216,False
+Taiwan,sector:Industrials,40.0,2000.0,0.8714279380061695,False
+Taiwan,sector:Communication Services,20.0,2008.0,0.6596531761140189,False
+Taiwan,sector:Consumer Defensive,34.0,2000.0,0.5898789030754499,False
 Taiwan,sector:Basic Materials,48.0,2000.0,0.7488461091742149,False
-Taiwan,sector:Real Estate,55.0,2000.0,0.5284804616509474,False
+Taiwan,sector:Real Estate,55.0,2000.0,0.5284804586930676,False
 Taiwan,sector:Utilities,6.0,2010.0,0.4721998978932153,False
 Thailand,sector:Technology,9.0,2004.0,,
 Thailand,sector:Financial Services,16.0,2000.0,,
@@ -279,37 +279,37 @@ Thailand,sector:Basic Materials,15.0,2003.0,,
 Thailand,sector:Real Estate,16.0,2002.0,,
 Thailand,sector:Utilities,13.0,2005.0,,
 Turkey,sector:Technology,13.0,2004.0,0.7181579347049135,False
-Turkey,sector:Financial Services,34.0,2000.0,0.8206826968609479,False
+Turkey,sector:Financial Services,34.0,2000.0,0.8206826898505156,False
 Turkey,sector:Healthcare,4.0,2018.0,0.6727759124537351,False
-Turkey,sector:Consumer Cyclical,41.0,2000.0,0.8376241256255953,False
-Turkey,sector:Industrials,28.0,2000.0,0.8332496621369603,False
-Turkey,sector:Communication Services,10.0,2008.0,0.6680280593257882,False
-Turkey,sector:Consumer Defensive,25.0,2000.0,0.787865418239291,False
+Turkey,sector:Consumer Cyclical,41.0,2000.0,0.8376241295501844,False
+Turkey,sector:Industrials,28.0,2000.0,0.8332496682664547,False
+Turkey,sector:Communication Services,10.0,2008.0,0.6680280573347128,False
+Turkey,sector:Consumer Defensive,25.0,2000.0,0.7878654181866716,False
 Turkey,sector:Basic Materials,34.0,2000.0,0.8511120055860252,False
-Turkey,sector:Real Estate,30.0,2000.0,0.7596589565661062,False
+Turkey,sector:Real Estate,30.0,2000.0,0.7596589564596667,False
 Turkey,sector:Utilities,9.0,2013.0,0.7236458474462759,False
-UK,sector:Technology,10.0,2002.0,0.3319775842559303,False
-UK,sector:Financial Services,24.0,1995.0,0.7832242188949187,False
-UK,sector:Healthcare,12.0,2005.0,0.60440118272049,False
-UK,sector:Consumer Cyclical,21.0,1991.0,0.6281507033291179,False
-UK,sector:Industrials,23.0,1991.0,0.7007271770411417,False
-UK,sector:Communication Services,12.0,1999.0,0.516688028472078,False
-UK,sector:Consumer Defensive,17.0,1995.0,0.5868181981730027,False
-UK,sector:Energy,8.0,2006.0,-0.08631656492313595,True
-UK,sector:Basic Materials,11.0,2000.0,0.6279890609098661,False
-UK,sector:Real Estate,18.0,1998.0,0.6614798712867702,False
-UK,sector:Utilities,9.0,1998.0,0.5933520706098985,False
-US,sector:Technology,32.0,1990.0,0.8709838610326829,False
-US,sector:Financial Services,31.0,1990.0,0.685242162998356,False
-US,sector:Healthcare,34.0,1990.0,0.33543133185892166,False
-US,sector:Consumer Cyclical,21.0,1990.0,0.641791367588869,False
-US,sector:Industrials,35.0,1990.0,0.7692024126979577,False
-US,sector:Communication Services,25.0,1997.0,0.6373129018627751,False
-US,sector:Consumer Defensive,33.0,1990.0,0.08952127893151811,True
-US,sector:Energy,32.0,1990.0,-0.09561136563573767,True
-US,sector:Basic Materials,25.0,1990.0,0.6719606379593887,False
-US,sector:Real Estate,26.0,1994.0,0.4106761049673516,False
-US,sector:Utilities,33.0,1990.0,0.2568046020691879,True
+UK,sector:Technology,10.0,2002.0,0.39489894399176456,False
+UK,sector:Financial Services,24.0,1995.0,0.7878001215724332,False
+UK,sector:Healthcare,12.0,2005.0,0.602417865131964,False
+UK,sector:Consumer Cyclical,21.0,1991.0,0.6244857050658179,False
+UK,sector:Industrials,23.0,1991.0,0.6998608910171656,False
+UK,sector:Communication Services,12.0,1999.0,0.5065600456359606,False
+UK,sector:Consumer Defensive,17.0,1995.0,0.5826938917799959,False
+UK,sector:Energy,8.0,2006.0,-0.09527465235673888,True
+UK,sector:Basic Materials,11.0,2000.0,0.6279689976545006,False
+UK,sector:Real Estate,18.0,1998.0,0.6539652541608955,False
+UK,sector:Utilities,9.0,1998.0,0.5929161818230776,False
+US,sector:Technology,32.0,1990.0,0.8711876278466297,False
+US,sector:Financial Services,31.0,1990.0,0.6852883563382998,False
+US,sector:Healthcare,34.0,1990.0,0.3355255814994988,False
+US,sector:Consumer Cyclical,21.0,1990.0,0.6417744945240911,False
+US,sector:Industrials,35.0,1990.0,0.7692666638706108,False
+US,sector:Communication Services,25.0,1997.0,0.6368757660281444,False
+US,sector:Consumer Defensive,33.0,1990.0,0.08958384250694107,True
+US,sector:Energy,32.0,1990.0,-0.09560870498447213,True
+US,sector:Basic Materials,25.0,1990.0,0.6723817274296984,False
+US,sector:Real Estate,26.0,1994.0,0.4105738201070894,False
+US,sector:Utilities,33.0,1990.0,0.25677742433335227,True
 China,sector:Technology,20.0,2010.0,0.7796747985850949,False
 China,sector:Financial Services,35.0,2007.0,0.5101086778513297,False
 China,sector:Healthcare,32.0,2007.0,0.5546037036421683,False

@@ -1,0 +1,1108 @@
+[     0s] fsaix: 9,542 days 1985-12-16 → 2023-10-27
+[     1s] fsavx: 10,189 days 1986-06-30 → 2026-12-08
+[     1s] fsrbx: 10,189 days 1986-06-30 → 2026-12-08
+[     1s] fbiox: 10,324 days 1985-12-16 → 2026-12-08
+[     1s] fschx: 10,421 days 1985-07-29 → 2026-12-08
+[     1s] fscsx: 10,421 days 1985-07-29 → 2026-12-08
+[     1s] fspcx: 10,324 days 1985-12-16 → 2026-12-08
+[     2s] fcyix: 7,377 days 1997-02-28 → 2026-07-16
+[     2s] fsdax: 10,731 days 1984-05-08 → 2026-12-08
+[     2s] fselx: 10,421 days 1985-07-29 → 2026-12-08
+[     2s] fsenx: 11,445 days 1981-07-14 → 2026-12-08
+[     2s] fsesx: 9,547 days 1985-12-16 → 2023-11-03
+[     3s] fslex: 9,430 days 1989-06-29 → 2026-12-08
+[     3s] fidsx: 11,340 days 1981-12-10 → 2026-12-08
+[     3s] fdfax: 10,421 days 1985-07-29 → 2026-12-08
+[     3s] fsagx: 10,324 days 1985-12-16 → 2026-12-08
+[     3s] fsphx: 11,445 days 1981-07-14 → 2026-12-08
+[     4s] fshcx: 10,189 days 1986-06-30 → 2026-12-08
+[     4s] fshox: 10,126 days 1986-09-29 → 2026-12-08
+[     4s] fdcpx: 10,421 days 1985-07-29 → 2026-12-08
+[     4s] fsrpx: 10,324 days 1985-12-16 → 2026-12-08
+[     4s] fslbx: 10,421 days 1985-07-29 → 2026-12-08
+[     4s] fsmex: 7,199 days 1998-04-28 → 2026-12-08
+[     5s] fbmpx: 10,189 days 1986-06-30 → 2026-12-08
+[     5s] fnarx: 7,491 days 1997-02-28 → 2026-12-08
+[     5s] fsdpx: 10,126 days 1986-09-29 → 2026-12-08
+[     5s] fsptx: 11,445 days 1981-07-14 → 2026-12-08
+[     5s] fstcx: 10,421 days 1985-07-29 → 2026-12-08
+[     6s] fsrfx: 10,126 days 1986-09-29 → 2026-12-08
+[     6s] fsutx: 11,340 days 1981-12-10 → 2026-12-08
+[     6s] fwrlx: 6,592 days 2000-09-21 → 2026-12-08
+[     6s] fscpx: 9,177 days 1990-06-29 → 2026-12-08
+[     6s] fphax: 6,407 days 2001-06-18 → 2026-12-08
+[     6s] fresx: 10,092 days 1986-11-14 → 2026-12-08
+[     7s] fscgx: 7,898 days 1986-09-29 → 2018-01-26
+[     7s] fsvlx: 10,324 days 1985-12-16 → 2026-12-08
+[     7s] fsngx: 7,690 days 1993-04-21 → 2023-11-03
+[     7s] fsdcx: 8,395 days 1990-06-29 → 2023-10-27
+[     7s] xlb: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xle: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xlf: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xli: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xlk: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xlp: 7,034 days 1998-12-22 → 2026-12-09
+[     8s] xlu: 7,034 days 1998-12-22 → 2026-12-09
+[     9s] xlv: 7,034 days 1998-12-22 → 2026-12-09
+[     9s] xly: 7,034 days 1998-12-22 → 2026-12-09
+[     9s] spy: 8,524 days 1993-01-29 → 2026-12-09
+[     9s] vfinx: 12,593 days 1976-08-31 → 2026-12-08
+[     9s] naesx: 11,831 days 1980-01-02 → 2026-12-08
+[     9s] iwm: 6,674 days 2000-05-26 → 2026-12-09
+[    10s] qqq: 6,982 days 1999-03-10 → 2026-12-09
+[    10s] vustx: 10,218 days 1986-05-19 → 2026-12-08
+[    10s] vfitx: 8,841 days 1991-10-28 → 2026-12-08
+[    10s] vfisx: 8,841 days 1991-10-28 → 2026-12-08
+[    10s] tlt: 6,133 days 2002-07-26 → 2026-12-09
+[    10s] ief: 6,132 days 2002-07-26 → 2026-12-08
+[    11s] shy: 6,133 days 2002-07-26 → 2026-12-09
+[    11s] vwesx: 11,831 days 1980-01-02 → 2026-12-08
+[    11s] lqd: 6,132 days 2002-07-26 → 2026-12-08
+[    11s] vwehx: 11,831 days 1980-01-02 → 2026-12-08
+[    11s] hyg: 4,948 days 2007-04-11 → 2026-12-08
+[    11s] gld: 5,548 days 2004-11-18 → 2026-12-08
+[    11s] uup: 4,977 days 2007-03-01 → 2026-12-09
+[    12s] dbc: 5,245 days 2006-02-03 → 2026-12-09
+[    12s] pcrix: 6,150 days 2002-07-01 → 2026-12-08
+[    12s] efa: 6,365 days 2001-08-17 → 2026-12-09
+[    12s] eem: 5,954 days 2003-04-11 → 2026-12-09
+[    12s] vgtsx: 7,703 days 1996-04-29 → 2026-12-08
+[    12s] ewa: 7,723 days 1996-04-01 → 2026-12-09
+[    12s] ewc: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewd: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewg: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewh: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewi: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewj: 7,723 days 1996-04-01 → 2026-12-09
+[    13s] ewk: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewl: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewm: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewn: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewo: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewp: 7,723 days 1996-04-01 → 2026-12-09
+[    14s] ewq: 7,723 days 1996-04-01 → 2026-12-09
+[    15s] ews: 7,723 days 1996-04-01 → 2026-12-09
+[    15s] ewu: 7,723 days 1996-04-01 → 2026-12-09
+[    15s] eww: 7,723 days 1996-04-01 → 2026-12-09
+[    15s] ewy: 6,684 days 2000-05-12 → 2026-12-09
+[    15s] ewt: 6,655 days 2000-06-23 → 2026-12-09
+[    15s] ewz: 6,641 days 2000-07-14 → 2026-12-09
+[    16s] eza: 5,998 days 2003-02-07 → 2026-12-09
+[    16s] fxi: 5,577 days 2004-10-08 → 2026-12-08
+[    16s] ech: 4,793 days 2007-11-20 → 2026-12-09
+[    16s] tur: 4,706 days 2008-03-28 → 2026-12-09
+[    16s] eis: 4,706 days 2008-03-28 → 2026-12-09
+[    16s] thd: 4,704 days 2008-04-01 → 2026-12-09
+[    16s] eido: 4,174 days 2010-05-07 → 2026-12-09
+[    16s] epol: 4,161 days 2010-05-26 → 2026-12-09
+[    17s] enzl: 4,092 days 2010-09-02 → 2026-12-09
+[    17s] argt: 3,967 days 2011-03-03 → 2026-12-09
+[    17s] enor: 3,742 days 2012-01-24 → 2026-12-09
+[    17s] eden: 3,740 days 2012-01-26 → 2026-12-09
+[    17s] inda: 3,733 days 2012-02-03 → 2026-12-08
+[    17s] ksa: 2,823 days 2015-09-17 → 2026-12-08
+[    17s] fpbfx: 10,125 days 1986-09-30 → 2026-12-08
+[    18s] ficdx: 9,181 days 1990-06-25 → 2026-12-08
+[    18s] femkx: 9,091 days 1990-10-31 → 2026-12-08
+[    18s] fjpnx: 8,618 days 1992-09-15 → 2026-12-08
+[    18s] fseax: 8,469 days 1993-04-19 → 2026-12-08
+[    18s] flatx: 7,925 days 1993-04-19 → 2024-10-07
+[    18s] fnorx: 7,825 days 1995-11-02 → 2026-12-08
+[    18s] fhkcx: 7,723 days 1996-03-29 → 2026-12-08
+[    19s] ixn: 6,299 days 2001-11-26 → 2026-12-08
+[    19s] ixg: 6,299 days 2001-11-26 → 2026-12-08
+[    19s] ixj: 6,299 days 2001-11-26 → 2026-12-08
+[    19s] ixc: 6,303 days 2001-11-16 → 2026-12-08
+[    20s] ixp: 6,299 days 2001-11-26 → 2026-12-08
+[    20s] mxi: 5,084 days 2006-09-22 → 2026-12-08
+[    20s] exi: 5,082 days 2006-09-27 → 2026-12-09
+[    20s] kxi: 5,083 days 2006-09-21 → 2026-12-08
+[    20s] rxi: 5,085 days 2006-09-21 → 2026-12-09
+[    20s] jxi: 5,084 days 2006-09-22 → 2026-12-08
+[     0s] FRED DGS10: 16,218 values 1962-01-02 → 2026-12-08
+[     0s] FRED DGS2: 12,626 values 1976-06-01 → 2026-12-08
+[     1s] FRED DGS3MO: 11,316 values 1981-09-01 → 2026-12-08
+[     1s] FRED DFF: 26,459 values 1954-07-01 → 2026-12-08
+[     2s] FRED BAA10Y: 10,232 values 1986-01-02 → 2026-12-07
+[     3s] FRED AAA10Y: 10,979 values 1983-01-03 → 2026-12-07
+[     3s] FRED BAMLH0A0HYM2: 785 values 2023-12-11 → 2026-12-08
+[     3s] FRED T10YIE: 5,987 values 2003-01-02 → 2026-12-08
+[     3s] FRED DTWEXBGS: 5,245 values 2006-01-02 → 2026-12-04
+[     3s] FRED DTWEXM: 11,834 values 1973-01-02 → 2019-12-31
+[     3s] FRED DEXJPUS: 14,017 values 1971-01-04 → 2026-12-04
+[     3s] FRED DCOILWTICO: 9,561 values 1986-01-02 → 2026-12-08
+[     5s] Yahoo ^VIX: 9,306 days from 1990-01-02
+[     5s] Yahoo ^VIX3M: 5,133 days from 2006-07-17
+[     5s] Yahoo ^VVIX: 5,007 days from 2007-01-03
+[     6s] Yahoo ^SKEW: 9,228 days from 1990-01-02
+[     6s] Yahoo ^MOVE: 5,953 days from 2002-11-12
+[     7s] Yahoo GC=F: 6,595 days from 2000-08-30
+[     7s] Yahoo CL=F: 6,603 days from 2000-08-23
+[     3s] US: index 1970, vol 1990, long_rate 1953, short_rate 1964
+[     5s] Canada: index 1979, fx 1971, long_rate 1955, short_rate 1956
+[   212s] Brazil: index 1993, fx 1995
+[   212s] Mexico: index 1991, fx 1993, long_rate 2001, short_rate 1997
+[   213s] Argentina: index 2026, fx 2001
+[   215s] Chile: fx 2003, long_rate 2004, short_rate 1997
+[   216s] UK: index 1984, fx 1971, long_rate 1960, short_rate 1957
+[   219s] Germany: index 1987, fx 1999, long_rate 1956, short_rate 1960
+[   220s] France: index 1990, fx 1999, long_rate 1960, short_rate 1970
+[   222s] Netherlands: index 1992, fx 1999, long_rate 1959, short_rate 1982
+[   223s] Spain: index 1993, fx 1999, long_rate 1980, short_rate 1977
+[   224s] Italy: index 1997, fx 1999, long_rate 1991, short_rate 1978
+[   225s] Switzerland: index 1990, fx 1971, long_rate 1955, short_rate 1999
+[   226s] Sweden: index 2008, fx 1971, long_rate 1987, short_rate 1982
+[   226s] Denmark: index 2016, fx 1971, long_rate 1987, short_rate 1987
+[   228s] Norway: index 2004, fx 1971, long_rate 1985, short_rate 1979
+[   432s] Euro area: index 2007, fx 1999
+[   432s] Poland: index 2026, fx 2003, long_rate 2001, short_rate 1991
+[   536s] Turkey: index 1997, fx 2005, short_rate 1991
+[   538s] Israel: index 1992, fx 2003, long_rate 1997, short_rate 1992
+[   540s] South Africa: index 2012, fx 1980, long_rate 1957, short_rate 1981
+[   540s] Saudi Arabia: index 2026, fx 2003
+[   541s] Japan: index 1970, fx 1971, long_rate 1989, short_rate 2002
+[   542s] Hong Kong: index 1986, fx 1981
+[   645s] China: index 1997, fx 1981, short_rate 1997
+[   645s] Korea: index 1996, fx 1981, long_rate 2000, short_rate 1991
+[   646s] Taiwan: index 1997, fx 1983
+[   647s] Australia: index 1992, fx 1971, long_rate 1969, short_rate 1968
+[   647s] New Zealand: index 2003, fx 1971, long_rate 1970, short_rate 1974
+[   851s] India: index 1997, vol 2008, fx 1973
+[   953s] Indonesia: index 1990, fx 2001, short_rate 1998
+[   954s] Malaysia: index 1993, fx 1971
+[   955s] Singapore: index 1987, fx 1981
+[   956s] Thailand: index 2026, fx 1981
+[     2s]   universe US: 660 stocks
+[     4s]   universe Canada: 556 stocks
+[     5s]   universe Brazil: 631 stocks
+[     6s]   universe Mexico: 518 stocks
+[     8s]   universe Argentina: 345 stocks
+[     9s]   universe Chile: 96 stocks
+[    10s]   universe UK: 660 stocks
+[    12s]   universe Germany: 660 stocks
+[    13s]   universe France: 476 stocks
+[    14s]   universe Netherlands: 106 stocks
+[    15s]   universe Spain: 192 stocks
+[    16s]   universe Italy: 338 stocks
+[    17s]   universe Switzerland: 272 stocks
+[    18s]   universe Sweden: 497 stocks
+[    19s]   universe Denmark: 142 stocks
+[    21s]   universe Norway: 281 stocks
+[    22s]   universe Finland: 198 stocks
+[    23s]   universe Belgium: 111 stocks
+[    26s]   universe Poland: 496 stocks
+[    28s]   universe Turkey: 472 stocks
+[    29s]   universe Israel: 451 stocks
+[    30s]   universe South Africa: 245 stocks
+[    61s]   screener Saudi Arabia/Healthcare: Failed to perform, curl: (28) Operation timed out after 3000
+[    61s]   universe Saudi Arabia: 339 stocks
+[    63s]   universe Japan: 597 stocks
+[    64s]   universe Hong Kong: 660 stocks
+[    66s]   universe China: 660 stocks
+[    67s]   universe Korea: 546 stocks
+[    68s]   universe Taiwan: 554 stocks
+[    70s]   universe Australia: 602 stocks
+[    71s]   universe New Zealand: 122 stocks
+[   110s]   screener India/Utilities: Failed to perform, curl: (28) Operation timed out after 3000
+[   110s]   universe India: 600 stocks
+[   111s]   universe Indonesia: 539 stocks
+[   113s]   universe Malaysia: 505 stocks
+[   114s]   universe Singapore: 404 stocks
+[   145s]   screener Thailand/Communication Services: Failed to perform, curl: (28) Operation timed out after 3000
+[   145s]   universe Thailand: 586 stocks
+[   145s] universe: 15,117 stocks in 35 markets
+[   170s]   yahoo 100/14457: 99 usable
+[   193s]   yahoo 200/14457: 197 usable
+[   215s]   yahoo 300/14457: 296 usable
+[   233s]   yahoo 400/14457: 396 usable
+[   252s]   yahoo 500/14457: 474 usable
+[   273s]   yahoo 600/14457: 569 usable
+[   294s]   yahoo 700/14457: 669 usable
+[   315s]   yahoo 800/14457: 769 usable
+[   333s]   yahoo 900/14457: 867 usable
+[   355s]   yahoo 1000/14457: 965 usable
+[   376s]   yahoo 1100/14457: 1062 usable
+[   397s]   yahoo 1200/14457: 1160 usable
+[   416s]   yahoo 1300/14457: 1257 usable
+[   436s]   yahoo 1400/14457: 1356 usable
+[   455s]   yahoo 1500/14457: 1453 usable
+[   477s]   yahoo 1600/14457: 1548 usable
+[   494s]   yahoo 1700/14457: 1633 usable
+[   515s]   yahoo 1800/14457: 1729 usable
+[   536s]   yahoo 1900/14457: 1822 usable
+[   555s]   yahoo 2000/14457: 1918 usable
+[   575s]   yahoo 2100/14457: 2016 usable
+[   593s]   yahoo 2200/14457: 2113 usable
+[   612s]   yahoo 2300/14457: 2211 usable
+[   632s]   yahoo 2400/14457: 2306 usable
+[   654s]   yahoo 2500/14457: 2406 usable
+[   670s]   yahoo 2600/14457: 2497 usable
+[   693s]   yahoo 2700/14457: 2596 usable
+[   713s]   yahoo 2800/14457: 2689 usable
+[   731s]   yahoo 2900/14457: 2783 usable
+[   749s]   yahoo 3000/14457: 2877 usable
+[   772s]   yahoo 3100/14457: 2976 usable
+[   791s]   yahoo 3200/14457: 3060 usable
+[   815s]   yahoo 3300/14457: 3157 usable
+[   838s]   yahoo 3400/14457: 3253 usable
+[   854s]   yahoo 3500/14457: 3351 usable
+[   871s]   yahoo 3600/14457: 3443 usable
+[   889s]   yahoo 3700/14457: 3536 usable
+[   908s]   yahoo 3800/14457: 3628 usable
+[   927s]   yahoo 3900/14457: 3724 usable
+[   949s]   yahoo 4000/14457: 3822 usable
+[   970s]   yahoo 4100/14457: 3918 usable
+[   989s]   yahoo 4200/14457: 4013 usable
+[  1009s]   yahoo 4300/14457: 4106 usable
+[  1027s]   yahoo 4400/14457: 4198 usable
+[  1048s]   yahoo 4500/14457: 4289 usable
+[  1066s]   yahoo 4600/14457: 4384 usable
+[  1085s]   yahoo 4700/14457: 4477 usable
+[  1106s]   yahoo 4800/14457: 4570 usable
+[  1125s]   yahoo 4900/14457: 4664 usable
+[  1145s]   yahoo 5000/14457: 4755 usable
+[  1166s]   yahoo 5100/14457: 4854 usable
+[  1187s]   yahoo 5200/14457: 4947 usable
+[  1205s]   yahoo 5300/14457: 5040 usable
+[  1226s]   yahoo 5400/14457: 5134 usable
+[  1246s]   yahoo 5500/14457: 5231 usable
+[  1267s]   yahoo 5600/14457: 5325 usable
+[  1285s]   yahoo 5700/14457: 5415 usable
+[  1304s]   yahoo 5800/14457: 5509 usable
+[  1324s]   yahoo 5900/14457: 5603 usable
+[  1345s]   yahoo 6000/14457: 5700 usable
+[  1365s]   yahoo 6100/14457: 5792 usable
+[  1385s]   yahoo 6200/14457: 5880 usable
+[  1405s]   yahoo 6300/14457: 5976 usable
+[  1425s]   yahoo 6400/14457: 6064 usable
+[  1445s]   yahoo 6500/14457: 6159 usable
+[  1463s]   yahoo 6600/14457: 6256 usable
+[  1482s]   yahoo 6700/14457: 6350 usable
+[  1501s]   yahoo 6800/14457: 6440 usable
+[  1519s]   yahoo 6900/14457: 6536 usable
+[  1539s]   yahoo 7000/14457: 6629 usable
+[  1559s]   yahoo 7100/14457: 6723 usable
+[  1579s]   yahoo 7200/14457: 6819 usable
+[  1600s]   yahoo 7300/14457: 6914 usable
+[  1620s]   yahoo 7400/14457: 7011 usable
+[  1639s]   yahoo 7500/14457: 7105 usable
+[  1659s]   yahoo 7600/14457: 7200 usable
+[  1678s]   yahoo 7700/14457: 7296 usable
+[  1698s]   yahoo 7800/14457: 7388 usable
+[  1716s]   yahoo 7900/14457: 7481 usable
+[  1734s]   yahoo 8000/14457: 7570 usable
+[  1753s]   yahoo 8100/14457: 7662 usable
+[  1771s]   yahoo 8200/14457: 7753 usable
+[  1790s]   yahoo 8300/14457: 7841 usable
+[  1810s]   yahoo 8400/14457: 7934 usable
+[  1828s]   yahoo 8500/14457: 8028 usable
+[  1847s]   yahoo 8600/14457: 8122 usable
+[  1867s]   yahoo 8700/14457: 8216 usable
+[  1887s]   yahoo 8800/14457: 8307 usable
+[  1906s]   yahoo 8900/14457: 8400 usable
+[  1925s]   yahoo 9000/14457: 8494 usable
+[  1945s]   yahoo 9100/14457: 8589 usable
+[  1964s]   yahoo 9200/14457: 8685 usable
+[  1983s]   yahoo 9300/14457: 8781 usable
+[  2001s]   yahoo 9400/14457: 8869 usable
+[  2021s]   yahoo 9500/14457: 8962 usable
+[  2040s]   yahoo 9600/14457: 9055 usable
+[  2057s]   yahoo 9700/14457: 9143 usable
+[  2077s]   yahoo 9800/14457: 9239 usable
+[  2096s]   yahoo 9900/14457: 9328 usable
+[  2114s]   yahoo 10000/14457: 9418 usable
+[  2134s]   yahoo 10100/14457: 9510 usable
+[  2153s]   yahoo 10200/14457: 9601 usable
+[  2172s]   yahoo 10300/14457: 9695 usable
+[  2191s]   yahoo 10400/14457: 9790 usable
+[  2210s]   yahoo 10500/14457: 9881 usable
+[  2229s]   yahoo 10600/14457: 9974 usable
+[  2247s]   yahoo 10700/14457: 10067 usable
+[  2265s]   yahoo 10800/14457: 10165 usable
+[  2283s]   yahoo 10900/14457: 10255 usable
+[  2300s]   yahoo 11000/14457: 10349 usable
+[  2319s]   yahoo 11100/14457: 10440 usable
+[  2338s]   yahoo 11200/14457: 10531 usable
+[  2356s]   yahoo 11300/14457: 10620 usable
+[  2374s]   yahoo 11400/14457: 10713 usable
+[  2392s]   yahoo 11500/14457: 10808 usable
+[  2411s]   yahoo 11600/14457: 10900 usable
+[  2430s]   yahoo 11700/14457: 10992 usable
+[  2450s]   yahoo 11800/14457: 11083 usable
+[  2470s]   yahoo 11900/14457: 11175 usable
+[  2489s]   yahoo 12000/14457: 11269 usable
+[  2509s]   yahoo 12100/14457: 11361 usable
+[  2529s]   yahoo 12200/14457: 11451 usable
+[  2547s]   yahoo 12300/14457: 11545 usable
+[  2568s]   yahoo 12400/14457: 11641 usable
+[  2588s]   yahoo 12500/14457: 11733 usable
+[  2606s]   yahoo 12600/14457: 11826 usable
+[  2625s]   yahoo 12700/14457: 11917 usable
+[  2646s]   yahoo 12800/14457: 12005 usable
+[  2667s]   yahoo 12900/14457: 12099 usable
+[  2685s]   yahoo 13000/14457: 12187 usable
+[  2704s]   yahoo 13100/14457: 12281 usable
+[  2724s]   yahoo 13200/14457: 12374 usable
+[  2743s]   yahoo 13300/14457: 12464 usable
+[  2762s]   yahoo 13400/14457: 12557 usable
+[  2781s]   yahoo 13500/14457: 12651 usable
+[  2802s]   yahoo 13600/14457: 12747 usable
+[  2820s]   yahoo 13700/14457: 12836 usable
+[  2840s]   yahoo 13800/14457: 12925 usable
+[  2859s]   yahoo 13900/14457: 13017 usable
+[  2877s]   yahoo 14000/14457: 13113 usable
+[  2897s]   yahoo 14100/14457: 13207 usable
+[  2917s]   yahoo 14200/14457: 13299 usable
+[  2934s]   yahoo 14300/14457: 13384 usable
+[  2951s]   yahoo 14400/14457: 13473 usable
+[  2960s]   yahoo 14457/14457: 13512 usable
+[  2969s] Argentina: 283 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  2985s] Australia: 584 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  2991s] Belgium: 108 stocks, 7 sector + 0 industry indexes, from 2000-01-04
+[  3002s] Brazil: 589 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3016s] Canada: 431 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3022s] Chile: 95 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3030s] Denmark: 139 stocks, 8 sector + 0 industry indexes, from 2000-01-03
+[  3036s] Finland: 183 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3052s] France: 466 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  3066s] Germany: 615 stocks, 11 sector + 0 industry indexes, from 1996-11-08
+[  3080s] Hong Kong: 587 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3094s] India: 471 stocks, 10 sector + 0 industry indexes, from 1991-01-02
+[  3106s] Indonesia: 531 stocks, 11 sector + 0 industry indexes, from 2000-03-30
+[  3114s] Israel: 418 stocks, 11 sector + 0 industry indexes, from 2000-02-01
+[  3125s] Italy: 324 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3140s] Japan: 593 stocks, 11 sector + 0 industry indexes, from 1999-05-06
+[  3153s] Korea: 536 stocks, 11 sector + 0 industry indexes, from 2000-01-04
+[  3165s] Malaysia: 473 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3176s] Mexico: 487 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3182s] Netherlands: 102 stocks, 6 sector + 0 industry indexes, from 1991-02-12
+[  3188s] New Zealand: 117 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3197s] Norway: 261 stocks, 9 sector + 0 industry indexes, from 2000-01-03
+[  3210s] Poland: 480 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3216s] Saudi Arabia: 329 stocks, 9 sector + 0 industry indexes, from 2010-03-03
+[  3227s] Singapore: 379 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3236s] South Africa: 240 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  3245s] Spain: 187 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  3256s] Sweden: 465 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  3266s] Switzerland: 242 stocks, 9 sector + 0 industry indexes, from 1990-01-03
+[  3280s] Taiwan: 539 stocks, 10 sector + 0 industry indexes, from 1993-01-05
+[  3294s] Thailand: 527 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3305s] Turkey: 433 stocks, 10 sector + 0 industry indexes, from 2000-05-10
+[  3323s] UK: 653 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  3342s] US: 645 stocks, 11 sector + 0 industry indexes, from 1990-01-02
+[     0s] China: 6,269 A-share tickers in Tiingo (346 no longer trading)
+[     0s]   China 0/6,269
+[    52s]   China 500/6,269
+[   110s]   China 1,000/6,269
+[   155s]   China 1,500/6,269
+[   203s]   China 2,000/6,269
+[   254s]   China 2,500/6,269
+[   294s]   China 3,000/6,269
+[   333s]   China 3,500/6,269
+[   381s]   China 4,000/6,269
+[   445s]   China 4,500/6,269
+[   501s]   China 5,000/6,269
+[   547s]   China 5,500/6,269
+[   588s]   China 6,000/6,269
+[   686s] China: 5,973 stocks with data, 612 with a sector label
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/obsidian-technology-/obsidian-technology-/regimes/discovery/data.py", line 540, in <module>
+    {"tiingo": stage_tiingo, "macro": stage_macro, "world": stage_world, "global_stocks": stage_global_stocks, "stocks": stage_stocks,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "china": stage_china, "report": stage_report}[sys.argv[1]]()
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/obsidian-technology-/obsidian-technology-/regimes/discovery/data.py", line 470, in stage_report
+    P = pd.DataFrame(panel).sort_index()
+        ~~~~~~~~~~~~^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/frame.py", line 769, in __init__
+    mgr = dict_to_mgr(data, index, columns, dtype=dtype, copy=copy)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/internals/construction.py", line 460, in dict_to_mgr
+    return arrays_to_mgr(arrays, columns, index, dtype=dtype, consolidate=copy)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/internals/construction.py", line 118, in arrays_to_mgr
+    arrays, refs = _homogenize(arrays, index, dtype)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/internals/construction.py", line 568, in _homogenize
+    val = val.reindex(index)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/series.py", line 5525, in reindex
+    return super().reindex(
+           ~~~~~~~~~~~~~~~^
+        index=index,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        copy=copy,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/generic.py", line 5464, in reindex
+    return self._reindex_axes(
+           ~~~~~~~~~~~~~~~~~~^
+        axes, level, limit, tolerance, method, fill_value
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).__finalize__(self, method="reindex")
+    ^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/generic.py", line 5486, in _reindex_axes
+    new_index, indexer = ax.reindex(
+                         ~~~~~~~~~~^
+        labels, level=level, limit=limit, tolerance=tolerance, method=method
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 4253, in reindex
+    raise ValueError("cannot reindex on an axis with duplicate labels")
+ValueError: cannot reindex on an axis with duplicate labels
+FAILED STAGES: none
+[    66s] cleaning: removed impossible 71, spikes 204, cross-source 1, stale 18156; filled gaps 248005; grades {'C': 564, 'B': 179, 'A': 36}
+[    67s] panel (12248, 779), report out/regimes_data_quality.md
+      industry  sector  asset  macro  stocks  markets with index  markets with vol_index  markets with fx_usd  markets with long_rate  markets with breadth_50d
+1980         0       0      2      5       0                   3                       0                   12                       0                         0
+1981         0       0      2      5       0                   3                       0                   15                       0                         0
+1982         0       0      2      6       0                   3                       0                   15                       0                         0
+1983         1       0      2      7       0                   3                       0                   14                       0                         0
+1984         2       0      2      7       0                   4                       0                   17                       0                         0
+1985         6       0      4      7       0                   4                       0                   18                       0                         0
+1986        24       0      5      9       0                   4                       0                   17                       0                         0
+1987        29       0      5      9       0                   5                       0                   17                       0                         0
+1988        29       0      5      9       0                   7                       0                   17                       0                         0
+1989        30       0      5      9       0                   7                       0                   17                       0                         0
+1990        32       0      5     11       0                   9                       1                   17                       0                         4
+1991        32       0      5     11       0                  10                       1                   17                       0                         5
+1992        32       0      7     11       0                  11                       1                   18                       0                         5
+1993        33       0      8     11       0                  15                       1                   16                       0                         7
+1994        33       0      8     11       0                  17                       1                   19                       0                         7
+1995        33       0      8     11       0                  17                       1                   20                       0                         7
+1996        33       0      9     11       0                  17                       1                   20                       0                        10
+1997        35       0      9     11       0                  22                       1                   20                       0                        12
+1998        36       0      9     11       8                  23                       1                   19                       0                        12
+1999        36       9     10     11       8                  23                       1                   25                       0                        13
+2000        36       9     11     11       8                  23                       1                   25                       0                        30
+2001        38       9     11     13       8                  23                       1                   26                       0                        33
+2002        38       9     13     13       8                  23                       1                   27                       0                        33
+2003        38       9     18     15       8                  24                       1                   25                       0                        33
+2004        38       9     18     15       8                  24                       1                   30                       0                        33
+2005        38       9     19     15       8                  25                       1                   31                       0                        33
+2006        38       9     20     16       8                  25                       1                   33                       0                        33
+2007        38       9     22     18       8                  26                       1                   33                       0                        34
+2008        38       9     22     18       8                  26                       2                   33                       0                        34
+2009        38       9     22     18       8                  27                       2                   33                       0                        34
+2010        38       9     22     18       8                  27                       2                   33                       0                        35
+2011        38       9     22     18       8                  27                       2                   33                       0                        34
+2012        38       9     22     18       8                  28                       2                   33                       0                        35
+2013        38       9     22     18       8                  28                       2                   33                       0                        35
+2014        38       9     22     18       8                  28                       2                   33                       0                        35
+2015        38       9     22     18       8                  28                       2                   33                       0                        35
+2016        38       9     22     18       8                  28                       2                   33                       0                        35
+2017        38       9     22     18       8                  29                       2                   33                       0                        35
+2018        37       9     22     18       8                  29                       2                   33                       0                        35
+2019        37       9     22     18       8                  29                       2                   33                       0                        35
+2020        37       9     22     17       8                  29                       2                   33                       0                        35
+2021        37       9     22     17       8                  29                       2                   33                       0                        35
+2022        33       9     22     17       8                  29                       2                   33                       0                        35
+2023        33       9     22     17       8                  29                       2                   33                       0                        35
+2024        33       9     22     18       8                  29                       2                   33                       0                        35
+2025        33       9     22     18       8                  29                       2                   33                       0                        35
+2026        32       9     22     18       8                  29                       2                   33                       0                        35
+FAILED STAGES: none
+[    76s] Belgium: index from EWK (31 years) instead of Yahoo (0 years)
+[    76s] Austria: index from EWO (31 years) instead of Yahoo (0 years)
+[    76s] South Africa: index from EZA (24 years) instead of Yahoo (15 years)
+[    77s] Chile: index from ECH (19 years) instead of Yahoo (0 years)
+[    77s] Thailand: index from THD (19 years) instead of Yahoo (0 years)
+[    77s] Poland: index from EPOL (17 years) instead of Yahoo (0 years)
+[    77s] Argentina: index from ARGT (16 years) instead of Yahoo (0 years)
+[    77s] Denmark: index from EDEN (15 years) instead of Yahoo (10 years)
+[    77s] Saudi Arabia: index from KSA (11 years) instead of Yahoo (0 years)
+[   109s] cleaning: removed impossible 0, spikes 37, cross-source 1, stale 18354; filled gaps 249526; grades {'C': 564, 'B': 184, 'A': 34}
+[   109s] panel (12248, 782), report out/regimes_data_quality.md
+      industry  sector  asset  macro  stocks  markets with index  markets with vol_index  markets with fx_usd  markets with long_rate  markets with breadth_50d
+1980         0       0      2      5       0                   3                       0                   12                       0                         0
+1981         0       0      2      5       0                   3                       0                   15                       0                         0
+1982         0       0      2      6       0                   3                       0                   15                       0                         0
+1983         1       0      2      7       0                   3                       0                   14                       0                         0
+1984         2       0      2      7       0                   4                       0                   17                       0                         0
+1985         6       0      4      7       0                   4                       0                   18                       0                         0
+1986        24       0      5      9       0                   4                       0                   17                       0                         0
+1987        29       0      5      9       0                   5                       0                   17                       0                         0
+1988        29       0      5      9       0                   7                       0                   17                       0                         0
+1989        30       0      5      9       0                   7                       0                   17                       0                         0
+1990        32       0      5     11       0                   9                       1                   17                       0                         4
+1991        32       0      5     11       0                  10                       1                   17                       0                         5
+1992        32       0      7     11       0                  11                       1                   18                       0                         5
+1993        33       0      8     11       0                  15                       1                   16                       0                         7
+1994        33       0      8     11       0                  17                       1                   19                       0                         7
+1995        33       0      8     11       0                  17                       1                   20                       0                         7
+1996        33       0      9     11       0                  19                       1                   20                       0                        10
+1997        35       0      9     11       0                  24                       1                   20                       0                        12
+1998        36       0      9     11       8                  25                       1                   19                       0                        12
+1999        36       9     10     11       8                  25                       1                   25                       0                        13
+2000        36       9     11     11       8                  25                       1                   25                       0                        30
+2001        38       9     11     13       8                  25                       1                   26                       0                        33
+2002        38       9     13     13       8                  25                       1                   27                       0                        33
+2003        38       9     18     15       8                  27                       1                   25                       0                        33
+2004        38       9     18     15       8                  27                       1                   30                       0                        33
+2005        38       9     19     15       8                  28                       1                   31                       0                        33
+2006        38       9     20     16       8                  28                       1                   33                       0                        33
+2007        38       9     22     18       8                  29                       1                   33                       0                        34
+2008        38       9     22     18       8                  31                       2                   33                       0                        34
+2009        38       9     22     18       8                  32                       2                   33                       0                        34
+2010        38       9     22     18       8                  33                       2                   33                       0                        35
+2011        38       9     22     18       8                  34                       2                   33                       0                        34
+2012        38       9     22     18       8                  35                       2                   33                       0                        35
+2013        38       9     22     18       8                  35                       2                   33                       0                        35
+2014        38       9     22     18       8                  35                       2                   33                       0                        35
+2015        38       9     22     18       8                  35                       2                   33                       0                        35
+2016        38       9     22     18       8                  36                       2                   33                       0                        35
+2017        38       9     22     18       8                  36                       2                   33                       0                        35
+2018        37       9     22     18       8                  36                       2                   33                       0                        35
+2019        37       9     22     18       8                  36                       2                   33                       0                        35
+2020        37       9     22     17       8                  36                       2                   33                       0                        35
+2021        37       9     22     17       8                  36                       2                   33                       0                        35
+2022        33       9     22     17       8                  36                       2                   33                       0                        35
+2023        33       9     22     17       8                  36                       2                   33                       0                        35
+2024        33       9     22     18       8                  36                       2                   33                       0                        35
+2025        33       9     22     18       8                  36                       2                   33                       0                        35
+2026        32       9     22     18       8                  36                       2                   33                       0                        35
+FAILED STAGES: none
+[     0s] universe: 15,117 stocks in 35 markets
+[    21s]   yahoo 100/14457: 99 usable
+[    40s]   yahoo 200/14457: 197 usable
+[    60s]   yahoo 300/14457: 296 usable
+[    78s]   yahoo 400/14457: 396 usable
+[    93s]   yahoo 500/14457: 474 usable
+[   110s]   yahoo 600/14457: 569 usable
+[   127s]   yahoo 700/14457: 669 usable
+[   143s]   yahoo 800/14457: 769 usable
+[   162s]   yahoo 900/14457: 867 usable
+[   183s]   yahoo 1000/14457: 965 usable
+[   206s]   yahoo 1100/14457: 1062 usable
+[   227s]   yahoo 1200/14457: 1160 usable
+[   246s]   yahoo 1300/14457: 1257 usable
+[   265s]   yahoo 1400/14457: 1356 usable
+[   285s]   yahoo 1500/14457: 1453 usable
+[   306s]   yahoo 1600/14457: 1548 usable
+[   324s]   yahoo 1700/14457: 1633 usable
+[   344s]   yahoo 1800/14457: 1729 usable
+[   364s]   yahoo 1900/14457: 1822 usable
+[   383s]   yahoo 2000/14457: 1918 usable
+[   403s]   yahoo 2100/14457: 2016 usable
+[   422s]   yahoo 2200/14457: 2113 usable
+[   441s]   yahoo 2300/14457: 2211 usable
+[   461s]   yahoo 2400/14457: 2306 usable
+[   483s]   yahoo 2500/14457: 2406 usable
+[   501s]   yahoo 2600/14457: 2497 usable
+[   528s]   yahoo 2700/14457: 2596 usable
+[   548s]   yahoo 2800/14457: 2689 usable
+[   568s]   yahoo 2900/14457: 2783 usable
+[   586s]   yahoo 3000/14457: 2877 usable
+[   608s]   yahoo 3100/14457: 2976 usable
+[   624s]   yahoo 3200/14457: 3060 usable
+[   641s]   yahoo 3300/14457: 3157 usable
+[   659s]   yahoo 3400/14457: 3253 usable
+[   672s]   yahoo 3500/14457: 3351 usable
+[   686s]   yahoo 3600/14457: 3443 usable
+[   700s]   yahoo 3700/14457: 3536 usable
+[   715s]   yahoo 3800/14457: 3628 usable
+[   731s]   yahoo 3900/14457: 3724 usable
+[   752s]   yahoo 4000/14457: 3822 usable
+[   772s]   yahoo 4100/14457: 3918 usable
+[   791s]   yahoo 4200/14457: 4013 usable
+[   810s]   yahoo 4300/14457: 4106 usable
+[   829s]   yahoo 4400/14457: 4198 usable
+[   848s]   yahoo 4500/14457: 4289 usable
+[   867s]   yahoo 4600/14457: 4384 usable
+[   886s]   yahoo 4700/14457: 4477 usable
+[   902s]   yahoo 4800/14457: 4570 usable
+[   918s]   yahoo 4900/14457: 4664 usable
+[   934s]   yahoo 5000/14457: 4755 usable
+[   955s]   yahoo 5100/14457: 4854 usable
+[   972s]   yahoo 5200/14457: 4947 usable
+[   986s]   yahoo 5300/14457: 5040 usable
+[  1002s]   yahoo 5400/14457: 5134 usable
+[  1018s]   yahoo 5500/14457: 5231 usable
+[  1034s]   yahoo 5600/14457: 5325 usable
+[  1049s]   yahoo 5700/14457: 5415 usable
+[  1065s]   yahoo 5800/14457: 5509 usable
+[  1081s]   yahoo 5900/14457: 5603 usable
+[  1097s]   yahoo 6000/14457: 5700 usable
+[  1114s]   yahoo 6100/14457: 5792 usable
+[  1130s]   yahoo 6200/14457: 5880 usable
+[  1150s]   yahoo 6300/14457: 5976 usable
+[  1170s]   yahoo 6400/14457: 6064 usable
+[  1189s]   yahoo 6500/14457: 6159 usable
+[  1208s]   yahoo 6600/14457: 6256 usable
+[  1226s]   yahoo 6700/14457: 6350 usable
+[  1246s]   yahoo 6800/14457: 6440 usable
+[  1264s]   yahoo 6900/14457: 6536 usable
+[  1283s]   yahoo 7000/14457: 6629 usable
+[  1303s]   yahoo 7100/14457: 6723 usable
+[  1322s]   yahoo 7200/14457: 6819 usable
+[  1342s]   yahoo 7300/14457: 6914 usable
+[  1361s]   yahoo 7400/14457: 7011 usable
+[  1381s]   yahoo 7500/14457: 7105 usable
+[  1400s]   yahoo 7600/14457: 7200 usable
+[  1423s]   yahoo 7700/14457: 7296 usable
+[  1439s]   yahoo 7800/14457: 7388 usable
+[  1454s]   yahoo 7900/14457: 7481 usable
+[  1472s]   yahoo 8000/14457: 7570 usable
+[  1491s]   yahoo 8100/14457: 7662 usable
+[  1510s]   yahoo 8200/14457: 7753 usable
+[  1528s]   yahoo 8300/14457: 7841 usable
+[  1548s]   yahoo 8400/14457: 7934 usable
+[  1564s]   yahoo 8500/14457: 8028 usable
+[  1580s]   yahoo 8600/14457: 8122 usable
+[  1598s]   yahoo 8700/14457: 8216 usable
+[  1618s]   yahoo 8800/14457: 8307 usable
+[  1647s]   yahoo 8900/14457: 8399 usable
+[  1666s]   yahoo 9000/14457: 8493 usable
+[  1682s]   yahoo 9100/14457: 8588 usable
+[  1702s]   yahoo 9200/14457: 8683 usable
+[  1718s]   yahoo 9300/14457: 8779 usable
+[  1738s]   yahoo 9400/14457: 8867 usable
+[  1764s]   yahoo 9500/14457: 8959 usable
+[  1786s]   yahoo 9600/14457: 9052 usable
+[  1805s]   yahoo 9700/14457: 9140 usable
+[  1829s]   yahoo 9800/14457: 9235 usable
+[  1850s]   yahoo 9900/14457: 9324 usable
+[  1865s]   yahoo 10000/14457: 9414 usable
+[  1881s]   yahoo 10100/14457: 9506 usable
+[  1901s]   yahoo 10200/14457: 9596 usable
+[  1919s]   yahoo 10300/14457: 9690 usable
+[  1942s]   yahoo 10400/14457: 9785 usable
+[  1963s]   yahoo 10500/14457: 9876 usable
+[  1984s]   yahoo 10600/14457: 9969 usable
+[  2003s]   yahoo 10700/14457: 10062 usable
+[  2021s]   yahoo 10800/14457: 10160 usable
+[  2040s]   yahoo 10900/14457: 10250 usable
+[  2061s]   yahoo 11000/14457: 10344 usable
+[  2078s]   yahoo 11100/14457: 10435 usable
+[  2102s]   yahoo 11200/14457: 10526 usable
+[  2120s]   yahoo 11300/14457: 10615 usable
+[  2136s]   yahoo 11400/14457: 10708 usable
+[  2153s]   yahoo 11500/14457: 10803 usable
+[  2168s]   yahoo 11600/14457: 10895 usable
+[  2184s]   yahoo 11700/14457: 10987 usable
+[  2206s]   yahoo 11800/14457: 11078 usable
+[  2234s]   yahoo 11900/14457: 11170 usable
+[  2263s]   yahoo 12000/14457: 11263 usable
+[  2283s]   yahoo 12100/14457: 11355 usable
+[  2304s]   yahoo 12200/14457: 11445 usable
+[  2331s]   yahoo 12300/14457: 11539 usable
+[  2356s]   yahoo 12400/14457: 11635 usable
+[  2373s]   yahoo 12500/14457: 11727 usable
+[  2392s]   yahoo 12600/14457: 11820 usable
+[  2410s]   yahoo 12700/14457: 11911 usable
+[  2430s]   yahoo 12800/14457: 11999 usable
+[  2451s]   yahoo 12900/14457: 12093 usable
+[  2469s]   yahoo 13000/14457: 12181 usable
+[  2488s]   yahoo 13100/14457: 12275 usable
+[  2508s]   yahoo 13200/14457: 12367 usable
+[  2523s]   yahoo 13300/14457: 12457 usable
+[  2539s]   yahoo 13400/14457: 12550 usable
+[  2554s]   yahoo 13500/14457: 12644 usable
+[  2571s]   yahoo 13600/14457: 12740 usable
+[  2587s]   yahoo 13700/14457: 12829 usable
+[  2602s]   yahoo 13800/14457: 12918 usable
+[  2621s]   yahoo 13900/14457: 13010 usable
+[  2640s]   yahoo 14000/14457: 13106 usable
+[  2660s]   yahoo 14100/14457: 13200 usable
+[  2680s]   yahoo 14200/14457: 13292 usable
+[  2695s]   yahoo 14300/14457: 13377 usable
+[  2709s]   yahoo 14400/14457: 13466 usable
+[  2717s]   yahoo 14457/14457: 13505 usable
+[  2720s]   Argentina: S7 excluded 100% of stock-days (behave like US stocks), e.g. AAPL.BA, TSM.BA, ADP.BA, ORCL.BA, MSFT.BA
+[  2720s] Argentina: 283 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  2732s]   Australia: S7 excluded 20% of stock-days (behave like US stocks), e.g. SKS.AX, STV.AX, AKG.AX, EMP.AX, ECH.AX
+[  2732s] Australia: 583 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  2735s] Belgium: 108 stocks, 7 sector + 0 industry indexes, from 2000-01-04
+[  2744s]   Brazil: S7 excluded 56% of stock-days (behave like US stocks), e.g. MSFT34.SA, CSCO34.SA, ORCL34.SA, ITLC34.SA, JPMC34.SA
+[  2744s] Brazil: 588 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2753s]   Canada: S7 excluded 24% of stock-days (behave like US stocks), e.g. 
+[  2753s] Canada: 430 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  2757s] Chile: 95 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  2759s]   Denmark: S7 excluded 64% of stock-days (behave like US stocks), e.g. GN.CO, BO.CO, COLUM.CO, RTX.CO, ESG.CO
+[  2759s] Denmark: 139 stocks, 8 sector + 0 industry indexes, from 2000-01-03
+[  2763s] Finland: 183 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  2775s]   France: S7 excluded 19% of stock-days (behave like US stocks), e.g. 
+[  2775s] France: 466 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  2786s]   Germany: S7 excluded 21% of stock-days (behave like US stocks), e.g. IUI1.DE
+[  2786s] Germany: 615 stocks, 11 sector + 0 industry indexes, from 1996-11-08
+[  2796s]   Hong Kong: S7 excluded 7% of stock-days (behave like US stocks), e.g. 
+[  2796s] Hong Kong: 587 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2805s]   India: S7 excluded 6% of stock-days (behave like US stocks), e.g. 
+[  2805s] India: 471 stocks, 10 sector + 0 industry indexes, from 1991-01-02
+[  2814s]   Indonesia: S7 excluded 17% of stock-days (behave like US stocks), e.g. BSWD.JK, ARGO.JK, BNBR.JK, JSPT.JK
+[  2814s] Indonesia: 531 stocks, 11 sector + 0 industry indexes, from 2000-03-30
+[  2821s]   Israel: S7 excluded 18% of stock-days (behave like US stocks), e.g. 
+[  2821s] Israel: 418 stocks, 11 sector + 0 industry indexes, from 2000-02-01
+[  2828s]   Italy: S7 excluded 14% of stock-days (behave like US stocks), e.g. 
+[  2828s] Italy: 324 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  2839s]   Japan: S7 excluded 3% of stock-days (behave like US stocks), e.g. 
+[  2839s] Japan: 593 stocks, 11 sector + 0 industry indexes, from 1999-05-06
+[  2849s]   Korea: S7 excluded 5% of stock-days (behave like US stocks), e.g. 003380.KQ
+[  2849s] Korea: 536 stocks, 11 sector + 0 industry indexes, from 2000-01-04
+[  2858s]   Malaysia: S7 excluded 11% of stock-days (behave like US stocks), e.g. 
+[  2858s] Malaysia: 473 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2865s]   Mexico: S7 excluded 59% of stock-days (behave like US stocks), e.g. AAPL.MX, MSFT.MX, NVDA.MX, TSMN.MX, MU.MX
+[  2865s] Mexico: 487 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2869s]   Netherlands: S7 excluded 14% of stock-days (behave like US stocks), e.g. 
+[  2869s] Netherlands: 102 stocks, 6 sector + 0 industry indexes, from 1991-02-12
+[  2872s]   New Zealand: S7 excluded 25% of stock-days (behave like US stocks), e.g. BFG.NZ, MOV.NZ, BAI.NZ
+[  2872s] New Zealand: 117 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  2878s]   Norway: S7 excluded 24% of stock-days (behave like US stocks), e.g. VVL.OL, POL.OL, GYL.OL
+[  2878s] Norway: 261 stocks, 9 sector + 0 industry indexes, from 2000-01-03
+[  2883s]   Poland: S7 excluded 100% of stock-days (behave like US stocks), e.g. ACP.WA, ASB.WA, ASE.WA, ABS.WA, CMP.WA
+[  2883s] Poland: 479 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2885s]   Saudi Arabia: S7 excluded 100% of stock-days (behave like US stocks), e.g. 1214.SR, 1120.SR, 1180.SR, 1010.SR, 1060.SR
+[  2885s] Saudi Arabia: 329 stocks, 9 sector + 0 industry indexes, from 2010-03-03
+[  2893s]   Singapore: S7 excluded 18% of stock-days (behave like US stocks), e.g. 
+[  2893s] Singapore: 378 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  2897s]   South Africa: S7 excluded 51% of stock-days (behave like US stocks), e.g. DTC.JO, IOC.JO, MST.JO, PBT.JO, NWL.JO
+[  2897s] South Africa: 240 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  2903s]   Spain: S7 excluded 17% of stock-days (behave like US stocks), e.g. DESA.MC, XVOLB.MC, LIB.MC
+[  2903s] Spain: 186 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  2910s]   Sweden: S7 excluded 29% of stock-days (behave like US stocks), e.g. CAT-A.ST, HAV-B.ST, MSON-A.ST, SKMO.ST, ALM.ST
+[  2910s] Sweden: 465 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  2917s]   Switzerland: S7 excluded 16% of stock-days (behave like US stocks), e.g. 
+[  2917s] Switzerland: 242 stocks, 9 sector + 0 industry indexes, from 1990-01-03
+[  2927s]   Taiwan: S7 excluded 5% of stock-days (behave like US stocks), e.g. 
+[  2927s] Taiwan: 539 stocks, 10 sector + 0 industry indexes, from 1993-01-05
+[  2933s]   Thailand: S7 excluded 100% of stock-days (behave like US stocks), e.g. KCE.BK, CCET.BK, HANA.BK, SIS.BK, AIT.BK
+[  2933s] Thailand: 527 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  2941s]   Turkey: S7 excluded 5% of stock-days (behave like US stocks), e.g. 
+[  2941s] Turkey: 433 stocks, 10 sector + 0 industry indexes, from 2000-05-10
+[  2955s]   UK: S7 excluded 13% of stock-days (behave like US stocks), e.g. VALT.L, JEL.L
+[  2955s] UK: 652 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  2968s] US: 645 stocks, 11 sector + 0 industry indexes, from 1990-01-02
+[    45s] Belgium: index from EWK (31 years) instead of Yahoo (0 years)
+[    45s] Austria: index from EWO (31 years) instead of Yahoo (0 years)
+[    45s] South Africa: index from EZA (24 years) instead of Yahoo (15 years)
+[    45s] Chile: index from ECH (19 years) instead of Yahoo (0 years)
+[    45s] Thailand: index from THD (19 years) instead of Yahoo (0 years)
+[    45s] Poland: index from EPOL (17 years) instead of Yahoo (0 years)
+[    45s] Argentina: index from ARGT (16 years) instead of Yahoo (0 years)
+[    45s] Denmark: index from EDEN (15 years) instead of Yahoo (10 years)
+[    45s] Saudi Arabia: index from KSA (11 years) instead of Yahoo (0 years)
+[    66s] cleaning: removed impossible 0, spikes 36, cross-source 1, stale 18354; filled gaps 226470; grades {'C': 564, 'B': 184, 'A': 34}
+[    66s] panel (12248, 782), report out/regimes_data_quality.md
+      industry  sector  asset  macro  stocks  markets with index  markets with vol_index  markets with fx_usd  markets with long_rate  markets with breadth_50d
+1980         0       0      2      5       0                   3                       0                   12                       0                         0
+1981         0       0      2      5       0                   3                       0                   15                       0                         0
+1982         0       0      2      6       0                   3                       0                   15                       0                         0
+1983         1       0      2      7       0                   3                       0                   14                       0                         0
+1984         2       0      2      7       0                   4                       0                   17                       0                         0
+1985         6       0      4      7       0                   4                       0                   18                       0                         0
+1986        24       0      5      9       0                   4                       0                   17                       0                         0
+1987        29       0      5      9       0                   5                       0                   17                       0                         0
+1988        29       0      5      9       0                   7                       0                   17                       0                         0
+1989        30       0      5      9       0                   7                       0                   17                       0                         0
+1990        32       0      5     11       0                   9                       1                   17                       0                         3
+1991        32       0      5     11       0                  10                       1                   17                       0                         4
+1992        32       0      7     11       0                  11                       1                   18                       0                         4
+1993        33       0      8     11       0                  15                       1                   16                       0                         4
+1994        33       0      8     11       0                  17                       1                   19                       0                         5
+1995        33       0      8     11       0                  17                       1                   20                       0                         5
+1996        33       0      9     11       0                  19                       1                   20                       0                         5
+1997        35       0      9     11       0                  24                       1                   20                       0                         8
+1998        36       0      9     11       8                  25                       1                   19                       0                        11
+1999        36       9     10     11       8                  25                       1                   25                       0                        11
+2000        36       9     11     11       8                  25                       1                   25                       0                        22
+2001        38       9     11     13       8                  25                       1                   26                       0                        25
+2002        38       9     13     13       8                  25                       1                   27                       0                        25
+2003        38       9     18     15       8                  27                       1                   25                       0                        26
+2004        38       9     18     15       8                  27                       1                   30                       0                        26
+2005        38       9     19     15       8                  28                       1                   31                       0                        27
+2006        38       9     20     16       8                  28                       1                   33                       0                        27
+2007        38       9     22     18       8                  29                       1                   33                       0                        28
+2008        38       9     22     18       8                  31                       2                   33                       0                        28
+2009        38       9     22     18       8                  32                       2                   33                       0                        29
+2010        38       9     22     18       8                  33                       2                   33                       0                        29
+2011        38       9     22     18       8                  34                       2                   33                       0                        29
+2012        38       9     22     18       8                  35                       2                   33                       0                        29
+2013        38       9     22     18       8                  35                       2                   33                       0                        30
+2014        38       9     22     18       8                  35                       2                   33                       0                        30
+2015        38       9     22     18       8                  35                       2                   33                       0                        30
+2016        38       9     22     18       8                  36                       2                   33                       0                        30
+2017        38       9     22     18       8                  36                       2                   33                       0                        31
+2018        37       9     22     18       8                  36                       2                   33                       0                        31
+2019        37       9     22     18       8                  36                       2                   33                       0                        31
+2020        37       9     22     17       8                  36                       2                   33                       0                        31
+2021        37       9     22     17       8                  36                       2                   33                       0                        31
+2022        33       9     22     17       8                  36                       2                   33                       0                        31
+2023        33       9     22     17       8                  36                       2                   33                       0                        31
+2024        33       9     22     18       8                  36                       2                   33                       0                        31
+2025        33       9     22     18       8                  36                       2                   33                       0                        31
+2026        32       9     22     18       8                  36                       2                   33                       0                        31
+FAILED STAGES: none
+[     0s] universe: 15,117 stocks in 35 markets
+[    28s]   yahoo 100/14457: 99 usable
+[    55s]   yahoo 200/14457: 197 usable
+[    79s]   yahoo 300/14457: 296 usable
+[    97s]   yahoo 400/14457: 396 usable
+[   117s]   yahoo 500/14457: 474 usable
+[   140s]   yahoo 600/14457: 569 usable
+[   161s]   yahoo 700/14457: 669 usable
+[   183s]   yahoo 800/14457: 762 usable
+[   198s]   yahoo 900/14457: 827 usable
+[   221s]   yahoo 1000/14457: 925 usable
+[   242s]   yahoo 1100/14457: 1021 usable
+[   264s]   yahoo 1200/14457: 1119 usable
+[   284s]   yahoo 1300/14457: 1216 usable
+[   306s]   yahoo 1400/14457: 1315 usable
+[   327s]   yahoo 1500/14457: 1412 usable
+[   349s]   yahoo 1600/14457: 1506 usable
+[   368s]   yahoo 1700/14457: 1591 usable
+[   390s]   yahoo 1800/14457: 1687 usable
+[   411s]   yahoo 1900/14457: 1780 usable
+[   431s]   yahoo 2000/14457: 1876 usable
+[   452s]   yahoo 2100/14457: 1974 usable
+[   473s]   yahoo 2200/14457: 2071 usable
+[   491s]   yahoo 2300/14457: 2169 usable
+[   514s]   yahoo 2400/14457: 2264 usable
+[   537s]   yahoo 2500/14457: 2364 usable
+[   555s]   yahoo 2600/14457: 2455 usable
+[   578s]   yahoo 2700/14457: 2554 usable
+[   598s]   yahoo 2800/14457: 2647 usable
+[   618s]   yahoo 2900/14457: 2741 usable
+[   638s]   yahoo 3000/14457: 2835 usable
+[   663s]   yahoo 3100/14457: 2934 usable
+[   684s]   yahoo 3200/14457: 3018 usable
+[   708s]   yahoo 3300/14457: 3115 usable
+[   733s]   yahoo 3400/14457: 3211 usable
+[   752s]   yahoo 3500/14457: 3309 usable
+[   770s]   yahoo 3600/14457: 3401 usable
+[   788s]   yahoo 3700/14457: 3494 usable
+[   809s]   yahoo 3800/14457: 3586 usable
+[   831s]   yahoo 3900/14457: 3682 usable
+[   854s]   yahoo 4000/14457: 3780 usable
+[   877s]   yahoo 4100/14457: 3876 usable
+[   898s]   yahoo 4200/14457: 3971 usable
+[   918s]   yahoo 4300/14457: 4064 usable
+[   938s]   yahoo 4400/14457: 4155 usable
+[   959s]   yahoo 4500/14457: 4246 usable
+[   978s]   yahoo 4600/14457: 4341 usable
+[   999s]   yahoo 4700/14457: 4434 usable
+[  1021s]   yahoo 4800/14457: 4527 usable
+[  1041s]   yahoo 4900/14457: 4620 usable
+[  1063s]   yahoo 5000/14457: 4711 usable
+[  1085s]   yahoo 5100/14457: 4810 usable
+[  1107s]   yahoo 5200/14457: 4901 usable
+[  1125s]   yahoo 5300/14457: 4994 usable
+[  1146s]   yahoo 5400/14457: 5088 usable
+[  1168s]   yahoo 5500/14457: 5185 usable
+[  1191s]   yahoo 5600/14457: 5278 usable
+[  1210s]   yahoo 5700/14457: 5368 usable
+[  1231s]   yahoo 5800/14457: 5462 usable
+[  1253s]   yahoo 5900/14457: 5556 usable
+[  1274s]   yahoo 6000/14457: 5653 usable
+[  1295s]   yahoo 6100/14457: 5745 usable
+[  1316s]   yahoo 6200/14457: 5833 usable
+[  1337s]   yahoo 6300/14457: 5929 usable
+[  1359s]   yahoo 6400/14457: 6017 usable
+[  1379s]   yahoo 6500/14457: 6111 usable
+[  1399s]   yahoo 6600/14457: 6207 usable
+[  1420s]   yahoo 6700/14457: 6301 usable
+[  1439s]   yahoo 6800/14457: 6391 usable
+[  1459s]   yahoo 6900/14457: 6487 usable
+[  1480s]   yahoo 7000/14457: 6580 usable
+[  1501s]   yahoo 7100/14457: 6674 usable
+[  1522s]   yahoo 7200/14457: 6770 usable
+[  1543s]   yahoo 7300/14457: 6865 usable
+[  1564s]   yahoo 7400/14457: 6962 usable
+[  1585s]   yahoo 7500/14457: 7056 usable
+[  1606s]   yahoo 7600/14457: 7151 usable
+[  1625s]   yahoo 7700/14457: 7247 usable
+[  1647s]   yahoo 7800/14457: 7339 usable
+[  1667s]   yahoo 7900/14457: 7432 usable
+[  1686s]   yahoo 8000/14457: 7521 usable
+[  1705s]   yahoo 8100/14457: 7612 usable
+[  1725s]   yahoo 8200/14457: 7703 usable
+[  1745s]   yahoo 8300/14457: 7791 usable
+[  1767s]   yahoo 8400/14457: 7884 usable
+[  1788s]   yahoo 8500/14457: 7978 usable
+[  1810s]   yahoo 8600/14457: 8072 usable
+[  1832s]   yahoo 8700/14457: 8166 usable
+[  1854s]   yahoo 8800/14457: 8257 usable
+[  1876s]   yahoo 8900/14457: 8348 usable
+[  1897s]   yahoo 9000/14457: 8442 usable
+[  1918s]   yahoo 9100/14457: 8537 usable
+[  1939s]   yahoo 9200/14457: 8633 usable
+[  1959s]   yahoo 9300/14457: 8729 usable
+[  1979s]   yahoo 9400/14457: 8816 usable
+[  2000s]   yahoo 9500/14457: 8909 usable
+[  2021s]   yahoo 9600/14457: 9002 usable
+[  2040s]   yahoo 9700/14457: 9090 usable
+[  2060s]   yahoo 9800/14457: 9185 usable
+[  2080s]   yahoo 9900/14457: 9274 usable
+[  2099s]   yahoo 10000/14457: 9363 usable
+[  2121s]   yahoo 10100/14457: 9455 usable
+[  2142s]   yahoo 10200/14457: 9546 usable
+[  2162s]   yahoo 10300/14457: 9640 usable
+[  2181s]   yahoo 10400/14457: 9735 usable
+[  2202s]   yahoo 10500/14457: 9826 usable
+[  2222s]   yahoo 10600/14457: 9919 usable
+[  2242s]   yahoo 10700/14457: 10012 usable
+[  2262s]   yahoo 10800/14457: 10110 usable
+[  2282s]   yahoo 10900/14457: 10200 usable
+[  2301s]   yahoo 11000/14457: 10294 usable
+[  2321s]   yahoo 11100/14457: 10385 usable
+[  2342s]   yahoo 11200/14457: 10475 usable
+[  2361s]   yahoo 11300/14457: 10564 usable
+[  2381s]   yahoo 11400/14457: 10657 usable
+[  2401s]   yahoo 11500/14457: 10752 usable
+[  2421s]   yahoo 11600/14457: 10844 usable
+[  2440s]   yahoo 11700/14457: 10936 usable
+[  2463s]   yahoo 11800/14457: 11027 usable
+[  2484s]   yahoo 11900/14457: 11119 usable
+[  2504s]   yahoo 12000/14457: 11213 usable
+[  2524s]   yahoo 12100/14457: 11305 usable
+[  2545s]   yahoo 12200/14457: 11395 usable
+[  2566s]   yahoo 12300/14457: 11489 usable
+[  2589s]   yahoo 12400/14457: 11585 usable
+[  2609s]   yahoo 12500/14457: 11676 usable
+[  2629s]   yahoo 12600/14457: 11768 usable
+[  2650s]   yahoo 12700/14457: 11859 usable
+[  2672s]   yahoo 12800/14457: 11947 usable
+[  2693s]   yahoo 12900/14457: 12041 usable
+[  2713s]   yahoo 13000/14457: 12129 usable
+[  2733s]   yahoo 13100/14457: 12223 usable
+[  2756s]   yahoo 13200/14457: 12316 usable
+[  2775s]   yahoo 13300/14457: 12406 usable
+[  2795s]   yahoo 13400/14457: 12499 usable
+[  2815s]   yahoo 13500/14457: 12593 usable
+[  2837s]   yahoo 13600/14457: 12689 usable
+[  2858s]   yahoo 13700/14457: 12778 usable
+[  2878s]   yahoo 13800/14457: 12867 usable
+[  2898s]   yahoo 13900/14457: 12959 usable
+[  2919s]   yahoo 14000/14457: 13055 usable
+[  2940s]   yahoo 14100/14457: 13149 usable
+[  2961s]   yahoo 14200/14457: 13241 usable
+[  2981s]   yahoo 14300/14457: 13325 usable
+[  2999s]   yahoo 14400/14457: 13414 usable
+[  3009s]   yahoo 14457/14457: 13453 usable
+[  3018s]   Argentina: S7 excluded 8% of stock-days (behave like US stocks), e.g. 
+[  3018s] Argentina: 283 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  3035s]   Australia: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3035s] Australia: 584 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  3042s]   Belgium: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3042s] Belgium: 108 stocks, 7 sector + 0 industry indexes, from 2000-01-04
+[  3055s]   Brazil: S7 excluded 9% of stock-days (behave like US stocks), e.g. 
+[  3055s] Brazil: 588 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3069s]   Canada: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3069s] Canada: 430 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3076s]   Chile: S7 excluded 1% of stock-days (behave like US stocks), e.g. 
+[  3076s] Chile: 95 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3083s]   Denmark: S7 excluded 5% of stock-days (behave like US stocks), e.g. 
+[  3083s] Denmark: 139 stocks, 8 sector + 0 industry indexes, from 2000-01-03
+[  3090s] Finland: 183 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3107s]   France: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3107s] France: 464 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  3124s]   Germany: S7 excluded 2% of stock-days (behave like US stocks), e.g. 
+[  3124s] Germany: 615 stocks, 11 sector + 0 industry indexes, from 1996-11-08
+[  3138s]   Hong Kong: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3138s] Hong Kong: 586 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3154s]   India: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3154s] India: 472 stocks, 10 sector + 0 industry indexes, from 1991-01-02
+[  3167s]   Indonesia: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3167s] Indonesia: 531 stocks, 11 sector + 0 industry indexes, from 2000-03-30
+[  3176s]   Israel: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3176s] Israel: 418 stocks, 11 sector + 0 industry indexes, from 2000-02-01
+[  3190s]   Italy: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3190s] Italy: 324 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3205s]   Japan: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3205s] Japan: 593 stocks, 11 sector + 0 industry indexes, from 1999-05-06
+[  3220s]   Korea: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3220s] Korea: 536 stocks, 11 sector + 0 industry indexes, from 2000-01-04
+[  3234s]   Malaysia: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3234s] Malaysia: 473 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3245s]   Mexico: S7 excluded 8% of stock-days (behave like US stocks), e.g. 
+[  3245s] Mexico: 486 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3252s]   Netherlands: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3252s] Netherlands: 102 stocks, 6 sector + 0 industry indexes, from 1991-02-12
+[  3258s]   New Zealand: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3258s] New Zealand: 115 stocks, 7 sector + 0 industry indexes, from 2000-01-03
+[  3268s]   Norway: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3268s] Norway: 261 stocks, 9 sector + 0 industry indexes, from 2000-01-03
+[  3281s]   Poland: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3281s] Poland: 471 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3288s]   Saudi Arabia: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3288s] Saudi Arabia: 328 stocks, 9 sector + 0 industry indexes, from 2010-03-03
+[  3300s]   Singapore: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3300s] Singapore: 379 stocks, 11 sector + 0 industry indexes, from 2000-01-03
+[  3310s]   South Africa: S7 excluded 1% of stock-days (behave like US stocks), e.g. 
+[  3310s] South Africa: 240 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  3319s]   Spain: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3319s] Spain: 187 stocks, 10 sector + 0 industry indexes, from 2000-01-03
+[  3332s]   Sweden: S7 excluded 2% of stock-days (behave like US stocks), e.g. 
+[  3332s] Sweden: 465 stocks, 9 sector + 0 industry indexes, from 1998-12-30
+[  3343s]   Switzerland: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3343s] Switzerland: 241 stocks, 9 sector + 0 industry indexes, from 1990-01-03
+[  3358s]   Taiwan: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3358s] Taiwan: 539 stocks, 10 sector + 0 industry indexes, from 1993-01-05
+[  3373s]   Thailand: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3373s] Thailand: 527 stocks, 10 sector + 0 industry indexes, from 1990-01-01
+[  3386s]   Turkey: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3386s] Turkey: 433 stocks, 10 sector + 0 industry indexes, from 2000-05-10
+[  3406s]   UK: S7 excluded 0% of stock-days (behave like US stocks), e.g. 
+[  3406s] UK: 612 stocks, 11 sector + 0 industry indexes, from 1990-01-01
+[  3425s] US: 645 stocks, 11 sector + 0 industry indexes, from 1990-01-02
+[    76s] Belgium: index from EWK (31 years) instead of Yahoo (0 years)
+[    76s] Austria: index from EWO (31 years) instead of Yahoo (0 years)
+[    77s] South Africa: index from EZA (24 years) instead of Yahoo (15 years)
+[    77s] Chile: index from ECH (19 years) instead of Yahoo (0 years)
+[    77s] Thailand: index from THD (19 years) instead of Yahoo (0 years)
+[    77s] Poland: index from EPOL (17 years) instead of Yahoo (0 years)
+[    77s] Argentina: index from ARGT (16 years) instead of Yahoo (0 years)
+[    77s] Denmark: index from EDEN (15 years) instead of Yahoo (10 years)
+[    77s] Saudi Arabia: index from KSA (11 years) instead of Yahoo (0 years)
+[   109s] cleaning: removed impossible 0, spikes 36, cross-source 1, stale 18354; filled gaps 249880; grades {'C': 564, 'B': 184, 'A': 34}
+[   109s] panel (12248, 782), report out/regimes_data_quality.md
+      industry  sector  asset  macro  stocks  markets with index  markets with vol_index  markets with fx_usd  markets with long_rate  markets with breadth_50d
+1980         0       0      2      5       0                   3                       0                   12                       0                         0
+1981         0       0      2      5       0                   3                       0                   15                       0                         0
+1982         0       0      2      6       0                   3                       0                   15                       0                         0
+1983         1       0      2      7       0                   3                       0                   14                       0                         0
+1984         2       0      2      7       0                   4                       0                   17                       0                         0
+1985         6       0      4      7       0                   4                       0                   18                       0                         0
+1986        24       0      5      9       0                   4                       0                   17                       0                         0
+1987        29       0      5      9       0                   5                       0                   17                       0                         0
+1988        29       0      5      9       0                   7                       0                   17                       0                         0
+1989        30       0      5      9       0                   7                       0                   17                       0                         0
+1990        32       0      5     11       0                   9                       1                   17                       0                         4
+1991        32       0      5     11       0                  10                       1                   17                       0                         5
+1992        32       0      7     11       0                  11                       1                   18                       0                         5
+1993        33       0      8     11       0                  15                       1                   16                       0                         7
+1994        33       0      8     11       0                  17                       1                   19                       0                         7
+1995        33       0      8     11       0                  17                       1                   20                       0                         7
+1996        33       0      9     11       0                  19                       1                   20                       0                        10
+1997        35       0      9     11       0                  24                       1                   20                       0                        12
+1998        36       0      9     11       8                  25                       1                   19                       0                        12
+1999        36       9     10     11       8                  25                       1                   25                       0                        13
+2000        36       9     11     11       8                  25                       1                   25                       0                        30
+2001        38       9     11     13       8                  25                       1                   26                       0                        33
+2002        38       9     13     13       8                  25                       1                   27                       0                        33
+2003        38       9     18     15       8                  27                       1                   25                       0                        33
+2004        38       9     18     15       8                  27                       1                   30                       0                        33
+2005        38       9     19     15       8                  28                       1                   31                       0                        33
+2006        38       9     20     16       8                  28                       1                   33                       0                        33
+2007        38       9     22     18       8                  29                       1                   33                       0                        34
+2008        38       9     22     18       8                  31                       2                   33                       0                        34
+2009        38       9     22     18       8                  32                       2                   33                       0                        34
+2010        38       9     22     18       8                  33                       2                   33                       0                        35
+2011        38       9     22     18       8                  34                       2                   33                       0                        34
+2012        38       9     22     18       8                  35                       2                   33                       0                        35
+2013        38       9     22     18       8                  35                       2                   33                       0                        35
+2014        38       9     22     18       8                  35                       2                   33                       0                        35
+2015        38       9     22     18       8                  35                       2                   33                       0                        35
+2016        38       9     22     18       8                  36                       2                   33                       0                        35
+2017        38       9     22     18       8                  36                       2                   33                       0                        35
+2018        37       9     22     18       8                  36                       2                   33                       0                        35
+2019        37       9     22     18       8                  36                       2                   33                       0                        35
+2020        37       9     22     17       8                  36                       2                   33                       0                        35
+2021        37       9     22     17       8                  36                       2                   33                       0                        35
+2022        33       9     22     17       8                  36                       2                   33                       0                        35
+2023        33       9     22     17       8                  36                       2                   33                       0                        35
+2024        33       9     22     18       8                  36                       2                   33                       0                        35
+2025        33       9     22     18       8                  36                       2                   33                       0                        35
+2026        32       9     22     18       8                  36                       2                   33                       0                        35
+FAILED STAGES: none

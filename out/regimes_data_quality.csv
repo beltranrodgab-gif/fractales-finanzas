@@ -246,62 +246,62 @@ world:Malaysia:fx_usd,FRED H.10 / Yahoo FX,price,0,1971-01-05,2026-12-07,14001,4
 world:Singapore:index,Yahoo index,price,0,1987-12-28,2026-12-08,9734,4.21,0.0,13.7,0.0,
 world:Singapore:fx_usd,FRED H.10 / Yahoo FX,price,0,1981-01-05,2026-12-07,11522,3.83,0.0,4.2,0.0,
 world:Thailand:fx_usd,FRED H.10 / Yahoo FX,price,0,1981-01-05,2026-12-07,11442,4.5,1.0,18.8,19.0,
-world:Argentina:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6705,4.6,,,,52.0
-world:Argentina:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6522,6.67,,,,1.0
-world:Argentina:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6522,6.67,,,,0.774
-world:Argentina:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6522,6.67,,,,1.0
-world:Argentina:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6467,7.46,,,,0.191
-world:Argentina:sector:Technology,built from filtered local stocks (S1–S6),price,0,2019-12-03,2026-12-09,1709,6.71,0.0,13.6,0.0,
+world:Argentina:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6705,4.6,,,,51.0
+world:Argentina:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6520,6.7,,,,1.0
+world:Argentina:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6520,6.7,,,,1.0
+world:Argentina:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6520,6.7,,,,1.0
+world:Argentina:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6451,7.68,,,,0.191
+world:Argentina:sector:Technology,built from filtered local stocks (S1–S6),price,0,2020-01-03,2026-12-09,1500,17.08,1.0,18.4,0.0,
 world:Argentina:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2017-09-01,2026-12-09,2249,7.03,1.0,26.9,0.0,
-world:Argentina:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-09-02,2026-12-09,1530,6.48,0.0,9.5,0.0,
-world:Argentina:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2020-04-24,2026-12-09,1617,6.48,0.0,12.6,0.0,
-world:Argentina:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2007-01-16,2026-12-09,3159,39.16,1.0,20.4,0.0,
-world:Argentina:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2020-05-28,2026-12-09,1595,6.45,0.0,9.8,0.0,
+world:Argentina:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-09-02,2026-12-09,1496,8.56,0.0,9.5,0.0,
+world:Argentina:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2020-04-24,2026-12-09,1617,6.48,0.0,13.6,0.0,
+world:Argentina:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2007-01-16,2026-12-09,3011,42.01,1.0,20.4,0.0,
+world:Argentina:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2020-06-04,2026-12-09,1580,7.06,0.0,9.6,0.0,
 world:Argentina:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2017-12-19,2026-12-09,2045,12.68,0.0,12.1,0.0,
-world:Argentina:sector:Energy,built from filtered local stocks (S1–S6),price,0,2020-04-20,2026-12-09,1621,6.46,0.0,12.1,0.0,
-world:Argentina:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2020-06-12,2026-12-09,1584,6.49,0.0,10.4,0.0,
+world:Argentina:sector:Energy,built from filtered local stocks (S1–S6),price,0,2020-04-27,2026-12-09,1474,14.7,0.0,12.1,0.0,
+world:Argentina:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2020-07-20,2026-12-09,1561,6.41,0.0,10.5,0.0,
 world:Argentina:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2016-11-21,2026-12-09,1597,39.12,4.0,41.2,0.0,
-world:Australia:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-09,9465,1.79,,,,42.0
-world:Australia:breadth_50d,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-09,8267,5.34,,,,1.0
-world:Australia:breadth_200d,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-09,8267,5.34,,,,1.0
-world:Australia:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-09,8267,5.34,,,,1.0
-world:Australia:dispersion,Yahoo local stocks (today's listings),level,0,1999-03-11,2026-12-09,7067,2.39,,,,0.094
-world:Australia:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-08-30,2026-12-09,5077,25.95,0.0,10.1,0.0,
-world:Australia:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1999-03-12,2026-12-09,7066,2.39,0.0,11.2,0.0,
-world:Australia:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,1999-12-15,2026-12-09,6861,2.56,0.0,12.2,0.0,
-world:Australia:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,1999-03-16,2026-12-09,7061,2.43,0.0,14.7,0.0,
-world:Australia:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-23,2026-12-09,6759,3.03,0.0,11.6,0.0,
-world:Australia:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,1999-10-18,2026-12-09,6350,10.35,1.0,18.5,0.0,
-world:Australia:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,1999-10-05,2026-12-09,6866,3.19,0.0,8.4,0.0,
-world:Australia:sector:Energy,built from filtered local stocks (S1–S6),price,0,1999-10-01,2026-12-09,6762,4.68,2.0,24.8,0.0,
-world:Australia:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,1999-03-15,2026-12-09,7065,2.39,0.0,13.3,0.0,
-world:Australia:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,1999-10-01,2026-12-09,6829,3.74,0.0,12.9,0.0,
-world:Australia:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2007-06-01,2026-12-09,3817,25.07,0.0,9.0,0.0,
-world:Belgium:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-04,2026-12-09,6923,1.48,,,,33.0
-world:Belgium:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6883,1.49,,,,0.336
-world:Belgium:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6883,1.49,,,,0.593
-world:Belgium:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6883,1.49,,,,0.48
-world:Belgium:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6883,1.49,,,,0.106
-world:Belgium:sector:Technology,built from filtered local stocks (S1–S6),price,0,2005-08-08,2026-12-09,1799,67.69,0.0,11.1,0.0,
-world:Belgium:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-08-23,2026-12-09,6459,2.14,0.0,14.1,0.0,
-world:Belgium:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2017-01-10,2026-12-09,2463,4.79,0.0,10.3,0.0,
-world:Belgium:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,5962,14.67,0.0,12.1,0.0,
+world:Australia:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-10,9466,1.79,,,,42.0
+world:Australia:breadth_50d,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-10,8268,5.34,,,,1.0
+world:Australia:breadth_200d,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-10,8268,5.34,,,,1.0
+world:Australia:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1993-06-21,2026-12-10,8268,5.34,,,,1.0
+world:Australia:dispersion,Yahoo local stocks (today's listings),level,0,1999-03-11,2026-12-10,7068,2.39,,,,0.094
+world:Australia:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-08-30,2026-12-10,5078,25.94,0.0,10.1,0.0,
+world:Australia:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1999-03-12,2026-12-10,7067,2.39,0.0,11.2,0.0,
+world:Australia:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,1999-12-15,2026-12-10,6862,2.56,0.0,12.2,0.0,
+world:Australia:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,1999-03-16,2026-12-10,7062,2.43,0.0,14.7,0.0,
+world:Australia:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-23,2026-12-10,6760,3.03,0.0,11.6,0.0,
+world:Australia:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,1999-10-18,2026-12-10,6351,10.35,1.0,18.5,0.0,
+world:Australia:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,1999-10-05,2026-12-10,6867,3.19,0.0,8.4,0.0,
+world:Australia:sector:Energy,built from filtered local stocks (S1–S6),price,0,1999-10-01,2026-12-10,6763,4.68,2.0,24.8,0.0,
+world:Australia:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,1999-03-15,2026-12-10,7066,2.39,0.0,13.3,0.0,
+world:Australia:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,1999-10-01,2026-12-10,6830,3.74,0.0,12.9,0.0,
+world:Australia:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2007-06-01,2026-12-10,3818,25.06,0.0,9.0,0.0,
+world:Belgium:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-04,2026-12-08,6922,1.48,,,,33.0
+world:Belgium:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-08,6882,1.49,,,,0.336
+world:Belgium:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-08,6882,1.49,,,,0.593
+world:Belgium:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-08,6882,1.49,,,,0.48
+world:Belgium:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-08,6882,1.49,,,,0.108
+world:Belgium:sector:Technology,built from filtered local stocks (S1–S6),price,0,2005-08-08,2026-07-16,1624,70.28,0.0,11.1,0.0,
+world:Belgium:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-08-23,2026-12-08,6436,2.47,0.0,14.1,0.0,
+world:Belgium:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2017-01-10,2026-12-08,2462,4.8,0.0,10.3,0.0,
+world:Belgium:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-08,5961,14.67,0.0,12.1,0.0,
 world:Belgium:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2007-06-28,2026-10-21,370,92.66,0.0,2.9,0.0,
 world:Belgium:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2024-02-20,2026-12-08,691,5.47,0.0,6.2,0.0,
-world:Belgium:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6451,7.67,0.0,8.0,0.0,
-world:Brazil:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6761,3.8,,,,22.0
+world:Belgium:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-08,6450,7.67,0.0,8.0,0.0,
+world:Brazil:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6761,3.8,,,,29.0
 world:Brazil:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6721,3.82,,,,0.421
 world:Brazil:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6721,3.82,,,,0.762
 world:Brazil:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6721,3.82,,,,0.582
 world:Brazil:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6721,3.82,,,,0.126
-world:Brazil:sector:Technology,built from filtered local stocks (S1–S6),price,0,2020-04-13,2026-12-09,1655,4.78,0.0,12.4,0.0,
-world:Brazil:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2018-03-20,2026-12-09,2065,9.31,0.0,9.8,0.0,
-world:Brazil:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-10-09,2026-12-09,1534,4.66,0.0,6.2,0.0,
-world:Brazil:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2020-02-26,2026-12-09,1691,4.52,0.0,9.7,0.0,
-world:Brazil:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2018-10-11,2026-12-09,1527,28.31,0.0,7.3,0.0,
-world:Brazil:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2018-03-29,2026-12-09,1830,19.38,0.0,8.3,0.0,
+world:Brazil:sector:Technology,built from filtered local stocks (S1–S6),price,0,2020-10-06,2026-12-09,949,41.13,0.0,9.3,0.0,
+world:Brazil:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2018-03-20,2026-12-09,1466,35.62,0.0,7.3,0.0,
+world:Brazil:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-11-09,2026-12-09,1511,4.85,0.0,6.2,0.0,
+world:Brazil:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2020-05-19,2026-12-09,1379,19.45,0.0,12.4,0.0,
+world:Brazil:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2018-10-31,2026-12-09,1481,30.01,0.0,6.9,0.0,
+world:Brazil:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2018-07-13,2026-12-09,1572,28.35,0.0,8.8,0.0,
 world:Brazil:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2008-09-17,2026-12-09,4512,5.13,1.0,15.5,0.0,
-world:Brazil:sector:Energy,built from filtered local stocks (S1–S6),price,0,2016-08-31,2026-12-09,2235,16.64,2.0,16.6,0.0,
+world:Brazil:sector:Energy,built from filtered local stocks (S1–S6),price,0,2016-08-31,2026-12-09,2132,20.48,1.0,17.3,0.0,
 world:Brazil:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6221,10.98,1.0,15.3,0.0,
 world:Brazil:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2014-10-13,2026-12-09,3025,4.66,0.0,13.3,0.0,
 world:Brazil:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2001-08-16,2026-12-09,6240,5.53,0.0,11.6,0.0,
@@ -310,8 +310,8 @@ world:Canada:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-02-2
 world:Canada:breadth_200d,Yahoo local stocks (today's listings),level,0,1990-02-27,2026-12-09,9331,2.77,,,,1.0
 world:Canada:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1990-02-27,2026-12-09,9331,2.77,,,,1.0
 world:Canada:dispersion,Yahoo local stocks (today's listings),level,0,1993-02-19,2026-12-09,8554,3.0,,,,0.069
-world:Canada:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1995-03-21,2026-12-09,7887,4.71,0.0,12.0,0.0,
-world:Canada:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2014-05-09,2026-12-09,2855,13.06,0.0,14.8,0.0,
+world:Canada:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1995-03-21,2026-12-09,7855,5.1,0.0,12.0,0.0,
+world:Canada:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2014-05-09,2026-12-09,2808,14.49,0.0,14.8,0.0,
 world:Canada:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-01-13,2026-12-09,6557,6.6,0.0,11.9,0.0,
 world:Canada:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1996-11-04,2026-12-09,7497,4.53,0.0,12.4,0.0,
 world:Canada:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,1999-02-11,2026-12-09,6913,4.78,0.0,11.8,0.0,
@@ -324,27 +324,27 @@ world:Chile:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,20
 world:Chile:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-09-17,6710,3.16,,,,0.638
 world:Chile:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-09-17,6710,3.16,,,,0.457
 world:Chile:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-09-17,6710,3.16,,,,1.0
-world:Chile:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-09-17,6710,3.16,,,,0.092
+world:Chile:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-09-17,6710,3.16,,,,0.099
 world:Chile:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2012-10-02,2026-07-17,1336,62.88,0.0,8.3,0.0,
 world:Chile:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2010-02-16,2026-05-25,1568,63.06,0.0,12.8,0.0,
-world:Chile:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2012-12-04,2026-07-15,585,83.53,0.0,4.1,0.0,
+world:Chile:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2012-12-04,2026-07-15,584,83.56,0.0,4.1,0.0,
 world:Chile:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2016-04-29,2026-05-04,161,93.84,0.0,3.0,0.0,
-world:Chile:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-12-16,2026-07-14,896,84.08,0.0,8.2,0.0,
+world:Chile:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-12-16,2026-07-14,670,88.1,0.0,8.2,0.0,
 world:Chile:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
 world:Chile:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2009-06-17,2026-07-17,2248,49.57,0.0,12.2,0.0,
-world:Denmark:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6804,3.19,,,,27.0
-world:Denmark:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6691,4.25,,,,1.0
-world:Denmark:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6691,4.25,,,,0.621
-world:Denmark:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6691,4.25,,,,0.616
-world:Denmark:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6689,4.28,,,,0.105
-world:Denmark:sector:Technology,built from filtered local stocks (S1–S6),price,0,2017-08-22,2026-12-09,2321,4.37,0.0,10.4,0.0,
-world:Denmark:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-04-09,2026-12-09,5884,12.15,0.0,9.3,0.0,
-world:Denmark:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2005-03-14,2026-12-09,5379,5.18,0.0,12.4,0.0,
+world:Denmark:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-08,6803,3.19,,,,27.0
+world:Denmark:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6690,4.25,,,,1.0
+world:Denmark:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6690,4.25,,,,0.607
+world:Denmark:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6690,4.25,,,,0.547
+world:Denmark:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6688,4.28,,,,0.11
+world:Denmark:sector:Technology,built from filtered local stocks (S1–S6),price,0,2017-08-22,2026-12-08,2320,4.37,0.0,10.4,0.0,
+world:Denmark:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-04-09,2026-12-08,5539,17.29,0.0,11.7,0.0,
+world:Denmark:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2005-03-14,2026-12-08,4728,16.64,0.0,12.4,0.0,
 world:Denmark:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2021-02-05,2026-12-08,1194,21.6,0.0,5.3,0.0,
-world:Denmark:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6671,4.54,0.0,10.4,0.0,
+world:Denmark:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-08,6527,6.58,0.0,10.1,0.0,
 world:Denmark:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
 world:Denmark:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2021-01-19,2026-12-08,1431,6.84,0.0,9.1,0.0,
-world:Denmark:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2014-03-19,2026-12-08,994,70.06,0.0,7.9,0.0,
+world:Denmark:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2014-03-19,2026-12-08,859,74.13,0.0,7.9,0.0,
 world:Finland:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-08,6837,2.7,,,,47.0
 world:Finland:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6723,3.78,,,,0.504
 world:Finland:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6723,3.78,,,,0.225
@@ -357,43 +357,43 @@ world:Finland:sector:Consumer Cyclical,built from filtered local stocks (S1–S6
 world:Finland:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-08,6303,9.79,0.0,10.7,0.0,
 world:Finland:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-08,6087,12.88,0.0,8.2,0.0,
 world:Finland:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2022-02-18,2026-12-08,1201,4.15,0.0,11.1,0.0,
-world:France:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-09,9532,1.1,,,,105.0
-world:France:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-09,9300,1.28,,,,1.0
-world:France:breadth_200d,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-09,9300,1.28,,,,0.667
-world:France:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-09,9300,1.28,,,,0.529
-world:France:dispersion,Yahoo local stocks (today's listings),level,0,1990-11-23,2026-12-09,9234,1.81,,,,0.225
-world:France:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,10.1,0.0,
-world:France:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,10.1,0.0,
-world:France:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,10.0,0.0,
-world:France:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,10.5,0.0,
-world:France:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,11.0,0.0,
-world:France:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,9.3,0.0,
-world:France:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,8.1,0.0,
-world:France:sector:Energy,built from filtered local stocks (S1–S6),price,0,2014-05-09,2026-12-09,3224,1.83,0.0,12.3,0.0,
-world:France:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6874,1.52,0.0,8.6,0.0,
-world:France:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-03-21,2026-12-09,5672,18.65,0.0,10.3,0.0,
-world:France:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2021-09-16,2026-12-09,1336,2.12,0.0,8.2,0.0,
-world:Germany:n_stocks,Yahoo local stocks (today's listings),level,0,1996-11-08,2026-12-09,7710,1.77,,,,143.0
-world:Germany:breadth_50d,Yahoo local stocks (today's listings),level,0,1997-01-03,2026-12-09,7670,1.78,,,,0.6
-world:Germany:breadth_200d,Yahoo local stocks (today's listings),level,0,1997-01-03,2026-12-09,7670,1.78,,,,0.6
+world:France:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-08,9531,1.1,,,,105.0
+world:France:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-08,9299,1.28,,,,1.0
+world:France:breadth_200d,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-08,9299,1.28,,,,0.667
+world:France:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1990-10-31,2026-12-08,9299,1.28,,,,0.527
+world:France:dispersion,Yahoo local stocks (today's listings),level,0,1990-11-23,2026-12-08,9233,1.81,,,,0.225
+world:France:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,10.1,0.0,
+world:France:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,10.1,0.0,
+world:France:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,10.0,0.0,
+world:France:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,10.5,0.0,
+world:France:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,11.0,0.0,
+world:France:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,9.4,0.0,
+world:France:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,8.1,0.0,
+world:France:sector:Energy,built from filtered local stocks (S1–S6),price,0,2014-05-09,2026-12-08,3223,1.83,0.0,12.3,0.0,
+world:France:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6873,1.52,0.0,8.6,0.0,
+world:France:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-03-21,2026-12-08,5671,18.65,0.0,10.3,0.0,
+world:France:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2021-09-16,2026-12-08,1335,2.13,0.0,8.2,0.0,
+world:Germany:n_stocks,Yahoo local stocks (today's listings),level,0,1996-11-08,2026-12-09,7710,1.77,,,,255.0
+world:Germany:breadth_50d,Yahoo local stocks (today's listings),level,0,1997-01-03,2026-12-09,7670,1.78,,,,0.664
+world:Germany:breadth_200d,Yahoo local stocks (today's listings),level,0,1997-01-03,2026-12-09,7670,1.78,,,,0.695
 world:Germany:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1997-01-03,2026-12-09,7670,1.78,,,,0.669
-world:Germany:dispersion,Yahoo local stocks (today's listings),level,0,1997-01-31,2026-12-09,7650,1.78,,,,0.088
-world:Germany:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-09,6840,1.99,1.0,16.2,0.0,
-world:Germany:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-27,2026-12-09,6038,13.35,2.0,23.5,0.0,
-world:Germany:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-09,6833,2.09,0.0,9.5,0.0,
-world:Germany:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2005-06-29,2026-12-09,5098,8.9,0.0,9.6,0.0,
-world:Germany:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-11-14,2026-12-09,6577,3.31,0.0,13.2,0.0,
-world:Germany:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2004-12-17,2026-12-09,5262,8.23,0.0,11.8,0.0,
-world:Germany:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-17,2026-12-09,6754,3.15,0.0,9.9,0.0,
-world:Germany:sector:Energy,built from filtered local stocks (S1–S6),price,0,2003-08-25,2026-12-09,5912,2.73,1.0,19.3,0.0,
-world:Germany:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2002-04-11,2026-12-09,5837,9.29,0.0,13.9,0.0,
+world:Germany:dispersion,Yahoo local stocks (today's listings),level,0,1997-01-31,2026-12-08,7649,1.78,,,,0.088
+world:Germany:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-08,6839,1.99,1.0,16.2,0.0,
+world:Germany:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-27,2026-12-08,6037,13.35,2.0,23.5,0.0,
+world:Germany:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-08,6832,2.09,0.0,9.5,0.0,
+world:Germany:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2005-06-29,2026-12-08,5097,8.9,0.0,9.6,0.0,
+world:Germany:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-11-14,2026-12-08,6576,3.31,0.0,13.2,0.0,
+world:Germany:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2004-12-17,2026-12-08,5261,8.23,0.0,11.8,0.0,
+world:Germany:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-17,2026-12-08,6698,3.94,0.0,9.9,0.0,
+world:Germany:sector:Energy,built from filtered local stocks (S1–S6),price,0,2003-08-25,2026-12-08,5911,2.73,1.0,19.6,0.0,
+world:Germany:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2002-04-11,2026-12-08,5836,9.29,0.0,13.9,0.0,
 world:Germany:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
-world:Germany:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2002-07-29,2026-12-09,5942,6.54,1.0,15.5,0.0,
+world:Germany:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2002-07-29,2026-12-08,5941,6.54,1.0,15.5,0.0,
 world:Hong Kong:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6715,4.45,,,,79.0
 world:Hong Kong:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6675,4.48,,,,0.388
 world:Hong Kong:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6675,4.48,,,,0.635
 world:Hong Kong:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6675,4.48,,,,0.527
-world:Hong Kong:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6674,4.48,,,,0.072
+world:Hong Kong:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6674,4.48,,,,0.073
 world:Hong Kong:sector:Technology,built from filtered local stocks (S1–S6),price,0,2005-10-18,2026-12-09,5188,5.96,1.0,18.9,0.0,
 world:Hong Kong:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2002-10-03,2026-12-09,5997,4.96,1.0,15.1,0.0,
 world:Hong Kong:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2007-08-24,2026-12-09,4378,13.03,1.0,17.9,0.0,
@@ -402,13 +402,13 @@ world:Hong Kong:sector:Industrials,built from filtered local stocks (S1–S6),pr
 world:Hong Kong:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2003-04-03,2026-12-09,5859,5.19,1.0,18.1,0.0,
 world:Hong Kong:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2001-08-06,2026-12-09,6066,8.27,0.0,12.5,0.0,
 world:Hong Kong:sector:Energy,built from filtered local stocks (S1–S6),price,0,2000-03-03,2026-12-09,6649,4.8,2.0,21.0,0.0,
-world:Hong Kong:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2002-01-02,2026-12-09,6019,7.49,2.0,17.1,0.0,
+world:Hong Kong:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2002-03-08,2026-12-09,5940,8.04,2.0,17.1,0.0,
 world:Hong Kong:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6674,4.48,0.0,14.6,0.0,
 world:Hong Kong:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6674,4.48,0.0,13.7,0.0,
-world:India:n_stocks,Yahoo local stocks (today's listings),level,0,1991-01-02,2026-12-08,9071,3.33,,,,301.0
-world:India:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.483
-world:India:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.57
-world:India:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.546
+world:India:n_stocks,Yahoo local stocks (today's listings),level,0,1991-01-02,2026-12-08,9071,3.33,,,,302.0
+world:India:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.482
+world:India:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.569
+world:India:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7832,3.89,,,,0.547
 world:India:dispersion,Yahoo local stocks (today's listings),level,0,1995-09-26,2026-12-08,7824,3.94,,,,0.12
 world:India:sector:Technology,built from filtered local stocks (S1–S6),price,0,2002-02-01,2026-12-08,6169,4.89,0.0,12.3,0.0,
 world:India:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2002-03-18,2026-12-08,6087,5.7,1.0,17.2,0.0,
@@ -452,57 +452,57 @@ world:Israel:sector:Energy,built from filtered local stocks (S1–S6),price,0,20
 world:Israel:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2007-11-07,2026-12-08,2629,47.21,0.0,13.6,0.0,
 world:Israel:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2002-12-11,2026-12-08,3347,46.53,0.0,12.9,0.0,
 world:Israel:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2019-05-06,2026-12-08,1535,22.55,0.0,10.4,0.0,
-world:Italy:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-09,9493,1.5,,,,35.0
-world:Italy:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-09,7985,1.78,,,,0.75
-world:Italy:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-09,7985,1.78,,,,0.667
-world:Italy:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-09,7985,1.78,,,,0.604
-world:Italy:dispersion,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-09,7985,1.78,,,,0.105
-world:Italy:sector:Technology,built from filtered local stocks (S1–S6),price,0,2001-10-03,2026-12-09,6417,2.34,0.0,10.4,0.0,
-world:Italy:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1999-09-01,2026-12-09,6632,6.8,0.0,13.3,0.0,
-world:Italy:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2019-04-15,2026-12-09,1927,3.55,0.0,12.7,0.0,
-world:Italy:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-09,6530,6.45,0.0,11.3,0.0,
-world:Italy:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-01-31,2026-12-09,6551,6.52,0.0,10.3,0.0,
-world:Italy:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-12-29,2026-12-09,6624,2.14,0.0,10.8,0.0,
-world:Italy:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2015-09-04,2026-12-09,2736,6.91,0.0,7.8,0.0,
-world:Italy:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2020-10-21,2026-12-09,1230,23.17,0.0,4.9,0.0,
-world:Italy:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2017-07-03,2026-12-09,1928,21.72,0.0,13.7,0.0,
-world:Italy:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2002-02-19,2026-12-09,6318,2.38,0.0,13.0,0.0,
-world:Japan:n_stocks,Yahoo local stocks (today's listings),level,0,1999-05-06,2026-12-09,6891,4.29,,,,365.0
-world:Japan:breadth_50d,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-09,6843,4.43,,,,1.0
-world:Japan:breadth_200d,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-09,6843,4.43,,,,0.51
-world:Japan:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-09,6843,4.43,,,,0.603
-world:Japan:dispersion,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-09,6843,4.43,,,,0.076
-world:Japan:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,13.0,0.0,
-world:Japan:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6644,4.77,1.0,15.6,0.0,
-world:Japan:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,11.2,0.0,
-world:Japan:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,12.7,0.0,
-world:Japan:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,14.7,0.0,
-world:Japan:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-10-16,2026-12-09,6502,4.7,0.0,13.9,0.0,
-world:Japan:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,11.6,0.0,
-world:Japan:sector:Energy,built from filtered local stocks (S1–S6),price,0,2001-03-16,2026-12-09,6397,4.72,0.0,14.9,0.0,
-world:Japan:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,6660,4.54,0.0,13.8,0.0,
-world:Japan:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2001-05-17,2026-12-09,6290,5.7,0.0,13.2,0.0,
-world:Japan:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2001-03-16,2026-12-09,6397,4.72,0.0,13.4,0.0,
-world:Korea:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-04,2026-12-09,6733,4.18,,,,532.0
-world:Korea:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6685,4.32,,,,0.596
-world:Korea:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6685,4.32,,,,0.279
-world:Korea:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6685,4.32,,,,0.749
-world:Korea:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-09,6683,4.35,,,,0.09
-world:Korea:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-04-24,2026-12-09,6644,4.38,2.0,20.6,0.0,
-world:Korea:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6683,4.35,0.0,14.0,0.0,
-world:Korea:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2001-03-07,2026-12-09,6382,5.04,0.0,13.6,0.0,
-world:Korea:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6683,4.35,0.0,12.9,0.0,
-world:Korea:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6683,4.35,0.0,14.4,0.0,
-world:Korea:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-04-24,2026-12-09,6644,4.38,0.0,14.3,0.0,
-world:Korea:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6683,4.35,0.0,10.8,0.0,
-world:Korea:sector:Energy,built from filtered local stocks (S1–S6),price,0,2000-04-27,2026-12-09,6455,7.06,0.0,13.0,0.0,
-world:Korea:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-09,6683,4.35,0.0,13.8,0.0,
-world:Korea:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2016-09-23,2026-12-09,2495,6.34,0.0,9.5,0.0,
-world:Korea:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2000-04-25,2026-12-09,6614,4.79,0.0,10.4,0.0,
+world:Italy:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-08,9492,1.5,,,,20.0
+world:Italy:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-08,7984,1.78,,,,0.75
+world:Italy:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-08,7984,1.78,,,,0.667
+world:Italy:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-08,7984,1.78,,,,0.604
+world:Italy:dispersion,Yahoo local stocks (today's listings),level,0,1995-10-12,2026-12-08,7984,1.78,,,,0.105
+world:Italy:sector:Technology,built from filtered local stocks (S1–S6),price,0,2001-10-03,2026-12-08,6416,2.34,0.0,10.4,0.0,
+world:Italy:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1999-09-01,2026-12-08,6631,6.8,0.0,13.3,0.0,
+world:Italy:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2019-04-15,2026-12-08,1926,3.56,0.0,12.7,0.0,
+world:Italy:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-08,6529,6.45,0.0,11.3,0.0,
+world:Italy:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-01-31,2026-12-08,6550,6.52,0.0,10.3,0.0,
+world:Italy:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-12-29,2026-12-08,6623,2.14,0.0,10.8,0.0,
+world:Italy:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2015-09-04,2026-12-08,2735,6.91,0.0,7.8,0.0,
+world:Italy:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2020-10-21,2026-12-08,1227,23.31,0.0,4.9,0.0,
+world:Italy:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2017-07-03,2026-12-08,1927,21.73,0.0,13.7,0.0,
+world:Italy:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2002-02-19,2026-12-08,6317,2.38,0.0,13.0,0.0,
+world:Japan:n_stocks,Yahoo local stocks (today's listings),level,0,1999-05-06,2026-12-10,6892,4.29,,,,365.0
+world:Japan:breadth_50d,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-10,6844,4.43,,,,1.0
+world:Japan:breadth_200d,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-10,6844,4.43,,,,0.51
+world:Japan:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-10,6844,4.43,,,,0.603
+world:Japan:dispersion,Yahoo local stocks (today's listings),level,0,1999-07-01,2026-12-10,6844,4.43,,,,0.076
+world:Japan:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,13.0,0.0,
+world:Japan:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6645,4.77,1.0,15.6,0.0,
+world:Japan:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,11.2,0.0,
+world:Japan:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,12.7,0.0,
+world:Japan:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,14.7,0.0,
+world:Japan:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-10-16,2026-12-10,6503,4.7,0.0,13.9,0.0,
+world:Japan:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,11.6,0.0,
+world:Japan:sector:Energy,built from filtered local stocks (S1–S6),price,0,2001-03-16,2026-12-10,6398,4.72,0.0,14.9,0.0,
+world:Japan:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-10,6661,4.54,0.0,13.8,0.0,
+world:Japan:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2001-05-17,2026-12-10,6291,5.7,0.0,13.2,0.0,
+world:Japan:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2001-03-16,2026-12-10,6398,4.72,0.0,13.4,0.0,
+world:Korea:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-04,2026-12-10,6734,4.18,,,,532.0
+world:Korea:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-10,6686,4.32,,,,0.596
+world:Korea:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-10,6686,4.32,,,,0.279
+world:Korea:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-10,6686,4.32,,,,0.749
+world:Korea:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-29,2026-12-10,6684,4.35,,,,0.09
+world:Korea:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-04-24,2026-12-10,6645,4.37,2.0,20.6,0.0,
+world:Korea:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-10,6684,4.35,0.0,14.0,0.0,
+world:Korea:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2001-03-07,2026-12-10,6383,5.04,0.0,13.6,0.0,
+world:Korea:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-10,6684,4.35,0.0,12.9,0.0,
+world:Korea:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-10,6684,4.35,0.0,14.4,0.0,
+world:Korea:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2000-04-24,2026-12-10,6645,4.37,0.0,14.3,0.0,
+world:Korea:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-10,6684,4.35,0.0,10.8,0.0,
+world:Korea:sector:Energy,built from filtered local stocks (S1–S6),price,0,2000-04-27,2026-12-10,6456,7.05,0.0,13.0,0.0,
+world:Korea:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-02-29,2026-12-10,6684,4.35,0.0,13.8,0.0,
+world:Korea:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2016-09-23,2026-12-10,2496,6.34,0.0,9.5,0.0,
+world:Korea:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2000-04-25,2026-12-10,6615,4.79,0.0,10.4,0.0,
 world:Malaysia:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6726,4.3,,,,160.0
 world:Malaysia:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6674,4.49,,,,0.49
 world:Malaysia:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6674,4.49,,,,0.254
-world:Malaysia:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6674,4.49,,,,0.678
+world:Malaysia:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6674,4.49,,,,0.671
 world:Malaysia:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6674,4.49,,,,0.063
 world:Malaysia:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-10-02,2026-12-09,6198,9.29,1.0,15.2,0.0,
 world:Malaysia:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6673,4.51,0.0,12.2,0.0,
@@ -510,81 +510,81 @@ world:Malaysia:sector:Healthcare,built from filtered local stocks (S1–S6),pric
 world:Malaysia:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6669,4.56,0.0,12.7,0.0,
 world:Malaysia:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6671,4.54,0.0,13.5,0.0,
 world:Malaysia:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2004-01-06,2026-12-09,5309,11.25,0.0,12.5,0.0,
-world:Malaysia:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6673,4.51,0.0,9.8,0.0,
+world:Malaysia:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6673,4.51,0.0,9.9,0.0,
 world:Malaysia:sector:Energy,built from filtered local stocks (S1–S6),price,0,2003-10-21,2026-12-09,5575,7.65,4.0,24.3,0.0,
 world:Malaysia:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6663,4.65,1.0,16.2,0.0,
 world:Malaysia:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6663,4.65,0.0,13.2,0.0,
-world:Malaysia:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2003-07-24,2026-12-09,5174,15.18,0.0,12.4,0.0,
-world:Mexico:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6834,2.76,,,,82.0
+world:Malaysia:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2003-07-24,2026-12-09,5174,15.18,0.0,12.2,0.0,
+world:Mexico:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6834,2.76,,,,73.0
 world:Mexico:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.417
 world:Mexico:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.333
-world:Mexico:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.479
-world:Mexico:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.144
-world:Mexico:sector:Technology,built from filtered local stocks (S1–S6),price,0,2016-11-07,2026-12-09,2374,9.84,0.0,10.3,0.0,
-world:Mexico:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2013-11-21,2026-12-09,2979,12.51,0.0,11.1,0.0,
-world:Mexico:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-04-16,2026-12-09,1165,32.85,0.0,5.9,0.0,
-world:Mexico:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2014-01-03,2026-12-09,2990,11.38,0.0,11.5,0.0,
-world:Mexico:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2006-05-10,2026-12-09,2690,49.92,0.0,14.3,0.0,
-world:Mexico:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2013-10-03,2026-12-09,3243,5.73,0.0,7.1,0.0,
+world:Mexico:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.497
+world:Mexico:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6794,2.78,,,,0.15
+world:Mexico:sector:Technology,built from filtered local stocks (S1–S6),price,0,2016-11-08,2026-12-09,682,74.09,0.0,6.3,0.0,
+world:Mexico:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2017-03-28,2026-12-09,1019,59.76,0.0,7.6,0.0,
+world:Mexico:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2020-04-23,2026-12-09,1040,39.88,0.0,5.9,0.0,
+world:Mexico:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2014-01-03,2026-12-09,1801,46.62,1.0,15.3,0.0,
+world:Mexico:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2006-05-10,2026-08-04,1582,70.04,0.0,8.1,0.0,
+world:Mexico:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2013-10-03,2026-12-09,2328,32.33,0.0,7.5,0.0,
 world:Mexico:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2003-09-29,2026-12-09,4798,20.73,0.0,5.8,0.0,
 world:Mexico:sector:Energy,built from filtered local stocks (S1–S6),price,0,2020-05-15,2021-03-25,97,56.89,0.0,13.2,0.0,
 world:Mexico:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2008-03-10,2026-12-09,4595,6.09,0.0,13.5,0.0,
 world:Mexico:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2014-08-11,2026-12-09,3099,3.7,0.0,7.0,0.0,
 world:Mexico:sector:Utilities,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
-world:Netherlands:n_stocks,Yahoo local stocks (today's listings),level,0,1991-02-12,2026-12-09,9246,1.08,,,,13.0
-world:Netherlands:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-09,7966,2.05,,,,0.625
-world:Netherlands:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-09,7966,2.05,,,,0.714
-world:Netherlands:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-09,7966,2.05,,,,0.714
-world:Netherlands:dispersion,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-09,7966,2.05,,,,0.118
-world:Netherlands:sector:Technology,built from filtered local stocks (S1–S6),price,0,2004-09-17,2026-12-09,5553,4.24,0.0,10.8,0.0,
-world:Netherlands:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2006-07-24,2026-12-09,5054,4.96,1.0,17.2,0.0,
-world:Netherlands:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1998-09-25,2026-12-09,7235,1.69,0.0,12.7,0.0,
+world:Netherlands:n_stocks,Yahoo local stocks (today's listings),level,0,1991-02-12,2026-12-08,9245,1.08,,,,9.0
+world:Netherlands:breadth_50d,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-08,7965,2.05,,,,0.625
+world:Netherlands:breadth_200d,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-08,7965,2.05,,,,0.714
+world:Netherlands:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-08,7965,2.05,,,,0.714
+world:Netherlands:dispersion,Yahoo local stocks (today's listings),level,0,1995-10-09,2026-12-08,7965,2.05,,,,0.118
+world:Netherlands:sector:Technology,built from filtered local stocks (S1–S6),price,0,2004-09-17,2026-12-08,5552,4.24,0.0,10.8,0.0,
+world:Netherlands:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2006-07-24,2026-12-08,5053,4.97,1.0,17.2,0.0,
+world:Netherlands:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1998-09-25,2026-12-08,7234,1.69,0.0,12.7,0.0,
 world:Netherlands:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2021-02-12,2026-12-08,1488,1.98,0.0,4.1,0.0,
-world:Netherlands:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2011-04-19,2026-12-09,3154,22.73,0.0,12.3,0.0,
+world:Netherlands:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2011-04-19,2026-12-08,3153,22.74,0.0,12.3,0.0,
 world:Netherlands:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
 world:New Zealand:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-10,6816,3.03,,,,47.0
 world:New Zealand:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6776,3.05,,,,0.321
 world:New Zealand:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6776,3.05,,,,0.3
-world:New Zealand:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6776,3.05,,,,0.548
+world:New Zealand:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6776,3.05,,,,0.541
 world:New Zealand:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6776,3.05,,,,0.186
 world:New Zealand:sector:Technology,built from filtered local stocks (S1–S6),price,0,2020-10-23,2026-12-09,571,64.29,0.0,5.7,0.0,
 world:New Zealand:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2008-09-02,2026-12-10,3460,27.43,0.0,9.1,0.0,
 world:New Zealand:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2016-10-27,2026-12-10,2089,20.9,0.0,10.7,0.0,
-world:New Zealand:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-10,4725,32.32,2.0,20.9,0.0,
+world:New Zealand:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-09,2026-12-10,4725,32.32,2.0,20.6,0.0,
 world:New Zealand:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2001-05-29,2026-12-10,6189,7.11,0.0,14.0,0.0,
 world:New Zealand:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2017-05-31,2026-12-10,2278,8.4,0.0,7.6,0.0,
 world:New Zealand:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2011-06-29,2026-12-10,2667,33.85,0.0,13.6,0.0,
-world:Norway:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6831,2.8,,,,33.0
-world:Norway:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6716,3.89,,,,0.333
-world:Norway:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6716,3.89,,,,0.667
-world:Norway:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6716,3.89,,,,0.582
-world:Norway:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6716,3.89,,,,0.164
-world:Norway:sector:Technology,built from filtered local stocks (S1–S6),price,0,2010-06-03,2026-12-09,2953,31.48,0.0,12.0,0.0,
-world:Norway:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-06,2026-12-09,5847,16.27,0.0,12.1,0.0,
-world:Norway:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2016-04-14,2026-12-09,2625,5.58,0.0,10.4,0.0,
-world:Norway:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2021-08-26,2026-12-09,1332,3.48,0.0,5.6,0.0,
-world:Norway:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,5965,14.64,0.0,10.2,0.0,
-world:Norway:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2012-02-23,2026-12-09,3350,13.21,0.0,8.7,0.0,
-world:Norway:sector:Energy,built from filtered local stocks (S1–S6),price,0,2000-09-11,2026-12-09,5945,13.19,1.0,20.0,0.0,
-world:Norway:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2021-06-09,2026-12-09,1388,3.34,0.0,6.9,0.0,
-world:Norway:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2021-05-04,2026-12-09,1371,6.22,0.0,10.6,0.0,
-world:Poland:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6926,1.45,,,,164.0
-world:Poland:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6780,2.98,,,,0.6
-world:Poland:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6780,2.98,,,,0.451
-world:Poland:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6780,2.98,,,,0.41
-world:Poland:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6780,2.98,,,,0.118
-world:Poland:sector:Technology,built from filtered local stocks (S1–S6),price,0,2007-09-26,2026-12-09,4892,2.37,0.0,12.5,0.0,
-world:Poland:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-04-11,2026-12-09,6477,3.27,0.0,13.5,0.0,
-world:Poland:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2010-10-18,2026-12-09,3509,16.71,0.0,13.3,0.0,
-world:Poland:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2001-02-06,2026-12-09,6174,8.42,0.0,13.3,0.0,
-world:Poland:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2001-02-06,2026-12-09,6616,1.87,0.0,10.6,0.0,
-world:Poland:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2007-04-11,2026-12-09,5023,2.1,1.0,15.7,0.0,
-world:Poland:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2007-06-21,2026-12-09,4978,2.01,0.0,14.1,0.0,
+world:Norway:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-08,6830,2.8,,,,33.0
+world:Norway:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6715,3.89,,,,0.333
+world:Norway:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6715,3.89,,,,0.667
+world:Norway:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6715,3.89,,,,0.582
+world:Norway:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6715,3.89,,,,0.164
+world:Norway:sector:Technology,built from filtered local stocks (S1–S6),price,0,2010-06-03,2026-12-08,2952,31.49,0.0,12.0,0.0,
+world:Norway:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-06,2026-12-08,5840,16.36,0.0,12.1,0.0,
+world:Norway:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2016-04-14,2026-12-08,2624,5.58,0.0,10.4,0.0,
+world:Norway:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2021-08-26,2026-12-08,1331,3.48,0.0,5.6,0.0,
+world:Norway:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-08,5964,14.64,0.0,10.2,0.0,
+world:Norway:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2012-02-23,2026-12-08,3349,13.22,0.0,8.7,0.0,
+world:Norway:sector:Energy,built from filtered local stocks (S1–S6),price,0,2000-09-11,2026-12-08,5944,13.19,1.0,20.0,0.0,
+world:Norway:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2021-06-09,2026-12-08,1387,3.34,0.0,6.9,0.0,
+world:Norway:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2021-05-04,2026-12-08,1364,6.64,0.0,10.6,0.0,
+world:Poland:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-08,6925,1.45,,,,163.0
+world:Poland:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6779,2.98,,,,0.6
+world:Poland:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6779,2.98,,,,0.449
+world:Poland:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6779,2.98,,,,0.399
+world:Poland:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6779,2.98,,,,0.118
+world:Poland:sector:Technology,built from filtered local stocks (S1–S6),price,0,2007-09-26,2026-12-08,4891,2.38,0.0,12.5,0.0,
+world:Poland:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-04-11,2026-12-08,6476,3.27,0.0,13.5,0.0,
+world:Poland:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2010-10-18,2026-12-08,3497,16.98,0.0,13.2,0.0,
+world:Poland:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2001-02-06,2026-12-08,5900,12.48,0.0,13.3,0.0,
+world:Poland:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2001-02-06,2026-12-08,6615,1.87,0.0,10.6,0.0,
+world:Poland:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2007-04-11,2026-12-08,4948,3.55,1.0,15.5,0.0,
+world:Poland:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2007-06-21,2026-12-08,4977,2.01,0.0,14.1,0.0,
 world:Poland:sector:Energy,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
-world:Poland:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-03-09,2026-12-09,5624,5.27,0.0,10.6,0.0,
-world:Poland:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2007-04-05,2026-12-09,5027,2.1,1.0,16.2,0.0,
-world:Poland:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2010-09-06,2026-12-09,3991,5.94,0.0,11.6,0.0,
-world:Saudi Arabia:n_stocks,Yahoo local stocks (today's listings),level,0,2010-03-03,2026-12-08,4244,22.47,,,,300.0
+world:Poland:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-03-09,2026-12-08,5623,5.27,0.0,10.6,0.0,
+world:Poland:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2007-04-05,2026-12-08,4932,3.93,1.0,16.2,0.0,
+world:Poland:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2010-09-06,2026-12-08,3972,6.36,0.0,11.0,0.0,
+world:Saudi Arabia:n_stocks,Yahoo local stocks (today's listings),level,0,2010-03-03,2026-12-08,4244,22.47,,,,299.0
 world:Saudi Arabia:breadth_50d,Yahoo local stocks (today's listings),level,0,2010-04-28,2026-12-08,3840,28.95,,,,1.0
 world:Saudi Arabia:breadth_200d,Yahoo local stocks (today's listings),level,0,2010-04-28,2026-12-08,3840,28.95,,,,0.692
 world:Saudi Arabia:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2010-04-28,2026-12-08,3840,28.95,,,,1.0
@@ -598,12 +598,12 @@ world:Saudi Arabia:sector:Consumer Defensive,built from filtered local stocks (S
 world:Saudi Arabia:sector:Energy,built from filtered local stocks (S1–S6),price,0,2023-12-26,2026-12-08,544,43.32,0.0,6.5,0.0,
 world:Saudi Arabia:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2010-04-28,2026-12-08,3548,34.3,0.0,9.4,0.0,
 world:Saudi Arabia:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2017-01-19,2026-12-08,2432,24.51,0.0,8.5,0.0,
-world:Singapore:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6819,2.97,,,,88.0
-world:Singapore:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6779,2.99,,,,0.373
-world:Singapore:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6779,2.99,,,,0.273
-world:Singapore:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6779,2.99,,,,0.573
-world:Singapore:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6779,2.99,,,,0.107
-world:Singapore:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6604,5.5,0.0,12.7,0.0,
+world:Singapore:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-10,6820,2.97,,,,190.0
+world:Singapore:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6780,2.99,,,,0.373
+world:Singapore:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6780,2.99,,,,0.273
+world:Singapore:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6780,2.99,,,,0.573
+world:Singapore:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-10,6780,2.99,,,,0.107
+world:Singapore:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6606,5.47,0.0,12.7,0.0,
 world:Singapore:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2001-02-06,2026-12-09,6276,6.91,0.0,8.2,0.0,
 world:Singapore:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2003-10-23,2026-12-09,4095,32.15,0.0,12.4,0.0,
 world:Singapore:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6726,3.75,0.0,11.9,0.0,
@@ -612,66 +612,66 @@ world:Singapore:sector:Communication Services,built from filtered local stocks (
 world:Singapore:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2004-06-03,2026-12-09,5100,13.19,1.0,18.4,0.0,
 world:Singapore:sector:Energy,built from filtered local stocks (S1–S6),price,0,2007-02-28,2026-12-09,3583,30.58,1.0,17.1,0.0,
 world:Singapore:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-10-06,2026-12-09,3903,42.85,0.0,10.3,0.0,
-world:Singapore:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-09,6777,3.02,0.0,10.4,0.0,
-world:Singapore:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2006-06-16,2026-05-08,506,90.25,0.0,9.1,0.0,
+world:Singapore:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-02-28,2026-12-10,6778,3.02,0.0,10.4,0.0,
+world:Singapore:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2006-06-16,2026-05-08,505,90.27,0.0,9.1,0.0,
 world:South Africa:n_stocks,Yahoo local stocks (today's listings),level,0,1998-12-30,2026-12-08,7156,1.84,,,,51.0
 world:South Africa:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6844,1.92,,,,0.429
-world:South Africa:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6844,1.92,,,,0.252
+world:South Africa:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6844,1.92,,,,0.241
 world:South Africa:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6844,1.92,,,,0.37
 world:South Africa:dispersion,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6844,1.92,,,,0.118
 world:South Africa:sector:Technology,built from filtered local stocks (S1–S6),price,0,2015-08-04,2026-12-08,2160,27.05,0.0,5.9,0.0,
-world:South Africa:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-08,6781,2.82,0.0,11.3,0.0,
+world:South Africa:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-08,6779,2.85,0.0,11.3,0.0,
 world:South Africa:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
 world:South Africa:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-27,2026-12-08,6121,12.14,0.0,9.7,0.0,
 world:South Africa:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-17,2026-12-08,6152,11.77,0.0,8.7,0.0,
 world:South Africa:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,,,0,,,,,
-world:South Africa:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-05-22,2026-12-08,6439,7.04,0.0,7.2,0.0,
+world:South Africa:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2000-05-22,2026-12-08,6194,10.58,0.0,7.2,0.0,
 world:South Africa:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-10,2026-12-08,6781,2.82,0.0,12.3,0.0,
-world:South Africa:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2009-04-08,2026-12-08,4444,3.6,0.0,14.0,0.0,
-world:Spain:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-09,6918,1.57,,,,98.0
-world:Spain:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6878,1.57,,,,1.0
-world:Spain:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6878,1.57,,,,0.535
-world:Spain:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6878,1.57,,,,0.72
-world:Spain:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-09,6876,1.6,,,,0.123
-world:Spain:sector:Technology,built from filtered local stocks (S1–S6),price,0,2018-12-28,2026-12-09,1605,22.61,0.0,6.7,0.0,
-world:Spain:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2007-12-17,2026-12-09,4644,6.24,0.0,13.9,0.0,
-world:Spain:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2008-02-18,2026-12-09,4658,5.09,0.0,11.8,0.0,
-world:Spain:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2003-11-03,2026-12-09,5419,10.1,0.0,13.2,0.0,
-world:Spain:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-06,2026-12-09,6752,3.31,1.0,15.0,0.0,
+world:South Africa:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2009-04-08,2026-12-08,4381,4.97,0.0,14.0,0.0,
+world:Spain:n_stocks,Yahoo local stocks (today's listings),level,0,2000-01-03,2026-12-08,6917,1.57,,,,98.0
+world:Spain:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6877,1.57,,,,1.0
+world:Spain:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6877,1.57,,,,0.535
+world:Spain:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6877,1.57,,,,0.72
+world:Spain:dispersion,Yahoo local stocks (today's listings),level,0,2000-02-28,2026-12-08,6875,1.6,,,,0.123
+world:Spain:sector:Technology,built from filtered local stocks (S1–S6),price,0,2018-12-28,2026-12-08,1604,22.62,0.0,6.7,0.0,
+world:Spain:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2007-12-17,2026-12-08,4643,6.24,1.0,15.5,0.0,
+world:Spain:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2008-02-18,2026-12-08,4657,5.09,0.0,11.8,0.0,
+world:Spain:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2003-11-03,2026-12-08,5418,10.1,0.0,13.2,0.0,
+world:Spain:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-06,2026-12-08,6751,3.31,1.0,15.2,0.0,
 world:Spain:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2022-01-11,2026-12-08,1077,15.93,0.0,12.1,0.0,
-world:Spain:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2024-07-15,2026-12-09,361,42.52,0.0,3.6,0.0,
-world:Spain:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2003-02-17,2026-12-09,4799,22.76,0.0,12.4,0.0,
-world:Spain:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2017-06-08,2026-12-09,2431,1.98,0.0,12.3,0.0,
-world:Spain:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2009-01-20,2026-12-09,3522,24.53,0.0,9.2,0.0,
-world:Sweden:n_stocks,Yahoo local stocks (today's listings),level,0,1998-12-30,2026-12-09,7099,2.63,,,,86.0
-world:Sweden:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6808,2.74,,,,1.0
-world:Sweden:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6808,2.74,,,,0.375
-world:Sweden:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6808,2.74,,,,1.0
-world:Sweden:dispersion,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-09,6713,3.81,,,,0.057
-world:Sweden:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-09,6502,6.82,0.0,12.7,0.0,
-world:Sweden:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-09,6712,3.81,0.0,12.1,0.0,
-world:Sweden:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2003-08-14,2026-12-09,5889,3.22,0.0,12.2,0.0,
-world:Sweden:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-09,6711,3.83,0.0,13.5,0.0,
-world:Sweden:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-09,6712,3.81,0.0,11.0,0.0,
-world:Sweden:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2006-03-13,2026-12-09,4848,10.44,0.0,12.1,0.0,
-world:Sweden:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2014-09-03,2026-12-09,3085,3.62,0.0,8.3,0.0,
-world:Sweden:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-30,2026-12-09,6447,7.44,0.0,11.5,0.0,
-world:Sweden:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-09,5856,16.07,0.0,11.7,0.0,
-world:Switzerland:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-03,2026-12-09,9446,1.97,,,,34.0
+world:Spain:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2024-07-15,2026-12-08,360,42.58,0.0,3.6,0.0,
+world:Spain:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2003-02-17,2026-12-08,4798,22.76,0.0,12.4,0.0,
+world:Spain:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2017-06-08,2026-12-08,2430,1.98,0.0,12.3,0.0,
+world:Spain:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2009-01-20,2026-12-08,3521,24.54,0.0,9.2,0.0,
+world:Sweden:n_stocks,Yahoo local stocks (today's listings),level,0,1998-12-30,2026-12-09,7099,2.63,,,,447.0
+world:Sweden:breadth_50d,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6791,2.99,,,,1.0
+world:Sweden:breadth_200d,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6791,2.99,,,,0.684
+world:Sweden:new_high_minus_low,Yahoo local stocks (today's listings),level,0,2000-02-10,2026-12-09,6791,2.99,,,,0.554
+world:Sweden:dispersion,Yahoo local stocks (today's listings),level,0,2000-03-10,2026-12-08,6712,3.81,,,,0.069
+world:Sweden:sector:Technology,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-08,6254,10.36,0.0,14.0,0.0,
+world:Sweden:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-08,6015,13.79,0.0,12.4,0.0,
+world:Sweden:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2003-08-14,2026-12-08,5809,4.52,0.0,12.2,0.0,
+world:Sweden:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-08,6689,4.13,0.0,13.5,0.0,
+world:Sweden:sector:Industrials,built from filtered local stocks (S1–S6),price,0,2000-03-13,2026-12-08,6710,3.83,0.0,11.0,0.0,
+world:Sweden:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2006-03-13,2026-12-08,4597,15.06,0.0,12.1,0.0,
+world:Sweden:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2014-09-03,2026-12-08,3084,3.63,0.0,8.3,0.0,
+world:Sweden:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-03-30,2026-12-08,5940,14.7,0.0,11.5,0.0,
+world:Sweden:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-03-14,2026-12-08,5701,18.28,0.0,11.7,0.0,
+world:Switzerland:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-03,2026-12-09,9446,1.97,,,,188.0
 world:Switzerland:breadth_50d,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.467
-world:Switzerland:breadth_200d,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.273
-world:Switzerland:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.607
-world:Switzerland:dispersion,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.106
-world:Switzerland:sector:Technology,built from filtered local stocks (S1–S6),price,0,2001-03-13,2026-12-09,5939,11.58,0.0,11.6,0.0,
-world:Switzerland:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1996-10-25,2026-12-09,7659,2.54,0.0,8.2,0.0,
-world:Switzerland:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,1998-09-24,2026-12-09,7069,3.95,0.0,8.4,0.0,
-world:Switzerland:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2003-10-17,2026-12-09,4891,19.01,0.0,14.7,0.0,
-world:Switzerland:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1996-10-10,2026-12-09,7680,2.41,0.0,8.4,0.0,
+world:Switzerland:breadth_200d,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.423
+world:Switzerland:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-09,7684,2.41,,,,0.614
+world:Switzerland:dispersion,Yahoo local stocks (today's listings),level,0,1996-10-04,2026-12-08,7683,2.41,,,,0.106
+world:Switzerland:sector:Technology,built from filtered local stocks (S1–S6),price,0,2001-03-13,2026-12-08,5916,11.91,0.0,11.6,0.0,
+world:Switzerland:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1996-10-25,2026-12-08,7658,2.55,0.0,8.2,0.0,
+world:Switzerland:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,1998-09-24,2026-12-08,7068,3.95,0.0,8.4,0.0,
+world:Switzerland:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,2003-10-17,2026-12-08,4890,19.01,0.0,14.7,0.0,
+world:Switzerland:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1996-10-10,2026-12-08,7679,2.41,0.0,8.4,0.0,
 world:Switzerland:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,2026-03-17,2026-07-27,81,14.74,0.0,6.0,0.0,
-world:Switzerland:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2006-03-22,2026-12-09,4146,23.31,0.0,7.8,0.0,
-world:Switzerland:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-02-16,2026-12-09,3933,33.93,0.0,10.7,0.0,
-world:Switzerland:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2011-01-21,2026-12-09,3929,5.19,0.0,5.8,0.0,
-world:Taiwan:n_stocks,Yahoo local stocks (today's listings),level,0,1993-01-05,2026-12-09,8522,3.73,,,,520.0
+world:Switzerland:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,2006-03-22,2026-12-08,4145,23.31,0.0,7.8,0.0,
+world:Switzerland:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2004-02-16,2026-12-08,3927,34.02,0.0,10.7,0.0,
+world:Switzerland:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2011-01-21,2026-12-08,3928,5.19,0.0,5.6,0.0,
+world:Taiwan:n_stocks,Yahoo local stocks (today's listings),level,0,1993-01-05,2026-12-09,8522,3.73,,,,519.0
 world:Taiwan:breadth_50d,Yahoo local stocks (today's listings),level,0,1993-03-02,2026-12-09,8397,4.71,,,,1.0
 world:Taiwan:breadth_200d,Yahoo local stocks (today's listings),level,0,1993-03-02,2026-12-09,8397,4.71,,,,1.0
 world:Taiwan:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1993-03-02,2026-12-09,8397,4.71,,,,1.0
@@ -716,23 +716,23 @@ world:Turkey:sector:Consumer Defensive,built from filtered local stocks (S1–S6
 world:Turkey:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-07-19,2026-12-08,6477,5.93,2.0,21.3,0.0,
 world:Turkey:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,2000-07-19,2026-12-08,6472,6.0,3.0,20.6,0.0,
 world:Turkey:sector:Utilities,built from filtered local stocks (S1–S6),price,0,2013-01-04,2026-12-08,3523,3.03,1.0,17.3,0.0,
-world:UK:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-09,9467,1.77,,,,84.0
-world:UK:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-02-26,2026-12-09,9427,1.78,,,,0.463
+world:UK:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-01,2026-12-09,9467,1.77,,,,470.0
+world:UK:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-02-26,2026-12-09,9427,1.78,,,,0.447
 world:UK:breadth_200d,Yahoo local stocks (today's listings),level,0,1990-02-26,2026-12-09,9427,1.78,,,,0.647
 world:UK:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1990-02-26,2026-12-09,9427,1.78,,,,0.478
 world:UK:dispersion,Yahoo local stocks (today's listings),level,0,1990-02-26,2026-12-09,9427,1.78,,,,0.149
-world:UK:sector:Technology,built from filtered local stocks (S1–S6),price,0,2002-12-13,2026-12-09,5325,14.92,0.0,11.3,0.0,
-world:UK:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1995-03-10,2026-12-09,7975,3.73,0.0,14.1,0.0,
-world:UK:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2005-03-11,2026-12-09,5063,10.77,0.0,6.7,0.0,
-world:UK:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,1991-03-26,2026-12-09,8705,6.57,0.0,11.8,0.0,
-world:UK:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1991-04-04,2026-12-09,8560,8.06,0.0,9.4,0.0,
-world:UK:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,1999-08-30,2026-12-09,6475,9.03,0.0,8.6,0.0,
-world:UK:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,1995-03-10,2026-12-09,7970,3.79,0.0,7.9,0.0,
-world:UK:sector:Energy,built from filtered local stocks (S1–S6),price,0,2006-03-31,2026-12-09,4909,9.08,1.0,19.3,0.0,
-world:UK:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-09-04,2026-12-09,5385,21.42,0.0,11.9,0.0,
-world:UK:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,1998-10-09,2026-12-09,6831,7.05,0.0,10.9,0.0,
-world:UK:sector:Utilities,built from filtered local stocks (S1–S6),price,0,1998-10-16,2026-12-09,5708,22.28,0.0,11.6,0.0,
-world:US:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-02,2026-12-09,9303,3.47,,,,151.0
+world:UK:sector:Technology,built from filtered local stocks (S1–S6),price,0,2002-12-13,2026-12-08,5324,14.92,0.0,11.3,0.0,
+world:UK:sector:Financial Services,built from filtered local stocks (S1–S6),price,0,1995-03-10,2026-12-08,7974,3.73,0.0,14.1,0.0,
+world:UK:sector:Healthcare,built from filtered local stocks (S1–S6),price,0,2005-03-11,2026-12-08,5062,10.77,0.0,6.7,0.0,
+world:UK:sector:Consumer Cyclical,built from filtered local stocks (S1–S6),price,0,1991-03-26,2026-12-08,8704,6.57,0.0,11.8,0.0,
+world:UK:sector:Industrials,built from filtered local stocks (S1–S6),price,0,1991-04-04,2026-12-08,8559,8.06,0.0,9.4,0.0,
+world:UK:sector:Communication Services,built from filtered local stocks (S1–S6),price,0,1999-08-30,2026-12-08,6474,9.03,0.0,8.4,0.0,
+world:UK:sector:Consumer Defensive,built from filtered local stocks (S1–S6),price,0,1995-03-10,2026-12-08,7969,3.79,0.0,7.8,0.0,
+world:UK:sector:Energy,built from filtered local stocks (S1–S6),price,0,2006-03-31,2026-12-08,4908,9.08,1.0,19.3,0.0,
+world:UK:sector:Basic Materials,built from filtered local stocks (S1–S6),price,0,2000-09-04,2026-12-08,5384,21.42,0.0,12.2,0.0,
+world:UK:sector:Real Estate,built from filtered local stocks (S1–S6),price,0,1998-10-09,2026-12-08,6830,7.05,0.0,11.5,0.0,
+world:UK:sector:Utilities,built from filtered local stocks (S1–S6),price,0,1998-10-16,2026-12-08,5707,22.28,0.0,11.8,0.0,
+world:US:n_stocks,Yahoo local stocks (today's listings),level,0,1990-01-02,2026-12-09,9303,3.47,,,,244.0
 world:US:breadth_50d,Yahoo local stocks (today's listings),level,0,1990-02-28,2026-12-09,9263,3.47,,,,0.455
 world:US:breadth_200d,Yahoo local stocks (today's listings),level,0,1990-02-28,2026-12-09,9263,3.47,,,,0.507
 world:US:new_high_minus_low,Yahoo local stocks (today's listings),level,0,1990-02-28,2026-12-09,9263,3.47,,,,0.622
