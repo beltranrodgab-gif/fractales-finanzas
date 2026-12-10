@@ -1,0 +1,13 @@
+method,inputs,count,K_all_pass
+D1,FULL,1,none
+D1,NOMATRIX,1,none
+D1,WAVELET,1,none
+D2,FULL,1,none
+D2,NOMATRIX,1,none
+D2,WAVELET,1,none
+D3,FULL,2,2
+D3,NOMATRIX,2,2
+D3,WAVELET,1,none
+D4,FULL,1,none
+D4,NOMATRIX,1,none
+D4,WAVELET,1,none

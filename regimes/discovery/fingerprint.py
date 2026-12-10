@@ -204,7 +204,8 @@ def build(P, U):
     for mk in sorted({c.split(":")[1] for c in P.columns if c.startswith("world:")}):
         u = unit_market(P, mk)
         if u is not None:
-            units[mk] = u.dropna(how="all"); log(f"{mk}: {u.shape[1]} features")
+            key = "US_market" if mk == "US" else mk   # never overwrite the rich US unit (bug fixed in amendment J1)
+            units[key] = u.dropna(how="all"); log(f"{key}: {u.shape[1]} features")
     return {k: v.dropna(how="all").astype("float32") for k, v in units.items()}
 
 
