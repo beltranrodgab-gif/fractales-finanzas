@@ -38,12 +38,20 @@ from sklearn.decomposition import PCA
 from joblib import Parallel, delayed
 
 warnings.filterwarnings("ignore")
-START, END = "2000-01-01", "2019-12-31"
+VERSION = os.environ.get("P3_VERSION", "v1")
+# v2 (amendment L): history from 1993, live from 1998, live readings confirmed after 3 days in a row,
+# jump-model and change-point penalties from fixed statistical rules instead of ad-hoc multiples
+V2 = VERSION == "v2"
+START, END = ("1993-01-01" if V2 else "2000-01-01"), "2019-12-31"
+EARLY_END = "1997-12-31" if V2 else "2004-12-31"          # matrix PCA fitted before the first live year
+HALVES = ((1993, 2006), (2007, 2019)) if V2 else ((2000, 2009), (2010, 2019))
+CONFIRM = 3 if V2 else 1
+TAG = "_v2" if V2 else ""
 KS = range(2, 11) if not os.environ.get("P3_QUICK") else range(2, 4)
 METHODS = ("D1", "D2", "D3", "D4")
 SETS_ENV = os.environ.get("P3_SETS")
 SETS = tuple(os.environ["P3_SETS"].split(",")) if os.environ.get("P3_SETS") else ("FULL", "NOMATRIX", "WAVELET")
-LIVE_YEARS = range(2005, 2020)
+LIVE_YEARS = range(1998, 2020) if V2 else range(2005, 2020)
 T0 = time.time()
 
 
@@ -156,7 +164,7 @@ class Model:
         if m == "D1":
             self.km = KMeans(K, n_init=self.starts, random_state=0).fit(X); self.mu = self.km.cluster_centers_
         elif m == "D2":
-            self.lam = 5.0 * X.shape[1]
+            self.lam = 2 * math.log(63) if V2 else 5.0 * X.shape[1]   # v2: Markov chain whose states last a quarter
             best = min((jump_fit(X, K, self.lam, s) for s in range(self.starts)), key=lambda r: r[1])
             self.mu = best[0]
         elif m == "D3":
@@ -173,7 +181,7 @@ class Model:
             self.h = best; self.mu = best.means_
         elif m == "D4":
             import ruptures as rpt
-            pen = 3 * X.shape[1] * math.log(len(X))
+            pen = (X.shape[1] + 1) * math.log(len(X)) if V2 else 3 * X.shape[1] * math.log(len(X))   # v2: BIC
             bk = rpt.Pelt(model="l2", min_size=10, jump=5).fit(X).predict(pen=pen)
             seg = np.zeros(len(X), int); a = 0
             for i, b in enumerate(bk):
@@ -194,14 +202,17 @@ class Model:
             return self.h.predict(X)
         if self.m == "D4":
             import ruptures as rpt
-            pen = 3 * X.shape[1] * math.log(len(X))
+            pen = (X.shape[1] + 1) * math.log(len(X)) if V2 else 3 * X.shape[1] * math.log(len(X))
             bk = rpt.Pelt(model="l2", min_size=10, jump=5).fit(X).predict(pen=pen); out = np.zeros(len(X), int); a = 0
             for b in bk:
                 out[a:b] = self.km.predict(X[a:b].mean(0, keepdims=True))[0]; a = b
             return out
 
     def live(self, X):
-        """Past-only reading of every row of X (X ordered in time; row t may only use rows ≤ t)."""
+        """Past-only reading of every row of X; v2: a new state counts only after CONFIRM days in a row."""
+        return confirm(self._live(X), CONFIRM)
+
+    def _live(self, X):
         if self.m == "D1":
             return self.km.predict(X)
         if self.m == "D2":
@@ -215,6 +226,20 @@ class Model:
         if self.m == "D4":
             M = pd.DataFrame(X).rolling(20, min_periods=1).mean().to_numpy()
             return self.km.predict(M)
+
+
+def confirm(L, n):
+    """Switch the reading only after the raw past-only reading has shown the new state n days in a row."""
+    L = np.asarray(L)
+    if n <= 1 or not len(L):
+        return L
+    out = L.copy(); cur = L[0]; run = 1
+    for t in range(1, len(L)):
+        run = run + 1 if L[t] == L[t - 1] else 1
+        if L[t] != cur and run >= n:
+            cur = L[t]
+        out[t] = cur
+    return out
 
 
 # ------------------------------------------------------------------ helpers for the tests
@@ -276,7 +301,7 @@ def trial(method, iset, K, X, dates, outcomes, refits, seed=0):
     used = np.unique(H)
     # T2 perturbations
     yrs = dates.year; pert = []
-    for lo, hi in ((2000, 2009), (2010, 2019)):
+    for lo, hi in HALVES:
         m = (yrs >= lo) & (yrs <= hi)
         try:
             p = Prep(X, m); Z = p(X)
@@ -398,10 +423,10 @@ def run(unit, fp="data_cache/regimes/fingerprint.pkl", panel="data_cache/regimes
                 base = X if iset != "NOMATRIX" else lvl
                 base = base.drop(columns=[c for c in base.columns if c.startswith("m")])
                 if iset != "NOMATRIX":
-                    early = M.loc[:"2004-12-31"]          # fitted before the first live year (2005): no leak
+                    early = M.loc[:EARLY_END]          # fitted before the first live year: no leak
                     pm = PCA(n_components=10, random_state=0).fit(early)
                     Mv = pd.DataFrame(pm.transform(M), index=M.index)
-                    Mv = Mv / Mv.loc[:"2004-12-31"].std() * base.loc[:"2004-12-31"].std().mean()
+                    Mv = Mv / Mv.loc[:EARLY_END].std() * base.loc[:EARLY_END].std().mean()
                     base = base.join(Mv, how="inner")
                 Xm = base
             else:
@@ -452,10 +477,10 @@ def main():
     unit = sys.argv[1] if len(sys.argv) > 1 else "US"
     summ, conds, labels = run(unit)
     c = score(conds, labels); cnt, cons = counts(c, summ)
-    os.makedirs("out", exist_ok=True); pre = f"out/regimes_p3_{unit.replace(' ', '_')}"
+    os.makedirs("out", exist_ok=True); pre = f"out/regimes_p3_{unit.replace(' ', '_')}{TAG}"
     summ.to_csv(f"{pre}_trials.csv", index=False); c.to_csv(f"{pre}_conditions.csv", index=False)
     cnt.to_csv(f"{pre}_counts.csv", index=False)
-    pd.to_pickle(labels, f"data_cache/regimes/p3_labels_{unit.replace(' ', '_')}.pkl")
+    pd.to_pickle(labels, f"data_cache/regimes/p3_labels_{unit.replace(' ', '_')}{TAG}.pkl")
     tests = c.groupby(["method", "inputs"])[["T1", "T2", "T3", "T4", "T5", "T6"]].mean().round(2)
     with open(f"{pre}.md", "w") as f:
         f.write(f"# Phase 3 — {unit}: how many market conditions? (data 2000–2019; 2020 → now locked)\n\n")

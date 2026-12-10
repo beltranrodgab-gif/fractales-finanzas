@@ -153,6 +153,14 @@ def unit_us(P):
     x["stock_bond60"] = rs.rolling(60, min_periods=45).corr(rb)
     for c in ("breadth_50d", "breadth_200d", "new_high_minus_low", "dispersion", "advance_share"):
         x[c] = m(f"stocks:{c}")
+    # breadth of the 38 industry funds (from the 1980s; amendment L): the stock breadth above starts only in 1998
+    ind = P[[c for c in P.columns if c.startswith("industry:")]]
+    have = ind.notna() & ind.rolling(200, min_periods=150).mean().notna()
+    share = lambda b: (b & have).sum(1) / have.sum(1).where(have.sum(1) >= 10)
+    x["ind_breadth_50d"] = share(ind > ind.rolling(50, min_periods=40).mean())
+    x["ind_breadth_200d"] = share(ind > ind.rolling(200, min_periods=150).mean())
+    x["ind_high_minus_low"] = share(ind >= ind.rolling(250, min_periods=150).max()) - share(ind <= ind.rolling(250, min_periods=150).min())
+    x["ind_dispersion20"] = np.log(ind).diff().std(1).rolling(20, min_periods=15).mean()
     x["small_vs_large60"] = np.log(m("asset:iwm").combine_first(m("asset:naesx"))).diff(60) - np.log(spy).diff(60)
     x["hy_vs_treasury60"] = np.log(m("asset:vwehx")).diff(60) - np.log(m("asset:vfitx")).diff(60)
     return pd.concat(blocks + [lv, x], axis=1)

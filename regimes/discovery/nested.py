@@ -28,7 +28,7 @@ import numpy as np, pandas as pd
 from scipy.optimize import linear_sum_assignment
 from joblib import Parallel, delayed
 from regimes.discovery.discover import (Prep, Model, episodes, mutual_match, block_boot_idx, load_unit,
-                                        corr_matrices, METHODS, START, END, log)
+                                        corr_matrices, METHODS, START, END, log, EARLY_END, HALVES, LIVE_YEARS, TAG)
 from sklearn.decomposition import PCA
 
 KMAX = 20
@@ -46,9 +46,9 @@ def d1_input(unit, F):
     cols = [c for c in cols if U[c].loc[START:END].mean() >= 0.95]
     M = corr_matrices(P, U, cols).loc[START:END]
     base = F.drop(columns=[c for c in F.columns if c.startswith("m")])
-    pm = PCA(n_components=10, random_state=0).fit(M.loc[:"2004-12-31"])
+    pm = PCA(n_components=10, random_state=0).fit(M.loc[:EARLY_END])
     Mv = pd.DataFrame(pm.transform(M), index=M.index)
-    Mv = Mv / Mv.loc[:"2004-12-31"].std() * base.loc[:"2004-12-31"].std().mean()
+    Mv = Mv / Mv.loc[:EARLY_END].std() * base.loc[:EARLY_END].std().mean()
     return base.join(Mv, how="inner")
 
 
@@ -72,7 +72,7 @@ def split_trial(method, K, XD, years, rows, live_parent, outcomes, seed=0):
     used = [k for k in np.unique(H[rows])]
     # perturbations
     pert = []
-    for lo, hi in ((2000, 2009), (2010, 2019)):
+    for lo, hi in HALVES:
         r2 = rows & (years >= lo) & (years <= hi)
         try:
             p2 = Prep(X, r2); Z2 = p2(X); m2 = Model(method, K, 3).fit(Z2[r2]); pert.append(m2.hindsight(Z2[rows]))
@@ -96,7 +96,7 @@ def split_trial(method, K, XD, years, rows, live_parent, outcomes, seed=0):
             stab[k] += mm.get(k, False)
     # live sub-readings
     live = np.full(len(X), -1)
-    for Y in range(2005, 2020):
+    for Y in LIVE_YEARS:
         fit = rows & (years < Y); day = live_parent & (years == Y)
         if fit.sum() < 250 or not day.any():
             continue
@@ -112,7 +112,7 @@ def split_trial(method, K, XD, years, rows, live_parent, outcomes, seed=0):
             live[day] = [mp.get(x, -1) for x in Ly]
         except Exception:
             continue
-    have_live = (years >= 2005)
+    have_live = (years >= LIVE_YEARS[0])
     cent = {k: Z[rows][Hr == k].mean(0) for k in used}
     res = []
     for k in used:
@@ -205,7 +205,7 @@ def split(path, XD, years, rows, live_parent, outcomes, all_trials, all_conds, t
 
 
 def main():
-    unit = sys.argv[1] if len(sys.argv) > 1 else "US"; tag = unit.replace(" ", "_")
+    unit = sys.argv[1] if len(sys.argv) > 1 else "US"; tag = unit.replace(" ", "_") + TAG
     C = pd.read_csv(f"out/regimes_p3_{tag}_conditions.csv")
     labels = pd.read_pickle(f"data_cache/regimes/p3_labels_{tag}.pkl")
     parent = None
@@ -226,7 +226,7 @@ def main():
     # parent live readings, recomputed exactly as in discover.trial (refit each January, Hungarian mapping)
     method, iset, K0 = parent
     live0 = np.full(len(X), -1)
-    for Y in range(2005, 2020):
+    for Y in LIVE_YEARS:
         fit = years < Y; day = years == Y
         p, Z, m = fit_read(method, K0, X, fit, 3)
         L = m.live(Z[years <= Y])[-day.sum():]
