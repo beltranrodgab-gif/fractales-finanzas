@@ -82,3 +82,12 @@ def test_foreign_listing_filter_s7():
                       "receipt_of_us_firm": us * np.exp(np.cumsum(rng.normal(0, .005, 600)))}, index=idx)
     m = _home_mask(C, lo, us).iloc[300:].mean()
     assert m["local"] > 0.95 and m["receipt_of_us_firm"] < 0.05
+
+
+def test_s7_keeps_thin_local_stocks():
+    from regimes.discovery.data import _home_mask
+    rng = np.random.default_rng(2); idx = pd.bdate_range("2015-01-01", periods=600)
+    us = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, .01, 600))), idx)
+    lo = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, .01, 600))), idx)
+    C = pd.DataFrame({"thin_local": 10 * np.exp(np.cumsum(rng.normal(0, .03, 600)))}, index=idx)   # correlates with nothing
+    assert _home_mask(C, lo, us).iloc[300:].mean()["thin_local"] > 0.95

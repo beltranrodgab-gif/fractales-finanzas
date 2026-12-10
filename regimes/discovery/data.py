@@ -280,6 +280,7 @@ def stage_global_stocks():
     log(f"universe: {len(U):,} stocks in {U.market.nunique()} markets")
     B = ydl(sorted(U[U.market != "China"].ticker), start="1990-01-01")
     W = pd.read_pickle(f"{CACHE}/world.pkl") if os.path.exists(f"{CACHE}/world.pkl") else {}
+    TI = pd.read_pickle(f"{CACHE}/tiingo.pkl") if os.path.exists(f"{CACHE}/tiingo.pkl") else None
     out = {}
     for mk, g in U.groupby("market"):
         if mk == "China":
@@ -290,7 +291,10 @@ def stage_global_stocks():
         C = pd.DataFrame({t: B[t].Close for t in ticks}).sort_index()
         V = pd.DataFrame({t: B[t].Close * B[t].Volume for t in ticks}).reindex(C.index)
         sec_of = g.set_index("ticker").sector.to_dict(); ind_of = g.set_index("ticker").industry.to_dict()
-        home = _home_mask(C, W.get(f"{mk}|index"), W.get("US|index")) if mk != "US" else None
+        local = W.get(f"{mk}|index")
+        if (local is None or len(local) < 500) and COUNTRY_ETF.get(mk) and TI is not None and COUNTRY_ETF[mk] in TI:
+            local = TI[COUNTRY_ETF[mk]].dropna()                                  # Tiingo country ETF (USD)
+        home = _home_mask(C, local, W.get("US|index")) if mk != "US" else None
         out[mk] = _market_block(C, V, sec_of, ind_of, home); I = out[mk]["industries"]
         if home is not None:
             log(f"  {mk}: S7 excluded {int((~home & C.notna()).sum().sum() / max(C.notna().sum().sum(), 1) * 100)}% of stock-days "
@@ -301,16 +305,19 @@ def stage_global_stocks():
 
 
 def _home_mask(C, local, us):
-    """S7 (amendment F): a stock counts for its market on day t only if, over the past 250 days (to t−1), its daily
-    returns correlate at least as much with the LOCAL index as with the US S&P 500. Removes foreign companies' local
-    listings and receipts (e.g. Brazilian BDRs of US firms) that Yahoo lists under the market. No index → no mask."""
+    """S7 (amendments F, F2): a stock is NOT counted for its market on day t if, over the past 250 days (to t−1), it is
+    clearly US-like: correlation with the US S&P 500 ≥ 0.3 AND ≥ its correlation with the local index + 0.1. Removes
+    foreign companies' local listings and receipts (Brazilian BDRs, Mexican/Argentine listings of US firms) without
+    dropping thinly traded local stocks that correlate weakly with everything. Local index = Yahoo index, or the
+    Tiingo country ETF where Yahoo has none. No index at all → no mask."""
     if local is None or us is None:
         return None
     r = C.pct_change(fill_method=None)
     lr = local.reindex(C.index).ffill(limit=3).pct_change(fill_method=None)
     ur = us.reindex(C.index).ffill(limit=3).pct_change(fill_method=None)
     cl = r.rolling(250, min_periods=120).corr(lr); cu = r.rolling(250, min_periods=120).corr(ur)
-    return (cl >= cu).shift(1).fillna(False).astype(bool)
+    us_like = (cu >= 0.3) & (cu >= cl.fillna(0) + 0.1)
+    return (~us_like).shift(1).fillna(True).astype(bool)
 
 
 def _market_block(C, V, sec_of, ind_of, home=None):
