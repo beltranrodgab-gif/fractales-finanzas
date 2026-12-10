@@ -1,0 +1,16 @@
+series,target,eodhd_from,eodhd_days,current_days,agreement,corr_5d,used,grade,reason,corr_5d_with_index
+Poland,world:Poland:index,1991-04-16,9253,4317,0.9917,0.915,True,A,,
+Saudi Arabia,world:Saudi Arabia:index,1998-10-20,7166,2901,0.9964,0.894,True,A,,
+Thailand,world:Thailand:index,2008-12-30,4683,4876,0.9921,0.891,False,,not longer than current,
+Belgium,world:Belgium:index,1991-10-28,9164,7945,0.9906,0.841,True,A,,
+Chile,world:Chile:index,1999-12-27,7034,4973,0.9866,0.898,True,A,,
+Austria,world:Austria:index,1992-11-11,8892,7916,0.9897,0.873,True,A,,
+Finland,world:Finland:index,1999-01-04,6971,0,,,False,,no second source (no country ETF),
+Denmark,world:Denmark:index,2001-02-13,6738,3876,0.9964,0.895,True,A,,
+Argentina,world:Argentina:index,1991-06-03,8502,4112,0.8219,0.638,True,B,,
+vol:Euro area,world:Euro area:vol_index,1999-01-04,7288,0,,,True,,,-0.792
+vol:Germany,world:Germany:vol_index,2005-04-14,5650,0,,,True,,,-0.742
+vol:Hong Kong,world:Hong Kong:vol_index,2001-01-02,6355,0,,,True,,,-0.515
+vol:Japan,world:Japan:vol_index,2000-11-13,6787,0,,,True,,,-0.562
+vol:Australia,world:Australia:vol_index,2008-01-03,4941,0,,,True,,,-0.689
+vol:India,world:India:vol_index,2008-03-03,4899,4899,,,False,,correlation with the index not ≤ −0.5,-0.416
