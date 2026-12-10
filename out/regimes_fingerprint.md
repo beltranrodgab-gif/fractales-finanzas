@@ -6,7 +6,7 @@ Measurement only; past-only values; nothing after 2019 is shown (2020 → now st
 
 | unit         |   features | first      | last       |   median_feature_coverage_pct |
 |:-------------|-----------:|:-----------|:-----------|------------------------------:|
-| US           |         60 | 1983-01-03 | 2026-12-10 |                         100   |
+| US           |         64 | 1983-01-03 | 2026-12-10 |                         100   |
 | GLOBAL       |         40 | 1980-01-22 | 2026-12-10 |                         100   |
 | Argentina    |         47 | 1994-06-24 | 2026-12-10 |                           0   |
 | Australia    |         47 | 1983-03-28 | 2026-12-10 |                          88.6 |
